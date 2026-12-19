@@ -21,6 +21,14 @@
   --color-wood: #4a3d85;
   --color-interactive-hover: #8ef0e3;
 
+  /* Colors used only by the room illustration */
+  --color-scene-edge: #0e0b1c;
+  --color-scene-floor: #3a2f66;
+  --color-scene-wall-right: #251c48;
+  --color-scene-dark: #1f1840;
+  --color-plant: #2e8c7e;
+  --color-plant-light: #3aa593;
+
   /* Font families (variables are registered by the Astro Fonts API) */
   --font-display: var(--font-space-grotesk);
   --font-body: var(--font-inter);

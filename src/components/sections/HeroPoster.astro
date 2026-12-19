@@ -1,0 +1,127 @@
+---
+// Static isometric poster of the room. All colors come from @theme tokens.
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 600 500"
+  role="img"
+  aria-label={label}
+  class="block h-auto w-full"
+>
+  <polygon
+    class="fill-bg-deep stroke-border"
+    points="40,380 300,470 300,492 40,402"
+  />
+  <polygon
+    class="fill-scene-edge stroke-border"
+    points="300,470 560,380 560,402 300,492"
+  />
+  <polygon class="fill-scene-floor" points="300,250 560,380 300,470 40,380" />
+  <polygon class="fill-surface" points="300,250 40,380 40,180 300,50" />
+  <polygon
+    class="fill-scene-wall-right"
+    points="300,250 560,380 560,180 300,50"
+  />
+  <polygon
+    class="fill-bg stroke-border"
+    points="391,205.5 456,238 456,168 391,135.5"
+    stroke-width="3"
+  />
+  <circle class="fill-text opacity-85" cx="437" cy="182" r="9" />
+  <polygon
+    class="fill-primary opacity-35"
+    points="287,333.5 367,373.5 287,413.5 207,373.5"
+  />
+  <polygon
+    class="fill-scene-dark stroke-wood"
+    points="222,219 222,139 131,184.5 131,264.5"
+    stroke-width="2"
+  />
+  <line
+    class="stroke-wood"
+    x1="222"
+    y1="193"
+    x2="131"
+    y2="238.5"
+    stroke-width="2"
+  />
+  <line
+    class="stroke-wood"
+    x1="222"
+    y1="165"
+    x2="131"
+    y2="210.5"
+    stroke-width="2"
+  />
+  <polygon
+    class="fill-primary"
+    points="216.8,195.6 211.1,198.5 211.1,176.5 216.8,173.6"
+  />
+  <polygon
+    class="fill-primary"
+    points="209,199.5 203.3,202.4 203.3,180.4 209,177.5"
+  />
+  <polygon
+    class="fill-primary stroke-interactive"
+    points="201.2,203.4 195.5,206.3 195.5,184.3 201.2,181.4"
+    stroke-width="1.5"
+  />
+  <polygon
+    class="fill-primary"
+    points="193.4,207.3 187.7,210.2 187.7,188.2 193.4,185.3"
+  />
+  <polygon
+    class="fill-wood"
+    points="326,223.2 357.2,238.8 320.8,257 289.6,241.4"
+  />
+  <polygon
+    class="fill-surface"
+    points="289.6,241.4 320.8,257 320.8,302 289.6,286.4"
+  />
+  <polygon
+    class="fill-scene-dark"
+    points="320.8,257 357.2,238.8 357.2,283.8 320.8,302"
+  />
+  <polygon
+    class="fill-text opacity-80"
+    points="318,226 336,235 324,241 306,232"
+  />
+  <polygon
+    class="fill-paper-accent"
+    points="372.8,221.6 471.6,271 424.8,294.4 326,245"
+  />
+  <polygon
+    class="fill-surface"
+    points="326,245 424.8,294.4 424.8,364.4 326,315"
+  />
+  <polygon
+    class="fill-scene-dark"
+    points="424.8,294.4 471.6,271 471.6,341 424.8,364.4"
+  />
+  <polygon
+    class="fill-text-muted"
+    points="393.6,242.4 424.8,258 404,268.4 372.8,252.8"
+  />
+  <polygon
+    class="fill-interactive opacity-85"
+    points="393.6,242.4 424.8,258 424.8,226 393.6,210.4"
+  />
+  <circle class="fill-warm opacity-25" cx="440" cy="236" r="70" />
+  <line
+    class="stroke-text"
+    x1="440.4"
+    y1="271"
+    x2="440.4"
+    y2="238"
+    stroke-width="2.5"
+  />
+  <polygon class="fill-warm" points="430,240 452,240 446,226 436,226" />
+  <ellipse class="fill-scene-dark" cx="78" cy="352" rx="22" ry="10" />
+  <circle class="fill-plant" cx="70" cy="326" r="18" />
+  <circle class="fill-plant-light" cx="88" cy="318" r="15" />
+</svg>

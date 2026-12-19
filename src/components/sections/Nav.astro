@@ -2,7 +2,12 @@
 import { getEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { languages } from "../../i18n/ui";
-import { getLangFromUrl, getPathInLang, supportedLangs, useTranslations } from "../../i18n/utils";
+import {
+  getLangFromUrl,
+  getPathInLang,
+  supportedLangs,
+  useTranslations,
+} from "../../i18n/utils";
 import Button from "../ui/Button.astro";
 
 const lang = getLangFromUrl(Astro.url);
