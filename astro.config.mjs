@@ -6,5 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
+    // references/ is planning material only: keep it out of the dev watcher
+    server: { watch: { ignored: ['**/references/**'] } },
   },
 });
