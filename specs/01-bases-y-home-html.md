@@ -1,6 +1,6 @@
 # SPEC 01 — Bases del sitio y Home HTML (es/en) desde el template
 
-> **Status:** Borrador
+> **Status:** Aprobado
 > **Depends on:** ninguna
 > **Date:** 2026-12-19
 > **Objective:** Adaptar el template de referencia "Portafolio · Noche lo-fi" a Astro: tokens, fuentes, i18n es/en, colecciones con placeholders y el Home HTML completo (nav, hero, proyectos destacados, estante de skills, ficha y hojas, footer).
@@ -75,11 +75,17 @@ const profile = defineCollection({
     name: z.string(),
     role: localized,
     tagline: localized,
-    contact: z.object({ email: z.string(), github: z.url(), linkedin: z.url() }),
+    contact: z.object({
+      email: z.string(),
+      github: z.url(),
+      linkedin: z.url(),
+    }),
     // character sheet: stats, base, languages, mode
     sheet: z.object({
       class: localized,
-      stats: z.array(z.object({ label: localized, value: z.number().min(0).max(100) })),
+      stats: z.array(
+        z.object({ label: localized, value: z.number().min(0).max(100) }),
+      ),
       base: localized,
       languages: z.array(localized),
       mode: localized,
@@ -162,13 +168,13 @@ Cada paso deja el sitio compilando (`pnpm build`).
 
 ## Riesgos
 
-| Riesgo                                                                  | Mitigación                                                                      |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Fonts API de Astro 7 distinta a lo descrito en planning (escrito para 6) | Consultar docs.astro.build en el paso 1; si falla, registrar la desviación.     |
-| `image()` exige portada real en cada proyecto                           | Una imagen genérica compartida en `src/assets/` para todos los placeholders.    |
-| `primary` sobre `bg` ≈ 4,1:1 no pasa para texto pequeño                 | Usar `primary` solo en títulos grandes y superficies; texto pequeño usa `text`. |
-| Datos de ejemplo parecen reales y se publican                           | Formato `[corchetes]` obligatorio y criterio de aceptación explícito.           |
-| Divergencia es/en en los proyectos (un archivo por idioma)              | Mismo `slug` en ambas carpetas; el build falla si falta un idioma de un destacado. |
+| Riesgo                                                                   | Mitigación                                                                         |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| Fonts API de Astro 7 distinta a lo descrito en planning (escrito para 6) | Consultar docs.astro.build en el paso 1; si falla, registrar la desviación.        |
+| `image()` exige portada real en cada proyecto                            | Una imagen genérica compartida en `src/assets/` para todos los placeholders.       |
+| `primary` sobre `bg` ≈ 4,1:1 no pasa para texto pequeño                  | Usar `primary` solo en títulos grandes y superficies; texto pequeño usa `text`.    |
+| Datos de ejemplo parecen reales y se publican                            | Formato `[corchetes]` obligatorio y criterio de aceptación explícito.              |
+| Divergencia es/en en los proyectos (un archivo por idioma)               | Mismo `slug` en ambas carpetas; el build falla si falta un idioma de un destacado. |
 
 ## Qué **no** está en este spec
 
