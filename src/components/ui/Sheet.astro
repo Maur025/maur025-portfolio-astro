@@ -1,0 +1,28 @@
+---
+// Paper sheet from the desk: character sheet, experience, certificates.
+interface Props {
+  /** Small mono label above the content, e.g. "FICHA". */
+  label?: string;
+  tilt?: "left" | "right" | "none";
+  class?: string;
+}
+
+const { label, tilt = "left", class: extraClasses } = Astro.props;
+
+const tiltClasses = {
+  left: "-rotate-[1.2deg]",
+  right: "rotate-[1.2deg]",
+  none: "",
+};
+---
+
+<div
+  class:list={[
+    "rounded-sm bg-paper p-6 text-paper-text shadow-[0_12px_28px_rgba(0,0,0,0.35)]",
+    tiltClasses[tilt],
+    extraClasses,
+  ]}
+>
+  {label && <p class="font-mono text-mono-sm text-paper-accent">{label}</p>}
+  <slot />
+</div>

@@ -1,0 +1,52 @@
+---
+interface Props {
+  variant?: "primary" | "secondary";
+  /** Renders a link when set; a button otherwise. */
+  href?: string;
+  /** Visible but inert: no navigation, no click. */
+  disabled?: boolean;
+  class?: string;
+}
+
+const {
+  variant = "primary",
+  href,
+  disabled = false,
+  class: extraClasses,
+} = Astro.props;
+
+const baseClasses =
+  "inline-flex min-h-12 items-center justify-center rounded-xl px-5.5 py-3.5 font-body text-body font-semibold transition-colors";
+
+const variantClasses = {
+  primary: "bg-interactive text-bg",
+  secondary: "border-[1.5px] border-border bg-transparent text-text",
+};
+
+const enabledClasses = {
+  primary: "hover:bg-interactive-hover",
+  secondary: "hover:border-interactive",
+};
+
+const classes = [
+  baseClasses,
+  variantClasses[variant],
+  disabled ? "cursor-not-allowed opacity-50" : enabledClasses[variant],
+  extraClasses,
+];
+---
+
+{href && !disabled ? (
+  <a href={href} class:list={classes}>
+    <slot />
+  </a>
+) : (
+  <button
+    type="button"
+    class:list={classes}
+    disabled={disabled}
+    aria-disabled={disabled ? "true" : undefined}
+  >
+    <slot />
+  </button>
+)}

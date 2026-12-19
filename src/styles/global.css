@@ -41,3 +41,11 @@
   --text-mono-sm: 0.75rem;
   --text-mono-sm--line-height: 1.5;
 }
+
+@layer base {
+  /* Everything clickable shares one visible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-interactive);
+    outline-offset: 3px;
+  }
+}

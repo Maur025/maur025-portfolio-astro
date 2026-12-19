@@ -1,8 +1,35 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/ui/Button.astro";
+import Sheet from "../components/ui/Sheet.astro";
+import Spine from "../components/ui/Spine.astro";
+import Window from "../components/ui/Window.astro";
 ---
 
 <BaseLayout>
-  <h1 class="font-display text-display">es</h1>
-  <p class="font-mono text-mono text-interactive">tokens check</p>
+  <main class="flex flex-col gap-8 p-8">
+    <div class="flex flex-wrap gap-4">
+      <Button href="#">Primary</Button>
+      <Button variant="secondary" href="#">
+        Secondary
+      </Button>
+      <Button disabled>Disabled</Button>
+      <Button variant="secondary" disabled>
+        Disabled
+      </Button>
+    </div>
+    <div class="flex flex-wrap items-end gap-8">
+      <Window title="[proyecto.app]" tag="[tag]" class="w-80">
+        <p class="p-4 text-text-muted">Window content</p>
+      </Window>
+      <Sheet label="[FICHA]" class="w-60">
+        <p class="font-display text-h3 font-bold">[Sheet]</p>
+      </Sheet>
+      <div class="flex items-end gap-2.5 border-b-10 border-wood px-6">
+        <Spine name="[Skill 1]" monogram="S1" height={200} href="#" />
+        <Spine name="[Skill 2]" monogram="S2" height={220} selected href="#" />
+        <Spine name="[Skill 3]" monogram="S3" height={180} />
+      </div>
+    </div>
+  </main>
 </BaseLayout>

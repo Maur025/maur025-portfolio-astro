@@ -36,11 +36,9 @@ const defaultAlternateHref = getPathInLang(Astro.url, defaultLang);
     <link rel="icon" href="/favicon.ico" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {
-      alternates.map(({ hreflang, href }) => (
-        <link rel="alternate" hreflang={hreflang} href={href} />
-      ))
-    }
+    {alternates.map(({ hreflang, href }) => (
+      <link rel="alternate" hreflang={hreflang} href={href} />
+    ))}
     <link rel="alternate" hreflang="x-default" href={defaultAlternateHref} />
     <Font cssVariable="--font-space-grotesk" />
     <Font cssVariable="--font-inter" preload />
