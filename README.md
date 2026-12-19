@@ -16,27 +16,27 @@ Presentar mi perfil, proyectos y habilidades a reclutadores y clientes (empleo l
 
 ### Secciones
 
-| Ruta (es / en) | Contenido |
-| :--- | :--- |
-| `/` · `/en/` | Home (HTML + isla 3D) |
-| `/proyectos` · `/en/projects` | Lista de proyectos |
-| `/proyectos/[slug]` · `/en/projects/[slug]` | Caso de estudio o detalle |
-| `/sobre-mi` · `/en/about` | Ficha, foto, experiencia, certificados |
-| `/skills` · `/en/skills` | Tecnologías por categoría (el estante) |
-| `/cv-es.pdf` · `/cv-en.pdf` | CV generado |
-| `404` | Con la estética de la habitación |
+| Ruta (es / en)                              | Contenido                              |
+| :------------------------------------------ | :------------------------------------- |
+| `/` · `/en/`                                | Home (HTML + isla 3D)                  |
+| `/proyectos` · `/en/projects`               | Lista de proyectos                     |
+| `/proyectos/[slug]` · `/en/projects/[slug]` | Caso de estudio o detalle              |
+| `/sobre-mi` · `/en/about`                   | Ficha, foto, experiencia, certificados |
+| `/skills` · `/en/skills`                    | Tecnologías por categoría (el estante) |
+| `/cv-es.pdf` · `/cv-en.pdf`                 | CV generado                            |
+| `404`                                       | Con la estética de la habitación       |
 
 ### Paleta
 
-| Token | Hex | Uso |
-| :--- | :--- | :--- |
-| `bg` | `#1A1430` | Fondo, sombras |
-| `surface` | `#2A2150` | Paneles, paredes |
-| `primary` | `#7C5CFF` | Morado principal, libros |
-| `warm` | `#FFB547` | Lámpara, acentos, etiquetas de sección |
+| Token         | Hex       | Uso                                       |
+| :------------ | :-------- | :---------------------------------------- |
+| `bg`          | `#1A1430` | Fondo, sombras                            |
+| `surface`     | `#2A2150` | Paneles, paredes                          |
+| `primary`     | `#7C5CFF` | Morado principal, libros                  |
+| `warm`        | `#FFB547` | Lámpara, acentos, etiquetas de sección    |
 | `interactive` | `#3DD9C5` | Todo lo clicable (botones, enlaces, foco) |
-| `text` | `#EDE9FE` | Texto principal |
-| `text-muted` | `#B3A9DB` | Texto secundario |
+| `text`        | `#EDE9FE` | Texto principal                           |
+| `text-muted`  | `#B3A9DB` | Texto secundario                          |
 
 > `primary` sobre `bg` ≈ 4,1:1: solo para títulos grandes y UI, no para texto pequeño.
 
@@ -93,9 +93,9 @@ Estructura clásica de Astro con pocos retoques:
 
 All commands are run from the root of the project, from a terminal:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
+| Command                | Action                                           |
+| :--------------------- | :----------------------------------------------- |
+| `pnpm install`         | Installs dependencies                            |
 | `pnpm dev`             | Starts local dev server at `localhost:4321`      |
 | `pnpm build`           | Build your production site to `./dist/`          |
 | `pnpm preview`         | Preview your build locally, before deploying     |
