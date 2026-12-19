@@ -1,0 +1,21 @@
+---
+import FeaturedProjects from "./sections/FeaturedProjects.astro";
+import Footer from "./sections/Footer.astro";
+import Hero from "./sections/Hero.astro";
+import Nav from "./sections/Nav.astro";
+import ProfileSheets from "./sections/ProfileSheets.astro";
+import SkillsShelf from "./sections/SkillsShelf.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<!-- Shared by / and /en/: the language comes from the URL -->
+<BaseLayout>
+  <Nav />
+  <main>
+    <Hero />
+    <FeaturedProjects />
+    <SkillsShelf />
+    <ProfileSheets />
+  </main>
+  <Footer />
+</BaseLayout>
