@@ -4,6 +4,12 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
+  // Spanish is the default language and has no URL prefix; English lives under /en/
+  i18n: {
+    locales: ["es", "en"],
+    defaultLocale: "es",
+    routing: { prefixDefaultLocale: false },
+  },
   // Fonts are downloaded at build time and served from our own domain
   fonts: [
     {

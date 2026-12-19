@@ -1,0 +1,52 @@
+---
+import { Font } from "astro:assets";
+import "../styles/global.css";
+import { defaultLang } from "../i18n/ui";
+import {
+  getLangFromUrl,
+  getPathInLang,
+  supportedLangs,
+  useTranslations,
+} from "../i18n/utils";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const { title = t("site.title"), description = t("site.description") } =
+  Astro.props;
+
+const alternates = supportedLangs.map((alternateLang) => ({
+  hreflang: alternateLang,
+  href: getPathInLang(Astro.url, alternateLang),
+}));
+const defaultAlternateHref = getPathInLang(Astro.url, defaultLang);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {
+      alternates.map(({ hreflang, href }) => (
+        <link rel="alternate" hreflang={hreflang} href={href} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={defaultAlternateHref} />
+    <Font cssVariable="--font-space-grotesk" />
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-jetbrains-mono" />
+  </head>
+  <body class="bg-bg text-text font-body">
+    <slot />
+  </body>
+</html>
