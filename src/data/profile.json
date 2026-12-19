@@ -1,0 +1,73 @@
+[
+  {
+    "id": "profile",
+    "name": "[Nombre Apellido]",
+    "role": {
+      "es": "[Rol profesional]",
+      "en": "[Professional role]"
+    },
+    "tagline": {
+      "es": "[Frase breve sobre lo que haces]",
+      "en": "[Short sentence about what you do]"
+    },
+    "contact": {
+      "email": "[correo@ejemplo.com]",
+      "github": "https://github.com/[usuario]",
+      "linkedin": "https://linkedin.com/in/[usuario]"
+    },
+    "sheet": {
+      "class": {
+        "es": "[Clase]",
+        "en": "[Class]"
+      },
+      "stats": [
+        {
+          "label": {
+            "es": "[Atributo 1]",
+            "en": "[Stat 1]"
+          },
+          "value": 80
+        },
+        {
+          "label": {
+            "es": "[Atributo 2]",
+            "en": "[Stat 2]"
+          },
+          "value": 70
+        },
+        {
+          "label": {
+            "es": "[Atributo 3]",
+            "en": "[Stat 3]"
+          },
+          "value": 60
+        },
+        {
+          "label": {
+            "es": "[Atributo 4]",
+            "en": "[Stat 4]"
+          },
+          "value": 50
+        }
+      ],
+      "base": {
+        "es": "[Ciudad, País]",
+        "en": "[City, Country]"
+      },
+      "languages": [
+        {
+          "es": "[Idioma 1]",
+          "en": "[Language 1]"
+        },
+        {
+          "es": "[Idioma 2]",
+          "en": "[Language 2]"
+        }
+      ],
+      "mode": {
+        "es": "[Modalidad de trabajo]",
+        "en": "[Work mode]"
+      }
+    }
+  }
+]

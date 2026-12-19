@@ -1,0 +1,20 @@
+[
+  {
+    "id": "certification-1",
+    "title": {
+      "es": "[Título del certificado]",
+      "en": "[Certificate title]"
+    },
+    "issuer": "[Emisor]",
+    "year": 2000
+  },
+  {
+    "id": "certification-2",
+    "title": {
+      "es": "[Título del certificado]",
+      "en": "[Certificate title]"
+    },
+    "issuer": "[Emisor]",
+    "year": 2000
+  }
+]
