@@ -1,0 +1,58 @@
+---
+import { getCollection } from "astro:content";
+import Spine from "../ui/Spine.astro";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const categories = ["language", "framework", "tool", "infra"] as const;
+// Books of different heights, repeated in order
+const spineHeights = [200, 180, 220, 190];
+
+const shelfSkills = (await getCollection("skills")).filter(
+  (skill) => skill.data.onShelf,
+);
+const shelves = categories
+  .map((category) => ({
+    category,
+    skills: shelfSkills.filter((skill) => skill.data.category === category),
+  }))
+  .filter((shelf) => shelf.skills.length > 0);
+---
+
+<section id="skills" class="scroll-mt-4 border-y border-border bg-bg-alt">
+  <div class="mx-auto flex max-w-300 flex-wrap items-center gap-12 px-8 py-20">
+    <div class="min-w-0 flex-[1_1_340px]">
+      <p class="mb-2 font-mono text-mono-sm text-warm">{t("skills.label")}</p>
+      <h2 class="mb-4 font-display text-h2 leading-[1.1]">
+        {t("skills.title")}
+      </h2>
+      <p class="text-text-muted">{t("skills.description")}</p>
+    </div>
+    <div class="flex min-w-0 flex-[1_1_560px] flex-col gap-8">
+      {shelves.map((shelf) => (
+        <div class="min-w-0">
+          <h3 class="mb-3 font-mono text-mono font-semibold tracking-wider text-text-muted">
+            {t(`skills.category.${shelf.category}`)}
+          </h3>
+          <ul
+            tabindex="0"
+            aria-label={t(`skills.category.${shelf.category}`)}
+            class="flex items-end gap-2.5 overflow-x-auto border-b-10 border-wood px-6 pt-3"
+          >
+            {shelf.skills.map((skill, index) => (
+              <li class="flex">
+                <Spine
+                  name={skill.data.name}
+                  monogram={skill.data.logo}
+                  height={spineHeights[index % spineHeights.length]}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

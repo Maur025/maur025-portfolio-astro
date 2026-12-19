@@ -1,14 +1,18 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import FeaturedProjects from "../../components/sections/FeaturedProjects.astro";
 import Footer from "../../components/sections/Footer.astro";
 import Hero from "../../components/sections/Hero.astro";
 import Nav from "../../components/sections/Nav.astro";
+import SkillsShelf from "../../components/sections/SkillsShelf.astro";
 ---
 
 <BaseLayout>
   <Nav />
   <main>
     <Hero />
+    <FeaturedProjects />
+    <SkillsShelf />
   </main>
   <Footer />
 </BaseLayout>

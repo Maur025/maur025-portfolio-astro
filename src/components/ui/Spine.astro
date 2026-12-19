@@ -8,64 +8,29 @@ interface Props {
   height?: number;
   /** Selected spine rises and gets a cyan outline. */
   selected?: boolean;
-  /** Renders a link when set; a button otherwise. */
+  /** Renders a link when set; a static (non-interactive) spine otherwise. */
   href?: string;
 }
 
 const { name, monogram, height = 200, selected = false, href } = Astro.props;
 
-const Tag = href ? "a" : "button";
+const Tag = href ? "a" : "div";
 
 const classes = [
-  "flex min-h-11 w-15.5 shrink-0 flex-col items-center gap-3 rounded-t-md rounded-b-xs bg-primary pt-3 text-text shadow-[inset_-6px_0_0_rgba(0,0,0,0.18)] transition-transform",
+  "flex w-15.5 shrink-0 flex-col items-center gap-3 rounded-t-md rounded-b-xs bg-primary pt-3 text-text shadow-[inset_-6px_0_0_rgba(0,0,0,0.18)] transition-transform",
   selected
     ? "-translate-y-2.5 outline-2 outline-offset-3 outline-interactive"
-    : "hover:-translate-y-1",
+    : href && "hover:-translate-y-1",
 ];
 ---
 
-{href ? (
-  <a
-    href={href}
-    class:list={classes}
-    style={`height: ${height}px`}
-    aria-label={name}
-    aria-current={selected ? "true" : undefined}
-  >
-    <Fragment>
-      <span class="flex size-9.5 items-center justify-center rounded-full bg-bg font-mono text-mono font-semibold text-interactive">
-        {monogram}
-      </span>
-      <span class="[writing-mode:vertical-rl] rotate-180 font-display text-body font-bold">
-        {name}
-      </span>
-    </Fragment>
-  </a>
-) : (
-  <button
-    type="button"
-    class:list={classes}
-    style={`height: ${height}px`}
-    aria-label={name}
-    aria-pressed={selected ? "true" : "false"}
-  >
-    <span class="flex size-9.5 items-center justify-center rounded-full bg-bg font-mono text-mono font-semibold text-interactive">
-      {monogram}
-    </span>
-    <span class="[writing-mode:vertical-rl] rotate-180 font-display text-body font-bold">
-      {name}
-    </span>
-  </button>
-)}
----
 <Tag
   href={href}
-  type={href ? undefined : "button"}
+  role={href ? undefined : "img"}
   class:list={classes}
   style={`height: ${height}px`}
   aria-label={name}
   aria-current={href && selected ? "true" : undefined}
-  aria-pressed={href ? undefined : selected ? "true" : "false"}
 >
   <span class="flex size-9.5 items-center justify-center rounded-full bg-bg font-mono text-mono font-semibold text-interactive">
     {monogram}
