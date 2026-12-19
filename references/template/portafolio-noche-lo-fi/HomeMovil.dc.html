@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Home móvil</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1A1430}
+a{color:#3DD9C5}
+</style>
+</helmet>
+<div style="width: 390px; background: #1A1430; color: #EDE9FE; font-family: Inter, sans-serif; font-size: 16px; line-height: 1.6">
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid #3D3270">
+<a href="Main.dc.html" style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #EDE9FE; text-decoration: none; font-size: 15px">[nombre]<span style="color: #3DD9C5">.dev</span></a>
+<div style="display: flex; gap: 8px">
+<button style="background: transparent; color: #EDE9FE; border: 1px solid #3D3270; border-radius: 10px; min-width: 44px; height: 44px; font: 600 13px 'JetBrains Mono', monospace">EN</button>
+<button aria-label="Abrir menú" style="background: transparent; color: #EDE9FE; border: 1px solid #3D3270; border-radius: 10px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</header>
+
+<section style="padding: 32px 20px 40px">
+<h1 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em">[Nombre Apellido]</h1>
+<p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FFB547">Backend Developer · Java &amp; Spring Boot</p>
+<p style="margin: 0 0 24px; color: #B3A9DB">[Una frase breve: qué construyes y qué buscas.]</p>
+<a href="#" style="display: flex; justify-content: center; background: #3DD9C5; color: #1A1430; padding: 14px; border-radius: 12px; text-decoration: none; font-weight: 600; margin-bottom: 24px">Descargar CV</a>
+<div style="background: #120E22; border: 1px solid #3D3270; border-radius: 16px; overflow: hidden">
+<div style="height: 190px; position: relative; background: #1F1840">
+<div style="position: absolute; left: 36px; right: 36px; top: 30px; bottom: 0; background: #2A2150; clip-path: polygon(50% 0, 100% 30%, 100% 75%, 50% 100%, 0 75%, 0 30%)"></div>
+<div style="position: absolute; left: 50%; top: 78px; width: 120px; height: 120px; margin-left: -20px; border-radius: 50%; background: #FFB547; opacity: 0.2"></div>
+<div style="position: absolute; left: 50%; top: 110px; margin-left: 14px; width: 40px; height: 26px; background: #3DD9C5; opacity: 0.85; border-radius: 3px"></div>
+</div>
+<div style="padding: 16px">
+<p style="margin: 0 0 4px; font-weight: 600">Hay una habitación en 3D</p>
+<p style="margin: 0 0 14px; font-size: 14px; color: #B3A9DB">Funciona mejor en computadora. En el celular puede ir lenta y gastar batería.</p>
+<button style="width: 100%; background: transparent; color: #3DD9C5; border: 1.5px solid #3DD9C5; border-radius: 12px; min-height: 48px; font: 600 15px Inter, sans-serif">Explorar en 3D</button>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 20px 40px">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FFB547">01 / proyectos</p>
+<h2 style="margin: 0 0 18px; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Proyectos destacados</h2>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="3">
+<a href="Proyecto.dc.html" style="display: block; background: #2A2150; border: 1px solid #3D3270; border-radius: 14px; overflow: hidden; text-decoration: none; color: #EDE9FE">
+<div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #221A44; border-bottom: 1px solid #3D3270; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB"><span>{{p.file}}</span><span style="color: #FFB547">{{p.tag}}</span></div>
+<div style="padding: 16px">
+<h3 style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 20px">{{p.title}}</h3>
+<p style="margin: 0 0 12px; font-size: 14px; color: #B3A9DB">[Resumen en una línea.]</p>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">{{p.stack}}</span>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 32px 0 40px; background: #150F29; border-top: 1px solid #3D3270; border-bottom: 1px solid #3D3270">
+<div style="padding: 0 20px">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FFB547">02 / skills</p>
+<h2 style="margin: 0 0 18px; font-family: 'Space Grotesk', sans-serif; font-size: 28px">El estante</h2>
+</div>
+<div style="display: flex; gap: 8px; align-items: flex-end; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #4A3D85 transparent; padding: 0 20px; border-bottom: 8px solid #4A3D85; margin: 0 20px; min-height: 180px">
+<sc-for list="{{books}}" as="b" hint-placeholder-count="6">
+<a href="Skills.dc.html" style="flex: none; width: 46px; height: {{b.h}}px; background: #7C5CFF; border-radius: 4px 4px 2px 2px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 8px; box-sizing: border-box; color: #EDE9FE; text-decoration: none">
+<span style="width: 30px; height: 30px; border-radius: 50%; background: #1A1430; color: #3DD9C5; display: flex; align-items: center; justify-content: center; font: 600 11px 'JetBrains Mono', monospace">{{b.mono}}</span>
+<span style="writing-mode: vertical-rl; transform: rotate(180deg); font: 700 13px 'Space Grotesk', sans-serif">{{b.name}}</span>
+</a>
+</sc-for>
+</div>
+<div style="padding: 16px 20px 0"><a href="Skills.dc.html" style="font-weight: 600">Ver todas las skills →</a></div>
+</section>
+
+<section style="padding: 40px 20px">
+<div style="background: #F4EFE6; color: #2A2150; border-radius: 6px; padding: 22px; transform: rotate(-1deg); box-shadow: 0 14px 32px rgba(0,0,0,0.4); display: flex; gap: 16px; margin-bottom: 24px">
+<div data-picture-slot="" style="width: 92px; height: 112px; flex: none; background: #E3DACB; border: 2px solid #2A2150; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5A4A9E">Tu foto</div>
+<div>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5A4A9E">FICHA DE PERSONAJE</p>
+<p style="margin: 2px 0 8px; font: 700 20px/1.1 'Space Grotesk', sans-serif">[Nombre Apellido]</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px">Clase: Backend<br>Base: [Ciudad]</p>
+</div>
+</div>
+<a href="SobreMi.dc.html" style="font-weight: 600">Leer más sobre mí →</a>
+</section>
+
+<footer style="padding: 32px 20px 40px; border-top: 1px solid #3D3270">
+<p style="margin: 0 0 4px; font: 700 24px 'Space Grotesk', sans-serif">¿Hablamos?</p>
+<p style="margin: 0 0 18px; color: #B3A9DB">[correo@dominio.dev]</p>
+<div style="display: flex; gap: 10px; margin-bottom: 20px">
+<a href="#" style="flex: 1 1 0; text-align: center; padding: 12px; border: 1px solid #3D3270; border-radius: 10px; color: #EDE9FE; text-decoration: none">GitHub</a>
+<a href="#" style="flex: 1 1 0; text-align: center; padding: 12px; border: 1px solid #3D3270; border-radius: 10px; color: #EDE9FE; text-decoration: none">LinkedIn</a>
+</div>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">© 2026 [Nombre]</p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      projects: [
+        { file: 'proyecto-uno.app', tag: 'caso de estudio', title: '[Proyecto 1]', stack: 'Java · Spring Boot · PostgreSQL' },
+        { file: 'proyecto-dos.app', tag: 'caso de estudio', title: '[Proyecto 2]', stack: 'Rust · CLI' },
+        { file: 'proyecto-tres.app', tag: 'proyecto', title: '[Proyecto 3]', stack: 'TypeScript · Astro' }
+      ],
+      books: [
+        { name: 'Java', mono: 'J', h: 160 }, { name: 'TypeScript', mono: 'TS', h: 172 },
+        { name: 'Python', mono: 'Py', h: 150 }, { name: 'Rust', mono: 'Rs', h: 165 },
+        { name: 'Spring', mono: 'SB', h: 158 }, { name: 'Docker', mono: 'D', h: 148 }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

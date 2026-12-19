@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Proyecto · caso de estudio</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1A1430}
+a{color:#3DD9C5}a:hover{color:#8EF0E3}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #1A1430; color: #EDE9FE; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.65">
+
+<header style="border-bottom: 1px solid #3D3270">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a href="Main.dc.html" style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #EDE9FE; text-decoration: none; font-size: 15px">[nombre]<span style="color: #3DD9C5">.dev</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; flex-grow: 1">
+<a href="Proyecto.dc.html" aria-current="page" style="padding: 10px 14px; text-decoration: none; color: #3DD9C5; border-bottom: 2px solid #3DD9C5">Proyectos</a>
+<a href="SobreMi.dc.html" style="padding: 10px 14px; text-decoration: none; color: #EDE9FE">Sobre mí</a>
+<a href="Skills.dc.html" style="padding: 10px 14px; text-decoration: none; color: #EDE9FE">Skills</a>
+</div>
+<a href="Main.dc.html#cv" style="border: 1.5px solid #3DD9C5; color: #3DD9C5; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; min-height: 44px; box-sizing: border-box">CV</a>
+</nav>
+</header>
+
+<article style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 96px">
+<p style="margin: 0 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B3A9DB"><a href="Main.dc.html">inicio</a> / <a href="Proyecto.dc.html">proyectos</a> / proyecto-uno</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; margin-bottom: 40px">
+<div style="flex: 999 1 560px; min-width: 0">
+<p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FFB547">caso de estudio · [año]</p>
+<h1 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em">[Proyecto 1]</h1>
+<p style="margin: 0; font-size: 20px; color: #B3A9DB; max-width: 680px">[Resumen en una línea: el problema que resuelve y para quién. También sirve como meta description.]</p>
+</div>
+<div style="flex: 1 1 260px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#" style="display: inline-flex; align-items: center; gap: 8px; background: #3DD9C5; color: #1A1430; padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; min-height: 44px; box-sizing: border-box">Ver demo</a>
+<a href="#" style="display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid #3D3270; color: #EDE9FE; padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; min-height: 44px; box-sizing: border-box">Repositorio</a>
+</div>
+</div>
+
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 21 / 9; background: #2A2150; border: 1px solid #3D3270; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #B3A9DB; margin-bottom: 48px">Captura principal del proyecto</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<aside style="flex: 1 1 260px; min-width: 0; background: #2A2150; border: 1px solid #3D3270; border-radius: 16px; padding: 24px">
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px">
+<div><dt style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">ROL</dt><dd style="margin: 4px 0 0; font-weight: 600">[Backend / Full stack]</dd></div>
+<div><dt style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">DURACIÓN</dt><dd style="margin: 4px 0 0; font-weight: 600">[X meses]</dd></div>
+<div><dt style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">EQUIPO</dt><dd style="margin: 4px 0 0; font-weight: 600">[Solo / N personas]</dd></div>
+<div><dt style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">STACK</dt>
+<dd style="margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{stack}}" as="s" hint-placeholder-count="4"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #1A1430; border: 1px solid #3D3270">{{s}}</span></sc-for>
+</dd></div>
+</dl>
+<hr style="border: 0; border-top: 1px solid #3D3270; margin: 24px 0 16px">
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">EN ESTA PÁGINA</p>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="#problema" style="padding: 6px 0">El problema</a>
+<a href="#decisiones" style="padding: 6px 0">Decisiones</a>
+<a href="#arquitectura" style="padding: 6px 0">Arquitectura</a>
+<a href="#resultado" style="padding: 6px 0">Resultado y aprendizajes</a>
+</div>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0; max-width: 760px">
+<section id="problema" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 32px">El problema</h2>
+<p style="margin: 0; color: #B3A9DB">[Contexto: qué pasaba antes, quién tenía el problema y por qué importaba. Dos o tres párrafos como máximo.]</p>
+</section>
+
+<section id="decisiones" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 20px; font-family: 'Space Grotesk', sans-serif; font-size: 32px">Decisiones</h2>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{decisions}}" as="d" hint-placeholder-count="3">
+<div style="background: #2A2150; border: 1px solid #3D3270; border-radius: 14px; padding: 20px 22px; display: flex; gap: 18px">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 10px; background: #1A1430; color: #FFB547; font-family: 'JetBrains Mono', monospace; font-weight: 600; display: flex; align-items: center; justify-content: center">{{d.n}}</span>
+<div>
+<h3 style="margin: 0 0 6px; font-size: 18px">{{d.title}}</h3>
+<p style="margin: 0; color: #B3A9DB; font-size: 15px">[Qué opciones había, cuál elegiste y qué sacrificaste.]</p>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="arquitectura" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 20px; font-family: 'Space Grotesk', sans-serif; font-size: 32px">Arquitectura</h2>
+<figure style="margin: 0; background: #120E22; border: 1px solid #3D3270; border-radius: 16px; padding: 32px 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px">
+<sc-for list="{{arch}}" as="a" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="background: #2A2150; border: 1.5px solid {{a.border}}; border-radius: 12px; padding: 12px 14px; min-width: 100px; text-align: center">
+<div style="font-weight: 600">{{a.name}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">{{a.tech}}</div>
+</div>
+<sc-if value="{{a.arrow}}" hint-placeholder-val="{{true}}"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" stroke="#B3A9DB" stroke-width="2" aria-hidden="true"><path d="M0 8h24m-6-6l6 6-6 6"></path></svg></sc-if>
+</div>
+</sc-for>
+</div>
+<figcaption style="margin-top: 20px; text-align: center; font-size: 14px; color: #B3A9DB">[Diagrama provisional: reemplazar por la arquitectura real.]</figcaption>
+</figure>
+</section>
+
+<section id="resultado">
+<h2 style="margin: 0 0 20px; font-family: 'Space Grotesk', sans-serif; font-size: 32px">Resultado y aprendizajes</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px">
+<div style="border-top: 3px solid #FFB547; background: #2A2150; border-radius: 0 0 12px 12px; padding: 18px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">[métrica]</div><div style="color: #B3A9DB; font-size: 14px">[qué mide]</div></div>
+<div style="border-top: 3px solid #FFB547; background: #2A2150; border-radius: 0 0 12px 12px; padding: 18px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">[métrica]</div><div style="color: #B3A9DB; font-size: 14px">[qué mide]</div></div>
+<div style="border-top: 3px solid #FFB547; background: #2A2150; border-radius: 0 0 12px 12px; padding: 18px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">[métrica]</div><div style="color: #B3A9DB; font-size: 14px">[qué mide]</div></div>
+</div>
+<p style="margin: 0; color: #B3A9DB">[Qué aprendiste y qué harías distinto la próxima vez.]</p>
+</section>
+</div>
+</div>
+
+<nav aria-label="Más proyectos" style="margin-top: 80px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between">
+<a href="Proyecto.dc.html" style="flex: 1 1 300px; background: #2A2150; border: 1px solid #3D3270; border-radius: 14px; padding: 20px 24px; text-decoration: none; color: #EDE9FE"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">← anterior</span><br><strong style="font-size: 18px">[Proyecto 3]</strong></a>
+<a href="Proyecto.dc.html" style="flex: 1 1 300px; background: #2A2150; border: 1px solid #3D3270; border-radius: 14px; padding: 20px 24px; text-decoration: none; color: #EDE9FE; text-align: right"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">siguiente →</span><br><strong style="font-size: 18px">[Proyecto 2]</strong></a>
+</nav>
+</article>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2520}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      stack: ['Java 25', 'Spring Boot', 'PostgreSQL', 'Docker'],
+      decisions: [
+        { n: '01', title: '[Decisión de arquitectura]' },
+        { n: '02', title: '[Decisión de datos o persistencia]' },
+        { n: '03', title: '[Decisión de pruebas o despliegue]' }
+      ],
+      arch: [
+        { name: 'Cliente', tech: '[web]', border: '#3D3270', arrow: true },
+        { name: 'API', tech: 'Spring Boot', border: '#7C5CFF', arrow: true },
+        { name: 'Servicio', tech: '[dominio]', border: '#7C5CFF', arrow: true },
+        { name: 'Base de datos', tech: 'PostgreSQL', border: '#3D3270', arrow: false }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

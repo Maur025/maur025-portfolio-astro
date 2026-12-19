@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Skills</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1A1430}
+a{color:#3DD9C5}a:hover{color:#8EF0E3}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #1A1430; color: #EDE9FE; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+
+<header style="border-bottom: 1px solid #3D3270">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a href="Main.dc.html" style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #EDE9FE; text-decoration: none; font-size: 15px">[nombre]<span style="color: #3DD9C5">.dev</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; flex-grow: 1">
+<a href="Proyecto.dc.html" style="padding: 10px 14px; text-decoration: none; color: #EDE9FE">Proyectos</a>
+<a href="SobreMi.dc.html" style="padding: 10px 14px; text-decoration: none; color: #EDE9FE">Sobre mí</a>
+<a href="Skills.dc.html" aria-current="page" style="padding: 10px 14px; text-decoration: none; color: #3DD9C5; border-bottom: 2px solid #3DD9C5">Skills</a>
+</div>
+<a href="Main.dc.html#cv" style="border: 1.5px solid #3DD9C5; color: #3DD9C5; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; min-height: 44px; box-sizing: border-box">CV</a>
+</nav>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 96px">
+<p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FFB547">skills</p>
+<h1 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 52px; line-height: 1.05">El estante</h1>
+<p style="margin: 0 0 48px; color: #B3A9DB; font-size: 18px; max-width: 620px">Elige un libro para abrirlo. Cada tecnología enlaza con los proyectos donde la usé.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
+<sc-for list="{{shelves}}" as="sh" hint-placeholder-count="3">
+<section>
+<h2 style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: #B3A9DB; letter-spacing: 0.06em">{{sh.label}}</h2>
+<div style="display: flex; align-items: flex-end; gap: 8px; padding: 0 16px; border-bottom: 10px solid #4A3D85; min-height: 200px; background: #150F29; border-radius: 10px 10px 0 0">
+<sc-for list="{{sh.books}}" as="b" hint-placeholder-count="4">
+<button onClick="{{b.pick}}" aria-pressed="{{b.selected}}" aria-label="{{b.name}}" style="width: 54px; height: {{b.h}}px; background: #7C5CFF; border: 0; outline: {{b.ring}}; outline-offset: 3px; border-radius: 5px 5px 2px 2px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 0 0; cursor: pointer; color: #EDE9FE; box-shadow: inset -5px 0 0 rgba(0,0,0,0.18); transform: translateY({{b.lift}}px)">
+<span style="width: 34px; height: 34px; border-radius: 50%; background: #1A1430; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #3DD9C5">{{b.mono}}</span>
+<span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">{{b.name}}</span>
+</button>
+</sc-for>
+<div style="flex-grow: 1"></div>
+</div>
+</section>
+</sc-for>
+</div>
+
+<aside aria-live="polite" style="flex: 1 1 340px; min-width: 0; display: flex; background: #F4EFE6; color: #2A2150; border-radius: 6px; box-shadow: 0 22px 48px rgba(0,0,0,0.4); overflow: hidden">
+<div style="width: 18px; background: #7C5CFF; flex: none"></div>
+<div style="padding: 28px 28px 32px; flex-grow: 1; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px">
+<span style="width: 48px; height: 48px; border-radius: 50%; background: #2A2150; color: #3DD9C5; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 600">{{sel.mono}}</span>
+<div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.1">{{sel.name}}</h2>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5A4A9E">{{sel.cat}}</p>
+</div>
+</div>
+<p style="margin: 0 0 20px; font-size: 15px">[Cómo usas esta tecnología, desde cuándo y qué tan a fondo la conoces.]</p>
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5A4A9E">USADO EN</p>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px">
+<a href="Proyecto.dc.html" style="color: #5A4A9E; font-weight: 600">[Proyecto 1] →</a>
+<a href="Proyecto.dc.html" style="color: #5A4A9E; font-weight: 600">[Proyecto 2] →</a>
+</div>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5A4A9E; border-top: 1.5px dashed #B3A9DB; padding-top: 12px">pág. 1 · se cierra con Esc</p>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  state = { picked: 'java' };
+  renderVals() {
+    const data = [
+      { label: 'LENGUAJES', cat: 'Lenguaje', books: [
+        ['java', 'Java', 'J', 190], ['ts', 'TypeScript', 'TS', 180], ['py', 'Python', 'Py', 170], ['rs', 'Rust', 'Rs', 185], ['kt', 'Kotlin', 'Kt', 165] ] },
+      { label: 'FRAMEWORKS', cat: 'Framework', books: [
+        ['spring', 'Spring Boot', 'SB', 190], ['node', 'Node.js', 'N', 170], ['astro', 'Astro', 'A', 160] ] },
+      { label: 'HERRAMIENTAS', cat: 'Herramienta', books: [
+        ['docker', 'Docker', 'D', 170], ['pg', 'PostgreSQL', 'PG', 185], ['git', 'Git', 'G', 150] ] }
+    ];
+    let sel = null;
+    const shelves = data.map((sh) => ({
+      label: sh.label,
+      books: sh.books.map(([id, name, mono, h]) => {
+        const selected = this.state.picked === id;
+        if (selected) sel = { name, mono, cat: sh.cat };
+        return { name, mono, h, selected: selected ? 'true' : 'false',
+          ring: selected ? '2px solid #3DD9C5' : 'none', lift: selected ? -14 : 0,
+          pick: () => this.setState({ picked: id }) };
+      })
+    }));
+    return { shelves, sel: sel || { name: 'Java', mono: 'J', cat: 'Lenguaje' } };
+  }
+}
+</script>
+</body>
+</html>

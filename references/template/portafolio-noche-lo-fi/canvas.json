@@ -1,0 +1,100 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2600,
+      "title": "Home (versión HTML)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Proyecto.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 2520,
+      "title": "Proyecto · caso de estudio",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "SobreMi.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1800,
+      "title": "Sobre mí",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Skills.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1300,
+      "title": "Skills",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Sistema.dc.html",
+      "x": 0,
+      "y": 3100,
+      "w": 1440,
+      "h": 1240,
+      "title": "Sistema visual: tokens y componentes"
+    },
+    {
+      "file": "Laptop.dc.html",
+      "x": 1520,
+      "y": 3100,
+      "w": 1280,
+      "h": 800,
+      "title": "UI dentro del 3D: pantalla de la laptop (16:10)",
+      "is_interactive": true
+    },
+    {
+      "file": "HomeMovil.dc.html",
+      "x": 2880,
+      "y": 3100,
+      "w": 390,
+      "h": 2400,
+      "title": "Home móvil"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t1",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 6000,
+      "text": "Páginas HTML (SEO y versión simple)",
+      "kind": "title1"
+    },
+    {
+      "id": "t2",
+      "x": 0,
+      "y": 2840,
+      "w": 240,
+      "maxW": 3270,
+      "text": "Sistema visual, UI del 3D y móvil",
+      "kind": "title1"
+    },
+    {
+      "id": "n1",
+      "x": 4560,
+      "y": 1400,
+      "w": 420,
+      "text": "Todo el contenido es placeholder: [corchetes] = dato real pendiente. Los logos de tecnologías son monogramas provisionales.",
+      "fill": "purple"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

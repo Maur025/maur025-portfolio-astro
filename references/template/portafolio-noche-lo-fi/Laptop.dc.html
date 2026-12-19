@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pantalla de la laptop</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1280px; height: 800px; position: relative; overflow: hidden; background: #150F29; color: #EDE9FE; font-family: Inter, sans-serif; font-size: 15px; line-height: 1.5">
+<div style="position: absolute; right: -120px; bottom: -160px; width: 620px; height: 620px; border-radius: 50%; border: 2px solid #2A2150"></div>
+<div style="position: absolute; right: 20px; bottom: -40px; width: 340px; height: 340px; border-radius: 50%; border: 2px solid #2A2150"></div>
+
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 40px; background: #1A1430; border-bottom: 1px solid #3D3270; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<span style="font-weight: 600">[nombre]<span style="color: #3DD9C5">OS</span></span>
+<span style="color: #B3A9DB">proyectos · 23:47</span>
+</div>
+
+<div style="position: absolute; left: 32px; top: 72px; display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{apps}}" as="a" hint-placeholder-count="5">
+<button onClick="{{a.open}}" style="width: 104px; background: {{a.bg}}; border: 1.5px solid {{a.border}}; border-radius: 12px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; color: #EDE9FE; font: 500 13px Inter, sans-serif">
+<span style="width: 52px; height: 52px; border-radius: 14px; background: #7C5CFF; display: flex; align-items: center; justify-content: center; font: 700 18px 'Space Grotesk', sans-serif; box-shadow: inset 0 -6px 0 rgba(0,0,0,0.2)">{{a.mono}}</span>
+{{a.name}}
+</button>
+</sc-for>
+</div>
+
+<section aria-label="Ventana del proyecto" style="position: absolute; left: 190px; top: 72px; width: 860px; height: 620px; background: #2A2150; border: 1px solid #3D3270; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #221A44; border-bottom: 1px solid #3D3270; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B3A9DB">
+<span>{{cur.file}}</span>
+<span style="display: flex; gap: 8px">
+<a href="Proyecto.dc.html" style="color: #3DD9C5; text-decoration: none; padding: 4px 8px; border: 1px solid #3D3270; border-radius: 6px">abrir página ↗</a>
+<button aria-label="Cerrar ventana" style="background: transparent; border: 1px solid #3D3270; color: #EDE9FE; border-radius: 6px; width: 30px; height: 28px; cursor: pointer">✕</button>
+</span>
+</div>
+<div style="display: flex; flex-grow: 1; min-height: 0">
+<div style="flex: 1 1 0; padding: 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FFB547">{{cur.tag}}</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.05">{{cur.title}}</h1>
+<p style="margin: 0; color: #B3A9DB; font-size: 16px">[Resumen en una línea: el problema que resuelve y para quién.]</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{cur.stack}}" as="s" hint-placeholder-count="3"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #1A1430; border: 1px solid #3D3270">{{s}}</span></sc-for>
+</div>
+<div style="background: #1A1430; border: 1px solid #3D3270; border-radius: 10px; padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B3A9DB; line-height: 1.7">
+<span style="color: #3DD9C5">$</span> ./destacados<br>
+→ [logro o decisión clave 1]<br>
+→ [logro o decisión clave 2]<br>
+→ [logro o decisión clave 3]
+</div>
+<div style="display: flex; gap: 10px; margin-top: auto">
+<a href="#" style="background: #3DD9C5; color: #1A1430; padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; min-height: 44px; box-sizing: border-box">Ver demo</a>
+<a href="#" style="border: 1.5px solid #3D3270; color: #EDE9FE; padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; min-height: 44px; box-sizing: border-box">Repositorio</a>
+</div>
+</div>
+<div style="width: 360px; flex: none; padding: 28px 28px 28px 0; display: flex; flex-direction: column; gap: 14px">
+<div style="flex-grow: 1; background: #1F1840; border: 1px solid #3D3270; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #B3A9DB; font-size: 14px">Captura</div>
+<div style="height: 120px; background: #1F1840; border: 1px solid #3D3270; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #B3A9DB; font-size: 14px">Captura 2</div>
+</div>
+</div>
+</section>
+
+<div style="position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; background: #1A1430; border: 1px solid #3D3270; border-radius: 14px; padding: 8px 10px 8px 16px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">{{count}} proyectos</span>
+<button style="display: flex; align-items: center; gap: 8px; background: transparent; color: #3DD9C5; border: 1.5px solid #3DD9C5; padding: 8px 14px; border-radius: 10px; font: 600 14px Inter, sans-serif; min-height: 44px; cursor: pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Volver a la habitación <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; opacity: 0.8">Esc</span></button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  state = { open: 0 };
+  renderVals() {
+    const list = [
+      { mono: 'P1', name: '[Proyecto 1]', file: 'proyecto-uno.app', tag: 'caso de estudio', title: '[Proyecto 1]', stack: ['Java', 'Spring Boot', 'PostgreSQL'] },
+      { mono: 'P2', name: '[Proyecto 2]', file: 'proyecto-dos.app', tag: 'caso de estudio', title: '[Proyecto 2]', stack: ['Rust', 'CLI'] },
+      { mono: 'P3', name: '[Proyecto 3]', file: 'proyecto-tres.app', tag: 'proyecto', title: '[Proyecto 3]', stack: ['TypeScript', 'Astro'] },
+      { mono: 'P4', name: '[Proyecto 4]', file: 'proyecto-cuatro.app', tag: 'proyecto', title: '[Proyecto 4]', stack: ['Kotlin', 'Compose'] },
+      { mono: 'P5', name: '[Proyecto 5]', file: 'proyecto-cinco.app', tag: 'proyecto', title: '[Proyecto 5]', stack: ['Python'] }
+    ];
+    const apps = list.map((p, i) => {
+      const on = this.state.open === i;
+      return { ...p, bg: on ? '#2A2150' : 'transparent', border: on ? '#3DD9C5' : 'transparent', open: () => this.setState({ open: i }) };
+    });
+    return { apps, cur: list[this.state.open], count: list.length };
+  }
+}
+</script>
+</body>
+</html>

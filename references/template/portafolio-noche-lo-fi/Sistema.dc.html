@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sistema visual</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1440px; min-height: 1240px; box-sizing: border-box; padding: 64px 72px; background: #1A1430; color: #EDE9FE; font-family: Inter, sans-serif; font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<div>
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FFB547">theme/tokens.ts</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; line-height: 1.05">Noche lo-fi · sistema visual</h1>
+</div>
+<p style="margin: 0; max-width: 420px; color: #B3A9DB">Nombres por función, nunca por color. Los mismos tokens alimentan las variables CSS y los materiales de Three.js.</p>
+</div>
+
+<section>
+<h2 style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B3A9DB; letter-spacing: 0.06em">COLOR</h2>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px">
+<sc-for list="{{colors}}" as="c" hint-placeholder-count="7">
+<div style="border: 1px solid #3D3270; border-radius: 14px; overflow: hidden; background: #2A2150">
+<div style="height: 96px; background: {{c.hex}}; border-bottom: 1px solid #3D3270"></div>
+<div style="padding: 12px 14px">
+<div style="font-family: 'JetBrains Mono', monospace; font-weight: 600">{{c.name}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">{{c.hex}}</div>
+<div style="font-size: 13px; color: #B3A9DB; margin-top: 6px">{{c.use}}</div>
+</div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; color: #B3A9DB"><span style="color: #FFB547">Ojo:</span> primary sobre bg da ≈ 4,1:1, así que úsalo en títulos grandes y superficies, no en texto pequeño. text-muted (#B3A9DB) es un token nuevo para texto secundario y pasa 4,5:1 sobre bg y surface.</p>
+</section>
+
+<div style="display: flex; gap: 48px">
+<section style="flex: 1 1 0">
+<h2 style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B3A9DB; letter-spacing: 0.06em">TIPOGRAFÍA</h2>
+<div style="display: flex; flex-direction: column; gap: 14px; background: #2A2150; border: 1px solid #3D3270; border-radius: 16px; padding: 28px">
+<div style="display: flex; align-items: baseline; gap: 20px"><span style="width: 120px; flex: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">display 48</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 52px; line-height: 1">Space Grotesk</span></div>
+<div style="display: flex; align-items: baseline; gap: 20px"><span style="width: 120px; flex: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">h2 40 / h3 22</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px">Títulos de sección</span></div>
+<div style="display: flex; align-items: baseline; gap: 20px"><span style="width: 120px; flex: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">body 16</span><span style="font-size: 16px">Inter para todo el texto de lectura, con interlineado de 1,6.</span></div>
+<div style="display: flex; align-items: baseline; gap: 20px"><span style="width: 120px; flex: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3A9DB">mono 13</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #FFB547">01 / etiquetas · stack · UI del sistema operativo</span></div>
+</div>
+</section>
+
+<section style="flex: 1 1 0">
+<h2 style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B3A9DB; letter-spacing: 0.06em">ACCIONES · CIAN = SE PUEDE TOCAR</h2>
+<div style="display: flex; flex-direction: column; gap: 20px; background: #2A2150; border: 1px solid #3D3270; border-radius: 16px; padding: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button style="background: #3DD9C5; color: #1A1430; border: 0; padding: 14px 22px; border-radius: 12px; font: 600 16px Inter, sans-serif; min-height: 48px">Primario</button>
+<button style="background: #8EF0E3; color: #1A1430; border: 0; padding: 14px 22px; border-radius: 12px; font: 600 16px Inter, sans-serif; min-height: 48px">Hover</button>
+<button style="background: #3DD9C5; color: #1A1430; border: 0; padding: 14px 22px; border-radius: 12px; font: 600 16px Inter, sans-serif; min-height: 48px; outline: 2px solid #EDE9FE; outline-offset: 3px">Foco</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button style="background: transparent; color: #3DD9C5; border: 1.5px solid #3DD9C5; padding: 13px 20px; border-radius: 12px; font: 600 16px Inter, sans-serif; min-height: 48px">Contorno</button>
+<button style="background: transparent; color: #EDE9FE; border: 1.5px solid #3D3270; padding: 13px 20px; border-radius: 12px; font: 600 16px Inter, sans-serif; min-height: 48px">Secundario</button>
+<a href="#" style="color: #3DD9C5; font-weight: 600; padding: 12px 0">Enlace →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #1A1430; border: 1px solid #3D3270">Java</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #1A1430; border: 1px solid #3D3270">Spring Boot</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #1A1430; border: 1px solid #FFB547; color: #FFB547">caso de estudio</span>
+</div>
+</div>
+</section>
+</div>
+
+<section>
+<h2 style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B3A9DB; letter-spacing: 0.06em">COMPONENTES QUE SALEN DE LA HABITACIÓN</h2>
+<div style="display: flex; gap: 28px; align-items: flex-start">
+<div style="flex: 1 1 0">
+<div style="background: #2A2150; border: 1px solid #3D3270; border-radius: 14px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; padding: 10px 14px; background: #221A44; border-bottom: 1px solid #3D3270; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B3A9DB"><span>proyecto.app</span><span>✕</span></div>
+<div style="padding: 18px; color: #B3A9DB; font-size: 14px">Contenido de la ventana</div>
+</div>
+<p style="margin: 10px 0 0; font-weight: 600">Window</p>
+<p style="margin: 0; font-size: 13px; color: #B3A9DB">Laptop → tarjetas de proyecto</p>
+</div>
+<div style="flex: 1 1 0">
+<div style="background: #F4EFE6; color: #2A2150; border-radius: 4px; padding: 18px; transform: rotate(-1.2deg); box-shadow: 0 12px 28px rgba(0,0,0,0.35)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5A4A9E">FICHA</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Hoja de papel</div>
+</div>
+<p style="margin: 14px 0 0; font-weight: 600">Sheet</p>
+<p style="margin: 0; font-size: 13px; color: #B3A9DB">Hojas del escritorio → perfil, experiencia, certificados</p>
+</div>
+<div style="flex: 1 1 0">
+<div style="display: flex; align-items: flex-end; gap: 8px; height: 120px; border-bottom: 8px solid #4A3D85; padding: 0 12px">
+<div style="width: 40px; height: 104px; background: #7C5CFF; border-radius: 4px 4px 2px 2px; display: flex; justify-content: center; padding-top: 8px; box-sizing: border-box"><span style="width: 26px; height: 26px; border-radius: 50%; background: #1A1430; color: #3DD9C5; font: 600 11px 'JetBrains Mono', monospace; display: flex; align-items: center; justify-content: center">J</span></div>
+<div style="width: 40px; height: 112px; background: #7C5CFF; border-radius: 4px 4px 2px 2px; outline: 2px solid #3DD9C5; outline-offset: 3px; transform: translateY(-10px); display: flex; justify-content: center; padding-top: 8px; box-sizing: border-box"><span style="width: 26px; height: 26px; border-radius: 50%; background: #1A1430; color: #3DD9C5; font: 600 11px 'JetBrains Mono', monospace; display: flex; align-items: center; justify-content: center">Rs</span></div>
+</div>
+<p style="margin: 10px 0 0; font-weight: 600">Spine</p>
+<p style="margin: 0; font-size: 13px; color: #B3A9DB">Estante → skills (seleccionado: sube y se ilumina en cian)</p>
+</div>
+<div style="flex: 1 1 0">
+<div style="background: #120E22; border: 1px solid #3D3270; border-radius: 14px; height: 120px; position: relative; overflow: hidden">
+<div style="position: absolute; left: 50%; top: 18px; width: 140px; height: 140px; margin-left: -70px; border-radius: 50%; background: #FFB547; opacity: 0.22"></div>
+<div style="position: absolute; left: 50%; top: 44px; margin-left: -14px; width: 28px; height: 16px; background: #FFB547; clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%)"></div>
+</div>
+<p style="margin: 10px 0 0; font-weight: 600">Luz cálida</p>
+<p style="margin: 0; font-size: 13px; color: #B3A9DB">Lámpara → ámbar solo para destacar</p>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      colors: [
+        { name: 'bg', hex: '#1A1430', use: 'Fondo, sombras' },
+        { name: 'surface', hex: '#2A2150', use: 'Paneles, paredes' },
+        { name: 'primary', hex: '#7C5CFF', use: 'Morado principal, libros' },
+        { name: 'warm', hex: '#FFB547', use: 'Lámpara, acentos' },
+        { name: 'interactive', hex: '#3DD9C5', use: 'Todo lo clicable' },
+        { name: 'text', hex: '#EDE9FE', use: 'Texto principal' },
+        { name: 'text-muted', hex: '#B3A9DB', use: 'Texto secundario' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sobre mí</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1A1430}
+a{color:#3DD9C5}a:hover{color:#8EF0E3}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #1A1430; color: #EDE9FE; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.65">
+
+<header style="border-bottom: 1px solid #3D3270">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a href="Main.dc.html" style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #EDE9FE; text-decoration: none; font-size: 15px">[nombre]<span style="color: #3DD9C5">.dev</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; flex-grow: 1">
+<a href="Proyecto.dc.html" style="padding: 10px 14px; text-decoration: none; color: #EDE9FE">Proyectos</a>
+<a href="SobreMi.dc.html" aria-current="page" style="padding: 10px 14px; text-decoration: none; color: #3DD9C5; border-bottom: 2px solid #3DD9C5">Sobre mí</a>
+<a href="Skills.dc.html" style="padding: 10px 14px; text-decoration: none; color: #EDE9FE">Skills</a>
+</div>
+<a href="Main.dc.html#cv" style="border: 1.5px solid #3DD9C5; color: #3DD9C5; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; min-height: 44px; box-sizing: border-box">CV</a>
+</nav>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 96px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center; margin-bottom: 96px">
+<div style="flex: 1 1 460px; min-width: 0; background: #F4EFE6; color: #2A2150; border-radius: 6px; padding: 36px; transform: rotate(-1deg); box-shadow: 0 22px 48px rgba(0,0,0,0.4)">
+<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #2A2150; padding-bottom: 10px; margin-bottom: 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+<span>FICHA DE PERSONAJE</span><span>N.º 001</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px">
+<div data-picture-slot="" style="width: 170px; height: 210px; background: #E3DACB; border: 2px solid #2A2150; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5A4A9E">Tu foto</div>
+<div style="flex: 1 1 220px; min-width: 0">
+<h1 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 34px; line-height: 1.05">[Nombre Apellido]</h1>
+<p style="margin: 0 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5A4A9E">Clase: Backend Developer</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+<div>
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span>{{s.label}}</span><span>{{s.value}}/5</span></div>
+<div style="height: 10px; background: #E3DACB; border: 1.5px solid #2A2150; border-radius: 2px; margin-top: 4px"><div style="height: 100%; width: {{s.pct}}%; background: #7C5CFF"></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+<div style="border: 1.5px solid #2A2150; padding: 10px; border-radius: 4px">BASE<br><strong style="font-size: 14px">[Ciudad]</strong></div>
+<div style="border: 1.5px solid #2A2150; padding: 10px; border-radius: 4px">IDIOMAS<br><strong style="font-size: 14px">ES · EN</strong></div>
+<div style="border: 1.5px solid #2A2150; padding: 10px; border-radius: 4px">MODO<br><strong style="font-size: 14px">[Remoto]</strong></div>
+</div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0">
+<p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FFB547">sobre mí</p>
+<h2 style="margin: 0 0 20px; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.08">[Un titular sobre cómo trabajas]</h2>
+<p style="margin: 0 0 16px; color: #B3A9DB; font-size: 18px">[Párrafo 1: quién eres y qué tipo de software construyes.]</p>
+<p style="margin: 0 0 28px; color: #B3A9DB; font-size: 18px">[Párrafo 2: qué estás aprendiendo y qué tipo de equipo o proyecto buscas.]</p>
+<a href="Main.dc.html#cv" style="display: inline-flex; align-items: center; gap: 8px; background: #3DD9C5; color: #1A1430; padding: 14px 20px; border-radius: 12px; text-decoration: none; font-weight: 600; min-height: 48px; box-sizing: border-box">Descargar CV (PDF)</a>
+</div>
+</div>
+
+<section style="margin-bottom: 96px">
+<h2 style="margin: 0 0 32px; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Experiencia</h2>
+<ol style="list-style: none; margin: 0; padding: 0 0 0 28px; border-left: 2px solid #3D3270; display: flex; flex-direction: column; gap: 24px">
+<sc-for list="{{jobs}}" as="j" hint-placeholder-count="3">
+<li style="position: relative">
+<span style="position: absolute; left: -38px; top: 22px; width: 16px; height: 16px; border-radius: 50%; background: {{j.dot}}; border: 3px solid #1A1430"></span>
+<div style="background: #2A2150; border: 1px solid #3D3270; border-radius: 14px; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 12px 32px">
+<div style="flex: 1 1 200px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FFB547">{{j.period}}</p>
+<h3 style="margin: 4px 0 0; font-size: 20px">{{j.role}}</h3>
+<p style="margin: 0; color: #B3A9DB">[Empresa] · [Ciudad o remoto]</p>
+</div>
+<p style="flex: 2 1 360px; margin: 0; color: #B3A9DB">[Logros concretos: qué construiste, qué mejoró y con qué tecnologías.]</p>
+</div>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<section>
+<h2 style="margin: 0 0 32px; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Certificados y menciones</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{certs}}" as="c" hint-placeholder-count="3">
+<div style="background: #F4EFE6; color: #2A2150; border-radius: 4px; padding: 22px; box-shadow: 0 10px 24px rgba(0,0,0,0.3); transform: rotate({{c.rot}}deg)">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5A4A9E">{{c.kind}} · [año]</p>
+<h3 style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 19px; line-height: 1.2">[Nombre del certificado]</h3>
+<p style="margin: 0 0 12px; font-size: 14px">[Institución emisora]</p>
+<a href="#" style="color: #5A4A9E; font-weight: 600; font-size: 14px">Ver credencial →</a>
+</div>
+</sc-for>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      stats: [
+        { label: '[Backend]', value: 'x', pct: 80 },
+        { label: '[Arquitectura]', value: 'x', pct: 60 },
+        { label: '[Frontend]', value: 'x', pct: 50 },
+        { label: '[Aprendiendo: Rust]', value: 'x', pct: 30 }
+      ],
+      jobs: [
+        { period: '[2025 — hoy]', role: '[Cargo actual]', dot: '#3DD9C5' },
+        { period: '[2023 — 2025]', role: '[Cargo anterior]', dot: '#7C5CFF' },
+        { period: '[2022 — 2023]', role: '[Primer cargo o pasantía]', dot: '#7C5CFF' }
+      ],
+      certs: [
+        { kind: 'certificado', rot: -1.5 },
+        { kind: 'certificado', rot: 1 },
+        { kind: 'mención', rot: -0.5 }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
