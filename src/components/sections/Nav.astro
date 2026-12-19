@@ -39,7 +39,7 @@ const languageOptions = supportedLangs.map((optionLang) => ({
       href={getRelativeLocaleUrl(lang, "/")}
       class="inline-flex min-h-11 items-center font-mono text-mono font-semibold text-text hover:text-text"
     >
-      {profile?.data.name}
+      {profile?.data.username}
     </a>
     <ul class="flex grow flex-wrap gap-1">
       {links.map(({ href, label }) => (

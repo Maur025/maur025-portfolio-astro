@@ -37,6 +37,7 @@ const profile = defineCollection({
   loader: file("src/data/profile.json"),
   schema: z.object({
     name: z.string(),
+    username: z.string(),
     role: localized,
     tagline: localized,
     contact: z.object({

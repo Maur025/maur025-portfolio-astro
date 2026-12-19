@@ -1,9 +1,10 @@
 [
   {
     "id": "profile",
-    "name": "[Nombre Apellido]",
+    "name": "Mauro Eduardo Moya Palli",
+    "username": "Maur025",
     "role": {
-      "es": "[Rol profesional]",
+      "es": "Backend Developer · Java Spring Boot",
       "en": "[Professional role]"
     },
     "tagline": {
@@ -12,7 +13,7 @@
     },
     "contact": {
       "email": "[correo@ejemplo.com]",
-      "github": "https://github.com/[usuario]",
+      "github": "https://github.com/maur025",
       "linkedin": "https://linkedin.com/in/[usuario]"
     },
     "sheet": {
