@@ -11,10 +11,28 @@ export const ui = {
   es: {
     "site.title": "[Nombre Apellido] · [Rol]",
     "site.description": "[Descripción del portafolio]",
+    "nav.main": "Principal",
+    "nav.projects": "Proyectos",
+    "nav.about": "Sobre mí",
+    "nav.skills": "Skills",
+    "nav.language": "Idioma",
+    "nav.cv": "CV",
+    "footer.title": "¿Hablamos?",
+    "footer.cv": "Descargar CV (PDF)",
+    "footer.madeWith": "hecho con Astro",
   },
   en: {
     "site.title": "[Full Name] · [Role]",
     "site.description": "[Portfolio description]",
+    "nav.main": "Main",
+    "nav.projects": "Projects",
+    "nav.about": "About me",
+    "nav.skills": "Skills",
+    "nav.language": "Language",
+    "nav.cv": "CV",
+    "footer.title": "Let's talk?",
+    "footer.cv": "Download CV (PDF)",
+    "footer.madeWith": "made with Astro",
   },
 } as const satisfies Record<Lang, Record<string, string>>;
 

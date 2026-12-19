@@ -1,0 +1,40 @@
+---
+import { getEntry } from "astro:content";
+import Button from "../ui/Button.astro";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const profile = await getEntry("profile", "profile");
+const { name, contact } = profile!.data;
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-border">
+  <div class="mx-auto flex max-w-300 flex-wrap items-center justify-between gap-8 px-8 py-14">
+    <div>
+      <p class="mb-1.5 font-display text-[1.75rem] leading-tight font-bold">
+        {t("footer.title")}
+      </p>
+      <a
+        href={`mailto:${contact.email}`}
+        class="inline-flex min-h-11 items-center text-text-muted hover:text-text"
+      >
+        {contact.email}
+      </a>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <Button variant="secondary" href={contact.github}>
+        GitHub
+      </Button>
+      <Button variant="secondary" href={contact.linkedin}>
+        LinkedIn
+      </Button>
+      <Button disabled>{t("footer.cv")}</Button>
+    </div>
+  </div>
+  <p class="mx-auto max-w-300 px-8 pb-8 font-mono text-mono-sm text-text-muted">
+    © {currentYear}
+    {name} · {t("footer.madeWith")}
+  </p>
+</footer>

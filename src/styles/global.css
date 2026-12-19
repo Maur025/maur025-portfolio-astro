@@ -43,6 +43,14 @@
 }
 
 @layer base {
+  a {
+    color: var(--color-interactive);
+  }
+
+  a:hover {
+    color: var(--color-interactive-hover);
+  }
+
   /* Everything clickable shares one visible focus ring */
   :focus-visible {
     outline: 2px solid var(--color-interactive);

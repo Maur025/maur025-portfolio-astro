@@ -1,8 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Footer from "../../components/sections/Footer.astro";
+import Nav from "../../components/sections/Nav.astro";
 ---
 
 <BaseLayout>
-  <h1 class="font-display text-display">en</h1>
-  <p class="font-mono text-mono text-interactive">tokens check</p>
+  <Nav />
+  <main class="min-h-96 p-8">
+    <p class="font-mono text-mono text-text-muted">temporary</p>
+  </main>
+  <Footer />
 </BaseLayout>
