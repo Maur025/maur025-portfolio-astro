@@ -1,28 +1,28 @@
 [
   {
     "id": "experience-1",
-    "company": "[Empresa 1]",
+    "company": "Kernotec S.A.",
     "role": {
-      "es": "[Cargo]",
-      "en": "[Position]"
+      "es": "Desarrollador Full Stack",
+      "en": "Full Stack Developer"
     },
-    "period": "[AAAA – AAAA]",
+    "period": "[2023 – 2026]",
     "summary": {
-      "es": "[Resumen de responsabilidades]",
-      "en": "[Summary of responsibilities]"
+      "es": "Desarrollador Backend con Spring Boot y Node,js, trabajando en el desarrollo de aplicaciones web y APIs RESTful durante mi permanencia en la empresa. Frontend con React y Angular en colaboración con otros equipos de trabajo.",
+      "en": "Backend Developer with Spring Boot and Node.js, working on the development of web applications and various RESTful APIs during my time at the company. Frontend with React and Angular in collaboration with other work teams."
     }
   },
   {
     "id": "experience-2",
-    "company": "[Empresa 2]",
+    "company": "Comtech",
     "role": {
-      "es": "[Cargo]",
-      "en": "[Position]"
+      "es": "Desarrollador Frontend",
+      "en": "Frontend Developer"
     },
-    "period": "[AAAA – AAAA]",
+    "period": "[2021 – 2023]",
     "summary": {
-      "es": "[Resumen de responsabilidades]",
-      "en": "[Summary of responsibilities]"
+      "es": "Desarrollador Frontend con React, React Native y Next.js, trabajando en el desarrollo de aplicaciones web y móviles durante mi permanencia en la empresa.",
+      "en": "Frontend Developer with React, React Native and Next.js, working on the development of web and mobile applications during my time at the company."
     }
   }
 ]

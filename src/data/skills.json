@@ -1,68 +1,68 @@
 [
   {
     "id": "skill-01",
-    "name": "[Skill 1]",
-    "logo": "S1",
+    "name": "Java",
+    "logo": "J",
     "category": "language",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Lenguaje de programación de propósito general, concurrente, orientado a objetos y basado en clases. Es el primer lenguaje de programación que aprendí.",
+      "en": "General-purpose, concurrent, object-oriented, and class-based programming language. It's the first programming language I learned."
     }
   },
   {
     "id": "skill-02",
-    "name": "[Skill 2]",
-    "logo": "S2",
+    "name": "TypeScript",
+    "logo": "TS",
     "category": "language",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Superconjunto de JavaScript que añade tipado estático opcional y objetos basados en clases. Javascript es el segundo lenguaje de programación que aprendí.",
+      "en": "Superset of JavaScript that adds optional static typing and class-based objects. JavaScript is the second programming language I learned."
     }
   },
   {
     "id": "skill-03",
-    "name": "[Skill 3]",
-    "logo": "S3",
+    "name": "Spring Boot",
+    "logo": "SB",
     "category": "framework",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Framework de desarrollo de aplicaciones Java basado en Spring, que permite crear aplicaciones independientes y listas para producción con facilidad.",
+      "en": "Java-based application development framework that allows you to easily create standalone, production-ready applications."
     }
   },
   {
     "id": "skill-04",
-    "name": "[Skill 4]",
-    "logo": "S4",
+    "name": "Express.js",
+    "logo": "EX",
     "category": "framework",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Framework web para Node.js, diseñado para construir aplicaciones web y APIs RESTful de manera rápida y sencilla.",
+      "en": "Web framework for Node.js, designed to build web applications and RESTful APIs quickly and easily."
     }
   },
   {
     "id": "skill-05",
-    "name": "[Skill 5]",
-    "logo": "S5",
+    "name": "Docker",
+    "logo": "D",
     "category": "tool",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Herramienta de software que permite crear, probar y desplegar aplicaciones rápidamente mediante contenedores.",
+      "en": "Software tool that allows you to create, test, and deploy applications quickly using containers."
     }
   },
   {
     "id": "skill-06",
-    "name": "[Skill 6]",
-    "logo": "S6",
+    "name": "Git",
+    "logo": "G",
     "category": "tool",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Sistema de control de versiones distribuido que permite rastrear cambios en el código y colaborar en proyectos de desarrollo.",
+      "en": "Distributed version control system that allows you to track changes in the code and collaborate on development projects."
     }
   },
   {
