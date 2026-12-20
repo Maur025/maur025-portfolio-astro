@@ -9,6 +9,10 @@
     {
       "pattern": "maur025.dev",
       "custom_domain": true
+    },
+    {
+      "pattern": "www.maur025.dev",
+      "custom_domain": true
     }
   ]
 }
