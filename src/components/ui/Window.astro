@@ -1,0 +1,25 @@
+---
+// Laptop screen: used for project cards.
+interface Props {
+  /** File-like name shown in the title bar, e.g. "[proyecto.app]". */
+  title: string;
+  /** Small amber label on the right side of the title bar. */
+  tag?: string;
+  class?: string;
+}
+
+const { title, tag, class: extraClasses } = Astro.props;
+---
+
+<article
+  class:list={[
+    "flex flex-col overflow-hidden rounded-2xl border border-border bg-surface",
+    extraClasses,
+  ]}
+>
+  <header class="flex items-center justify-between border-b border-border bg-surface-bar px-3.5 py-2.5 font-mono text-mono text-text-muted">
+    <span>{title}</span>
+    {tag && <span class="text-warm">{tag}</span>}
+  </header>
+  <slot />
+</article>

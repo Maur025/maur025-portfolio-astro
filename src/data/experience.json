@@ -1,0 +1,28 @@
+[
+  {
+    "id": "experience-1",
+    "company": "[Empresa 1]",
+    "role": {
+      "es": "[Cargo]",
+      "en": "[Position]"
+    },
+    "period": "[AAAA – AAAA]",
+    "summary": {
+      "es": "[Resumen de responsabilidades]",
+      "en": "[Summary of responsibilities]"
+    }
+  },
+  {
+    "id": "experience-2",
+    "company": "[Empresa 2]",
+    "role": {
+      "es": "[Cargo]",
+      "en": "[Position]"
+    },
+    "period": "[AAAA – AAAA]",
+    "summary": {
+      "es": "[Resumen de responsabilidades]",
+      "en": "[Summary of responsibilities]"
+    }
+  }
+]

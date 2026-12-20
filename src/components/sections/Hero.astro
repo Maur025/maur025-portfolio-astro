@@ -1,0 +1,49 @@
+---
+import { getEntry } from "astro:content";
+import Button from "../ui/Button.astro";
+import HeroPoster from "./HeroPoster.astro";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const profile = await getEntry("profile", "profile");
+const { name, role, tagline } = profile!.data;
+---
+
+<section class="mx-auto flex max-w-300 flex-wrap items-center gap-14 px-8 pt-9 pb-22">
+  <div class="min-w-0 flex-[1_1_300px]">
+    <h1 class="mb-3.5 font-display text-[2.5rem] leading-[1.05] font-bold tracking-[-0.02em] md:text-5xl">
+      {name}
+    </h1>
+    <p class="mb-4 font-mono text-mono text-warm">{role[lang]}</p>
+    <p class="mb-8 max-w-100 text-lg text-text-muted">{tagline[lang]}</p>
+    <div class="flex flex-wrap gap-3">
+      <Button disabled>
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="mr-2.5"
+        >
+          <path d="M12 2l9 5v10l-9 5-9-5V7z"></path>
+          <path d="M12 22V12m9-5l-9 5-9-5"></path>
+        </svg>
+        {t("hero.explore3d")}
+      </Button>
+      <Button variant="secondary" disabled>
+        {t("hero.downloadCv")}
+      </Button>
+    </div>
+  </div>
+  <div class="min-w-0 flex-[2_1_600px]">
+    <div class="rounded-[20px] border border-border bg-bg-deep p-4">
+      <HeroPoster label={t("hero.posterLabel")} />
+    </div>
+  </div>
+</section>

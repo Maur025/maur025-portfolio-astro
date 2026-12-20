@@ -1,0 +1,90 @@
+[
+  {
+    "id": "skill-01",
+    "name": "[Skill 1]",
+    "logo": "S1",
+    "category": "language",
+    "onShelf": true,
+    "summary": {
+      "es": "[Resumen de la skill]",
+      "en": "[Skill summary]"
+    }
+  },
+  {
+    "id": "skill-02",
+    "name": "[Skill 2]",
+    "logo": "S2",
+    "category": "language",
+    "onShelf": true,
+    "summary": {
+      "es": "[Resumen de la skill]",
+      "en": "[Skill summary]"
+    }
+  },
+  {
+    "id": "skill-03",
+    "name": "[Skill 3]",
+    "logo": "S3",
+    "category": "framework",
+    "onShelf": true,
+    "summary": {
+      "es": "[Resumen de la skill]",
+      "en": "[Skill summary]"
+    }
+  },
+  {
+    "id": "skill-04",
+    "name": "[Skill 4]",
+    "logo": "S4",
+    "category": "framework",
+    "onShelf": true,
+    "summary": {
+      "es": "[Resumen de la skill]",
+      "en": "[Skill summary]"
+    }
+  },
+  {
+    "id": "skill-05",
+    "name": "[Skill 5]",
+    "logo": "S5",
+    "category": "tool",
+    "onShelf": true,
+    "summary": {
+      "es": "[Resumen de la skill]",
+      "en": "[Skill summary]"
+    }
+  },
+  {
+    "id": "skill-06",
+    "name": "[Skill 6]",
+    "logo": "S6",
+    "category": "tool",
+    "onShelf": true,
+    "summary": {
+      "es": "[Resumen de la skill]",
+      "en": "[Skill summary]"
+    }
+  },
+  {
+    "id": "skill-07",
+    "name": "[Skill 7]",
+    "logo": "S7",
+    "category": "infra",
+    "onShelf": true,
+    "summary": {
+      "es": "[Resumen de la skill]",
+      "en": "[Skill summary]"
+    }
+  },
+  {
+    "id": "skill-08",
+    "name": "[Skill 8]",
+    "logo": "S8",
+    "category": "infra",
+    "onShelf": true,
+    "summary": {
+      "es": "[Resumen de la skill]",
+      "en": "[Skill summary]"
+    }
+  }
+]

@@ -1,0 +1,99 @@
+---
+import { getEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { languages } from "../../i18n/ui";
+import {
+  getLangFromUrl,
+  getPathInLang,
+  supportedLangs,
+  useTranslations,
+} from "../../i18n/utils";
+import Button from "../ui/Button.astro";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const profile = await getEntry("profile", "profile");
+
+// Anchors of the home page itself: the target pages do not exist yet
+const links = [
+  { href: "#proyectos", label: t("nav.projects") },
+  { href: "#sobre-mi", label: t("nav.about") },
+  { href: "#skills", label: t("nav.skills") },
+];
+
+const languageOptions = supportedLangs.map((optionLang) => ({
+  lang: optionLang,
+  label: optionLang.toUpperCase(),
+  name: languages[optionLang],
+  href: getPathInLang(Astro.url, optionLang),
+  isCurrent: optionLang === lang,
+}));
+---
+
+<header class="border-b border-border">
+  <nav
+    aria-label={t("nav.main")}
+    class="mx-auto flex max-w-300 flex-wrap items-center gap-6 px-8 py-4.5"
+  >
+    <a
+      href={getRelativeLocaleUrl(lang, "/")}
+      class="inline-flex min-h-11 items-center font-mono text-mono font-semibold text-text hover:text-text"
+    >
+      {profile?.data.username}
+    </a>
+    <ul class="flex grow flex-wrap gap-1">
+      {links.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class="inline-flex min-h-11 items-center px-3.5 text-text hover:text-interactive-hover"
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="flex items-center gap-3">
+      <div
+        role="group"
+        aria-label={t("nav.language")}
+        class="flex overflow-hidden rounded-lg border border-border font-mono text-mono-sm"
+      >
+        {languageOptions.map((option) => (
+          <a
+            href={option.href}
+            lang={option.lang}
+            hreflang={option.lang}
+            aria-label={option.name}
+            aria-current={option.isCurrent ? "true" : undefined}
+            class:list={[
+              "inline-flex min-h-11 min-w-11 items-center justify-center px-3",
+              option.isCurrent
+                ? "bg-surface text-text hover:text-text"
+                : "text-text-muted hover:text-text",
+            ]}
+          >
+            {option.label}
+          </a>
+        ))}
+      </div>
+      <Button variant="secondary" disabled>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="mr-2"
+        >
+          <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"></path>
+        </svg>
+        {t("nav.cv")}
+      </Button>
+    </div>
+  </nav>
+</header>

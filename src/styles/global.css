@@ -1,1 +1,67 @@
 @import "tailwindcss";
+
+@theme {
+  /* Colors: named by function, not by hue */
+  --color-bg: #1a1430;
+  --color-surface: #2a2150;
+  --color-primary: #7c5cff;
+  --color-warm: #ffb547;
+  --color-interactive: #3dd9c5;
+  --color-text: #ede9fe;
+  --color-text-muted: #b3a9db;
+
+  /* Supporting colors used by the design */
+  --color-border: #3d3270;
+  --color-surface-bar: #221a44;
+  --color-bg-alt: #150f29;
+  --color-bg-deep: #120e22;
+  --color-paper: #f4efe6;
+  --color-paper-text: #2a2150;
+  --color-paper-accent: #5a4a9e;
+  --color-wood: #4a3d85;
+  --color-interactive-hover: #8ef0e3;
+
+  /* Colors used only by the room illustration */
+  --color-scene-edge: #0e0b1c;
+  --color-scene-floor: #3a2f66;
+  --color-scene-wall-right: #251c48;
+  --color-scene-dark: #1f1840;
+  --color-plant: #2e8c7e;
+  --color-plant-light: #3aa593;
+
+  /* Font families (variables are registered by the Astro Fonts API) */
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+
+  /* Type scale: display / h2 / h3 / body / mono */
+  --text-display: 4rem;
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+  --text-h2: 2.5rem;
+  --text-h2--line-height: 1.1;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.3;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-mono: 0.875rem;
+  --text-mono--line-height: 1.5;
+  --text-mono-sm: 0.75rem;
+  --text-mono-sm--line-height: 1.5;
+}
+
+@layer base {
+  a {
+    color: var(--color-interactive);
+  }
+
+  a:hover {
+    color: var(--color-interactive-hover);
+  }
+
+  /* Everything clickable shares one visible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-interactive);
+    outline-offset: 3px;
+  }
+}
