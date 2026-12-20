@@ -4,7 +4,7 @@ import { defaultLang, languages, ui, type Lang, type UiKey } from "./ui";
 export const supportedLangs = Object.keys(languages) as Lang[];
 
 function isLang(value: string | undefined): value is Lang {
-  return value !== undefined && value in languages;
+  return value !== undefined && Object.hasOwn(languages, value);
 }
 
 /** Language of the current page, taken from the first URL segment. */

@@ -41,8 +41,7 @@ describe("getLangFromUrl", () => {
     expect(getLangFromUrl(url("/projects"))).toBe("es");
   });
 
-  // Known bug: `value in languages` also matches prototype keys. Remove `.fails` once fixed.
-  it.fails("does not match prototype keys as languages", () => {
+  it("does not match prototype keys as languages", () => {
     expect(getLangFromUrl(url("/constructor"))).toBe("es");
   });
 });
