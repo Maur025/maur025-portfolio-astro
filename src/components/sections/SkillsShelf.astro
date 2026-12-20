@@ -6,7 +6,7 @@ import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const categories = ["language", "framework", "tool", "infra"] as const;
+const categories = ["language", "framework", "tool", "test"] as const;
 // Books of different heights, repeated in order
 const spineHeights = [200, 180, 220, 190];
 
