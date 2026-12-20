@@ -1,90 +1,236 @@
 [
   {
     "id": "skill-01",
-    "name": "[Skill 1]",
-    "logo": "S1",
+    "name": "Java",
+    "logo": "J",
     "category": "language",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Lenguaje de programación de propósito general, concurrente, orientado a objetos y basado en clases. Es el primer lenguaje de programación que aprendí.",
+      "en": "General-purpose, concurrent, object-oriented, and class-based programming language. It's the first programming language I learned."
     }
   },
   {
     "id": "skill-02",
-    "name": "[Skill 2]",
-    "logo": "S2",
+    "name": "TypeScript",
+    "logo": "TS",
     "category": "language",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Superconjunto de JavaScript que añade tipado estático opcional y objetos basados en clases. Javascript es el segundo lenguaje de programación que aprendí.",
+      "en": "Superset of JavaScript that adds optional static typing and class-based objects. JavaScript is the second programming language I learned."
     }
   },
   {
+    "id": "skill-11",
+    "name": "Python",
+    "logo": "PY",
+    "category": "language",
+    "onShelf": true,
+    "summary": {
+      "es": "Lenguaje de programación de alto nivel, interpretado y de propósito general.",
+      "en": "High-level, interpreted, general-purpose programming language."
+    }
+  },
+  {
+    "id": "skill-12",
+    "name": "Rust",
+    "logo": "R",
+    "category": "language",
+    "onShelf": true,
+    "summary": {
+      "es": "Lenguaje de programación de sistemas con un enfoque en la seguridad, el rendimiento y la concurrencia.",
+      "en": "Systems programming language with a focus on safety, performance, and concurrency."
+    }
+  },
+  {
+    "id": "skill-14",
+    "name": "SQL",
+    "logo": "R",
+    "category": "language",
+    "onShelf": true,
+    "summary": {
+      "es": "Lenguaje de consulta estructurado utilizado para gestionar y manipular bases de datos relacionales.",
+      "en": "Structured Query Language used to manage and manipulate relational databases."
+    }
+  },
+
+  {
     "id": "skill-03",
-    "name": "[Skill 3]",
-    "logo": "S3",
+    "name": "Spring Boot",
+    "logo": "SB",
     "category": "framework",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Framework de desarrollo de aplicaciones Java basado en Spring, que permite crear aplicaciones independientes y listas para producción con facilidad.",
+      "en": "Java-based application development framework that allows you to easily create standalone, production-ready applications."
     }
   },
   {
     "id": "skill-04",
-    "name": "[Skill 4]",
-    "logo": "S4",
+    "name": "Express.js",
+    "logo": "EX",
     "category": "framework",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Framework web para Node.js, diseñado para construir aplicaciones web y APIs RESTful de manera rápida y sencilla.",
+      "en": "Web framework for Node.js, designed to build web applications and RESTful APIs quickly and easily."
     }
   },
   {
+    "id": "skill-13",
+    "name": "NestJS",
+    "logo": "NE",
+    "category": "framework",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de desarrollo de aplicaciones Node.js basado en TypeScript, que permite crear aplicaciones escalables y mantenibles con facilidad.",
+      "en": "Node.js application development framework based on TypeScript, which allows you to create scalable and maintainable applications easily."
+    }
+  },
+  {
+    "id": "skill-15",
+    "name": "React",
+    "logo": "RE",
+    "category": "framework",
+    "onShelf": true,
+    "summary": {
+      "es": "Librería de desarrollo de aplicaciones web que permite crear interfaces de usuario interactivas y escalables.",
+      "en": "Web application development library that allows you to create interactive and scalable user interfaces."
+    }
+  },
+  {
+    "id": "skill-16",
+    "name": "Angular",
+    "logo": "AN",
+    "category": "framework",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de desarrollo de aplicaciones web que permite crear interfaces de usuario interactivas y escalables.",
+      "en": "Web application development framework that allows you to create interactive and scalable user interfaces."
+    }
+  },
+  {
+    "id": "skill-17",
+    "name": "Next.js",
+    "logo": "N",
+    "category": "framework",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de desarrollo de aplicaciones web basado en React, que permite crear aplicaciones del lado del servidor y del lado del cliente.",
+      "en": "Web application development framework based on React, which allows you to create both server-side and client-side applications."
+    }
+  },
+  {
+    "id": "skill-18",
+    "name": "Astro",
+    "logo": "A",
+    "category": "framework",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de desarrollo de aplicaciones web que permite crear sitios web estáticos y dinámicos con una experiencia de usuario moderna.",
+      "en": "Web application development framework that allows you to create static and dynamic websites with a modern user experience."
+    }
+  },
+
+  {
     "id": "skill-05",
-    "name": "[Skill 5]",
-    "logo": "S5",
+    "name": "Docker",
+    "logo": "D",
     "category": "tool",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Herramienta de software que permite crear, probar y desplegar aplicaciones rápidamente mediante contenedores.",
+      "en": "Software tool that allows you to create, test, and deploy applications quickly using containers."
     }
   },
   {
     "id": "skill-06",
-    "name": "[Skill 6]",
-    "logo": "S6",
+    "name": "Git",
+    "logo": "G",
     "category": "tool",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Sistema de control de versiones distribuido que permite rastrear cambios en el código y colaborar en proyectos de desarrollo.",
+      "en": "Distributed version control system that allows you to track changes in the code and collaborate on development projects."
     }
   },
   {
-    "id": "skill-07",
-    "name": "[Skill 7]",
-    "logo": "S7",
-    "category": "infra",
+    "id": "skill-19",
+    "name": "GitHub Actions",
+    "logo": "G",
+    "category": "tool",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Herramienta de automatización de CI/CD que permite ejecutar flujos de trabajo en GitHub.",
+      "en": "CI/CD automation tool that allows you to run workflows in GitHub."
+    }
+  },
+  {
+    "id": "skill-20",
+    "name": "Claude Code",
+    "logo": "C",
+    "category": "tool",
+    "onShelf": true,
+    "summary": {
+      "es": "Herramienta de inteligencia artificial que permite generar código y documentación a partir de descripciones en lenguaje natural.",
+      "en": "AI tool that allows you to generate code and documentation from natural language descriptions."
+    }
+  },
+  {
+    "id": "skill-21",
+    "name": "Postman",
+    "logo": "P",
+    "category": "tool",
+    "onShelf": true,
+    "summary": {
+      "es": "Herramienta de testing de APIs que permite crear y ejecutar pruebas de manera sencilla y eficiente.",
+      "en": "API testing tool that allows you to create and run tests in a simple and efficient way."
+    }
+  },
+
+  {
+    "id": "skill-07",
+    "name": "Junit",
+    "logo": "J",
+    "category": "test",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de pruebas unitarias para el lenguaje de programación Java, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
+      "en": "Unit testing framework for the Java programming language, which allows you to write and run automated tests to ensure the quality of the code."
     }
   },
   {
     "id": "skill-08",
-    "name": "[Skill 8]",
-    "logo": "S8",
-    "category": "infra",
+    "name": "Vitest",
+    "logo": "Vi",
+    "category": "test",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Framework de pruebas unitarias para JavaScript y TypeScript, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
+      "en": "Unit testing framework for JavaScript and TypeScript, which allows you to write and run automated tests to ensure the quality of the code."
+    }
+  },
+  {
+    "id": "skill-09",
+    "name": "Jest",
+    "logo": "J",
+    "category": "test",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de pruebas unitarias para JavaScript y TypeScript, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
+      "en": "Unit testing framework for JavaScript and TypeScript, which allows you to write and run automated tests to ensure the quality of the code."
+    }
+  },
+  {
+    "id": "skill-10",
+    "name": "Playwright",
+    "logo": "P",
+    "category": "test",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de pruebas end-to-end para JavaScript y TypeScript, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
+      "en": "End-to-end testing framework for JavaScript and TypeScript, which allows you to write and run automated tests to ensure the quality of the code."
     }
   }
 ]

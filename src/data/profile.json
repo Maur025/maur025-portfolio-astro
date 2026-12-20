@@ -4,70 +4,70 @@
     "name": "Mauro Eduardo Moya Palli",
     "username": "Maur025",
     "role": {
-      "es": "Backend Developer · Java Spring Boot",
-      "en": "[Professional role]"
+      "es": "Backend Developer · Java · Spring Boot",
+      "en": "Backend Developer · Java · Spring Boot"
     },
     "tagline": {
-      "es": "[Frase breve sobre lo que haces]",
+      "es": "Colaborando en un mundo donde la tecnología cada vez es más importante",
       "en": "[Short sentence about what you do]"
     },
     "contact": {
-      "email": "[correo@ejemplo.com]",
+      "email": "contact@maur025.dev",
       "github": "https://github.com/maur025",
-      "linkedin": "https://linkedin.com/in/[usuario]"
+      "linkedin": "https://linkedin.com/in/mauro-eduardo-moya-palli-10520b188"
     },
     "sheet": {
       "class": {
-        "es": "[Clase]",
-        "en": "[Class]"
+        "es": "Desarrollador Software",
+        "en": "Software Developer"
       },
       "stats": [
         {
           "label": {
-            "es": "[Atributo 1]",
-            "en": "[Stat 1]"
+            "es": "Resolución de problemas",
+            "en": "Problem Solving"
           },
           "value": 80
         },
         {
           "label": {
-            "es": "[Atributo 2]",
-            "en": "[Stat 2]"
-          },
-          "value": 70
-        },
-        {
-          "label": {
-            "es": "[Atributo 3]",
-            "en": "[Stat 3]"
+            "es": "Agilidad",
+            "en": "Agility"
           },
           "value": 60
         },
         {
           "label": {
-            "es": "[Atributo 4]",
-            "en": "[Stat 4]"
+            "es": "Comunicación",
+            "en": "Communication"
           },
-          "value": 50
+          "value": 70
+        },
+        {
+          "label": {
+            "es": "trabajo en equipo",
+            "en": "Teamwork"
+          },
+          "value": 60
         }
       ],
       "base": {
-        "es": "[Ciudad, País]",
-        "en": "[City, Country]"
+        "es": "La Paz, Bolivia",
+        "en": "La Paz, Bolivia"
       },
       "languages": [
         {
-          "es": "[Idioma 1]",
-          "en": "[Language 1]"
+          "es": "Español",
+          "en": "Spanish"
         },
         {
-          "es": "[Idioma 2]",
-          "en": "[Language 2]"
+          "es": "Ingles",
+          "en": "English"
         }
       ],
       "mode": {
-        "es": "[Modalidad de trabajo]",
-        "en": "[Work mode]"
+        "es": "Presencial, Híbrido, Remoto",
+        "en": "On-site, Hybrid, Remote"
       }
     }
   }
