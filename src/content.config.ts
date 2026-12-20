@@ -10,7 +10,7 @@ const skills = defineCollection({
   schema: z.object({
     name: z.string(),
     logo: z.string(), // monogram id for now; SVG id later
-    category: z.enum(["language", "framework", "tool", "infra"]),
+    category: z.enum(["language", "framework", "tool", "test"]),
     onShelf: z.boolean().default(false),
     summary: localized,
   }),

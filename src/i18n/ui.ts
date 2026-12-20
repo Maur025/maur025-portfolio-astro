@@ -32,7 +32,7 @@ export const ui = {
     "skills.category.language": "Lenguajes",
     "skills.category.framework": "Frameworks y librerías",
     "skills.category.tool": "Herramientas",
-    "skills.category.infra": "Infraestructura",
+    "skills.category.test": "Testing",
     "about.label": "03 / sobre mí",
     "about.title": "Información general",
     "about.intro":
@@ -73,7 +73,7 @@ export const ui = {
     "skills.category.language": "Languages",
     "skills.category.framework": "Frameworks & libraries",
     "skills.category.tool": "Tools",
-    "skills.category.infra": "Infrastructure",
+    "skills.category.test": "Testing",
     "about.label": "03 / about me",
     "about.title": "The desk sheets",
     "about.intro":
