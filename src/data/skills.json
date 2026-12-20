@@ -22,6 +22,40 @@
     }
   },
   {
+    "id": "skill-11",
+    "name": "Python",
+    "logo": "PY",
+    "category": "language",
+    "onShelf": true,
+    "summary": {
+      "es": "Lenguaje de programación de alto nivel, interpretado y de propósito general.",
+      "en": "High-level, interpreted, general-purpose programming language."
+    }
+  },
+  {
+    "id": "skill-12",
+    "name": "Rust",
+    "logo": "R",
+    "category": "language",
+    "onShelf": true,
+    "summary": {
+      "es": "Lenguaje de programación de sistemas con un enfoque en la seguridad, el rendimiento y la concurrencia.",
+      "en": "Systems programming language with a focus on safety, performance, and concurrency."
+    }
+  },
+  {
+    "id": "skill-14",
+    "name": "SQL",
+    "logo": "R",
+    "category": "language",
+    "onShelf": true,
+    "summary": {
+      "es": "Lenguaje de consulta estructurado utilizado para gestionar y manipular bases de datos relacionales.",
+      "en": "Structured Query Language used to manage and manipulate relational databases."
+    }
+  },
+
+  {
     "id": "skill-03",
     "name": "Spring Boot",
     "logo": "SB",
@@ -43,6 +77,62 @@
       "en": "Web framework for Node.js, designed to build web applications and RESTful APIs quickly and easily."
     }
   },
+  {
+    "id": "skill-13",
+    "name": "NestJS",
+    "logo": "NE",
+    "category": "framework",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de desarrollo de aplicaciones Node.js basado en TypeScript, que permite crear aplicaciones escalables y mantenibles con facilidad.",
+      "en": "Node.js application development framework based on TypeScript, which allows you to create scalable and maintainable applications easily."
+    }
+  },
+  {
+    "id": "skill-15",
+    "name": "React",
+    "logo": "RE",
+    "category": "framework",
+    "onShelf": true,
+    "summary": {
+      "es": "Librería de desarrollo de aplicaciones web que permite crear interfaces de usuario interactivas y escalables.",
+      "en": "Web application development library that allows you to create interactive and scalable user interfaces."
+    }
+  },
+  {
+    "id": "skill-16",
+    "name": "Angular",
+    "logo": "AN",
+    "category": "framework",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de desarrollo de aplicaciones web que permite crear interfaces de usuario interactivas y escalables.",
+      "en": "Web application development framework that allows you to create interactive and scalable user interfaces."
+    }
+  },
+  {
+    "id": "skill-17",
+    "name": "Next.js",
+    "logo": "N",
+    "category": "framework",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de desarrollo de aplicaciones web basado en React, que permite crear aplicaciones del lado del servidor y del lado del cliente.",
+      "en": "Web application development framework based on React, which allows you to create both server-side and client-side applications."
+    }
+  },
+  {
+    "id": "skill-18",
+    "name": "Astro",
+    "logo": "A",
+    "category": "framework",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de desarrollo de aplicaciones web que permite crear sitios web estáticos y dinámicos con una experiencia de usuario moderna.",
+      "en": "Web application development framework that allows you to create static and dynamic websites with a modern user experience."
+    }
+  },
+
   {
     "id": "skill-05",
     "name": "Docker",
@@ -66,25 +156,81 @@
     }
   },
   {
+    "id": "skill-19",
+    "name": "GitHub Actions",
+    "logo": "G",
+    "category": "tool",
+    "onShelf": true,
+    "summary": {
+      "es": "Herramienta de automatización de CI/CD que permite ejecutar flujos de trabajo en GitHub.",
+      "en": "CI/CD automation tool that allows you to run workflows in GitHub."
+    }
+  },
+  {
+    "id": "skill-20",
+    "name": "Claude Code",
+    "logo": "C",
+    "category": "tool",
+    "onShelf": true,
+    "summary": {
+      "es": "Herramienta de inteligencia artificial que permite generar código y documentación a partir de descripciones en lenguaje natural.",
+      "en": "AI tool that allows you to generate code and documentation from natural language descriptions."
+    }
+  },
+  {
+    "id": "skill-21",
+    "name": "Postman",
+    "logo": "P",
+    "category": "tool",
+    "onShelf": true,
+    "summary": {
+      "es": "Herramienta de testing de APIs que permite crear y ejecutar pruebas de manera sencilla y eficiente.",
+      "en": "API testing tool that allows you to create and run tests in a simple and efficient way."
+    }
+  },
+
+  {
     "id": "skill-07",
-    "name": "[Skill 7]",
-    "logo": "S7",
+    "name": "Junit",
+    "logo": "J",
     "category": "test",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Framework de pruebas unitarias para el lenguaje de programación Java, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
+      "en": "Unit testing framework for the Java programming language, which allows you to write and run automated tests to ensure the quality of the code."
     }
   },
   {
     "id": "skill-08",
-    "name": "[Skill 8]",
-    "logo": "S8",
+    "name": "Vitest",
+    "logo": "Vi",
     "category": "test",
     "onShelf": true,
     "summary": {
-      "es": "[Resumen de la skill]",
-      "en": "[Skill summary]"
+      "es": "Framework de pruebas unitarias para JavaScript y TypeScript, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
+      "en": "Unit testing framework for JavaScript and TypeScript, which allows you to write and run automated tests to ensure the quality of the code."
+    }
+  },
+  {
+    "id": "skill-09",
+    "name": "Jest",
+    "logo": "J",
+    "category": "test",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de pruebas unitarias para JavaScript y TypeScript, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
+      "en": "Unit testing framework for JavaScript and TypeScript, which allows you to write and run automated tests to ensure the quality of the code."
+    }
+  },
+  {
+    "id": "skill-10",
+    "name": "Playwright",
+    "logo": "P",
+    "category": "test",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de pruebas end-to-end para JavaScript y TypeScript, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
+      "en": "End-to-end testing framework for JavaScript and TypeScript, which allows you to write and run automated tests to ensure the quality of the code."
     }
   }
 ]
