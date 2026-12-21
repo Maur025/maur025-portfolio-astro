@@ -9,8 +9,9 @@ export const defaultLang: Lang = "es";
 
 export const ui = {
   es: {
-    "site.title": "[Nombre Apellido] · [Rol]",
-    "site.description": "[Descripción del portafolio]",
+    "site.title": "Mauro Moya · Backend Developer",
+    "site.description":
+      "Perfil de Mauro Moya, desarrollador de software, con experiencia en desarrollo backend y frontend.",
     "nav.main": "Principal",
     "nav.projects": "Proyectos",
     "nav.about": "Sobre mí",
@@ -50,8 +51,9 @@ export const ui = {
     "footer.madeWith": "hecho con Astro",
   },
   en: {
-    "site.title": "[Full Name] · [Role]",
-    "site.description": "[Portfolio description]",
+    "site.title": "Mauro Moya · Backend Developer",
+    "site.description":
+      "Profile of Mauro Moya, a software developer with experience in backend and frontend development.",
     "nav.main": "Main",
     "nav.projects": "Projects",
     "nav.about": "About me",
