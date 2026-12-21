@@ -1,0 +1,178 @@
+---
+import { Image } from "astro:assets";
+import { getEntries, render } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Footer from "./sections/Footer.astro";
+import Nav from "./sections/Nav.astro";
+import Button from "./ui/Button.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  getLangFromUrl,
+  getProjectsPath,
+  useTranslations,
+} from "../i18n/utils";
+import { getProjectSlug, type Project } from "../lib/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const {
+  title,
+  summary,
+  category,
+  year,
+  cover,
+  demo,
+  repo,
+  role,
+  duration,
+  team,
+  stack,
+} = project.data;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const slug = getProjectSlug(project);
+const skills = await getEntries(stack);
+const { Content, headings } = await render(project);
+const hasBody = Boolean(project.body?.trim());
+
+// Every optional field that is missing leaves no trace in the page
+const facts = [
+  { label: t("project.role"), value: role },
+  { label: t("project.duration"), value: duration },
+  { label: t("project.team"), value: team },
+].filter(({ value }) => value);
+
+const tocEntries = headings
+  .filter(({ depth }) => depth === 2)
+  .map((heading) => ({ id: heading.slug, label: heading.text }));
+// A table of contents with a single entry is useless
+const showToc = tocEntries.length > 1;
+const hasFacts = facts.length > 0 || skills.length > 0;
+const hasSidebar = hasFacts || showToc;
+---
+
+<!-- Shared by /proyectos/[slug] and /en/projects/[slug] -->
+<BaseLayout title={`${title} · Mauro Moya`} description={summary}>
+  <Nav />
+  <main>
+    <article class="mx-auto max-w-300 px-8 pt-12 pb-24 wrap-break-word">
+      <nav aria-label={t("project.breadcrumb")}>
+        <ol class="mb-6 flex flex-wrap gap-x-2 font-mono text-mono text-text-muted">
+          <li>
+            <a href={getRelativeLocaleUrl(lang, "/")}>{t("project.home")}</a>
+          </li>
+          <li class="before:mr-2 before:content-['/']">
+            <a href={getProjectsPath(lang)}>{t("project.projects")}</a>
+          </li>
+          <li class="before:mr-2 before:content-['/']" aria-current="page">
+            {slug}
+          </li>
+        </ol>
+      </nav>
+
+      <header class="mb-10 flex flex-wrap items-end gap-10">
+        <div class="min-w-0 flex-[999_1_35rem]">
+          <p class="mb-3 font-mono text-mono text-warm">
+            {[t(`projects.category.${category}`), year]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+          <h1 class="mb-4 font-display text-h2 md:text-[3.5rem] md:leading-[1.05] md:tracking-[-0.02em]">
+            {title}
+          </h1>
+          <p class="max-w-170 text-xl text-text-muted">{summary}</p>
+        </div>
+        {(demo || repo) && (
+          <div class="flex flex-[1_1_17rem] flex-wrap gap-3">
+            {demo && <Button href={demo}>{t("project.demo")}</Button>}
+            {repo && (
+              <Button href={repo} variant="secondary">
+                {t("project.repo")}
+              </Button>
+            )}
+          </div>
+        )}
+      </header>
+
+      {cover ? (
+        <Image
+          src={cover}
+          alt=""
+          loading="eager"
+          class="mb-12 aspect-21/9 w-full rounded-2xl border border-border object-cover"
+        />
+      ) : (
+        <div class="mb-12 flex aspect-21/9 w-full items-center justify-center rounded-2xl border border-border bg-surface text-text-muted">
+          {t("projects.screenshot")}
+        </div>
+      )}
+
+      {(hasSidebar || hasBody) && (
+        <div class="flex flex-wrap items-start gap-12">
+          {hasSidebar && (
+            <aside class="min-w-0 flex-[1_1_16rem] rounded-2xl border border-border bg-surface p-6">
+              {hasFacts && (
+                <dl class="grid gap-4">
+                  {facts.map(({ label, value }) => (
+                    <div>
+                      <dt class="font-mono text-mono-sm text-text-muted uppercase">
+                        {label}
+                      </dt>
+                      <dd class="mt-1 font-semibold">{value}</dd>
+                    </div>
+                  ))}
+                  {skills.length > 0 && (
+                    <div>
+                      <dt class="font-mono text-mono-sm text-text-muted uppercase">
+                        {t("project.stack")}
+                      </dt>
+                      <dd class="mt-2 flex flex-wrap gap-1.5">
+                        {skills.map((skill) => (
+                          <span class="rounded-md border border-border bg-bg px-2 py-1 font-mono text-mono-sm">
+                            {skill.data.name}
+                          </span>
+                        ))}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              )}
+              {hasFacts && showToc && <hr class="mt-6 mb-4 border-border" />}
+              {showToc && (
+                <nav aria-labelledby="toc-title">
+                  <p
+                    id="toc-title"
+                    class="mb-2 font-mono text-mono-sm text-text-muted uppercase"
+                  >
+                    {t("project.toc")}
+                  </p>
+                  <ul>
+                    {tocEntries.map(({ id, label }) => (
+                      <li>
+                        <a href={`#${id}`} class="block py-1.5">
+                          {label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
+            </aside>
+          )}
+          <div class="max-w-190 min-w-0 flex-[999_1_35rem]">
+            {hasBody && (
+              <div class="mb-14 text-text-muted [&_h2]:mt-14 [&_h2]:mb-4 [&_h2]:scroll-mt-4 [&_h2]:font-display [&_h2]:text-[2rem] [&_h2]:leading-tight [&_h2]:font-bold [&_h2]:text-text [&_h2:first-child]:mt-0 [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:font-display [&_h3]:text-h3 [&_h3]:text-text [&_ol]:list-decimal [&_ol]:pl-6 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:p-4 [&_ul]:list-disc [&_ul]:pl-6 [&>*+*]:mt-4">
+                <Content />
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>
