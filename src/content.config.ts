@@ -76,27 +76,34 @@ const projects = defineCollection({
 
 const profile = defineCollection({
   loader: file("src/data/profile.json"),
-  schema: z.object({
-    name: z.string(),
-    username: z.string(),
-    role: localized,
-    tagline: localized,
-    contact: z.object({
-      email: z.string(),
-      github: z.url(),
-      linkedin: z.url(),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      username: z.string(),
+      role: localized,
+      tagline: localized,
+      contact: z.object({
+        email: z.string(),
+        github: z.url(),
+        linkedin: z.url(),
+      }),
+      // Character sheet: stats, base, languages, mode
+      sheet: z.object({
+        class: localized,
+        stats: z.array(
+          z.object({ label: localized, value: z.number().min(0).max(100) }),
+        ),
+        base: localized,
+        languages: z.array(localized),
+        mode: localized,
+      }),
+      photo: image().optional(), // path relative to profile.json
+      about: z.object({
+        title: localized, // headline of the page
+        intro: localized, // who you are and what you build
+        goals: localized, // what you are learning and looking for
+      }),
     }),
-    // Character sheet: stats, base, languages, mode
-    sheet: z.object({
-      class: localized,
-      stats: z.array(
-        z.object({ label: localized, value: z.number().min(0).max(100) }),
-      ),
-      base: localized,
-      languages: z.array(localized),
-      mode: localized,
-    }),
-  }),
 });
 
 const experience = defineCollection({
@@ -106,12 +113,22 @@ const experience = defineCollection({
     role: localized,
     period: z.string(),
     summary: localized,
+    location: localized.optional(), // city or "remote"
+    current: z.boolean().default(false),
+    highlights: z.array(localized).default([]),
+    stack: z.array(reference("skills")).default([]),
   }),
 });
 
 const certifications = defineCollection({
   loader: file("src/data/certifications.json"),
-  schema: z.object({ title: localized, issuer: z.string(), year: z.number() }),
+  schema: z.object({
+    title: localized,
+    issuer: z.string(),
+    year: z.number(),
+    kind: z.enum(["certificate", "award"]).default("certificate"),
+    url: z.url().optional(),
+  }),
 });
 
 export const collections = {
