@@ -16,20 +16,61 @@ const skills = defineCollection({
   }),
 });
 
+export const projectCategories = [
+  "work",
+  "personal",
+  "case-study",
+  "course",
+] as const;
+
 // Language comes from the folder: src/content/projects/<lang>/<slug>.md
+// Files starting with `_` are ignored.
 const projects = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+  loader: glob({
+    pattern: ["**/*.md", "!**/_*.md"],
+    base: "./src/content/projects",
+  }),
   schema: ({ image }) =>
     z.object({
-      title: z.string(),
-      summary: z.string().max(160),
-      stack: z.array(reference("skills")),
-      cover: image(),
+      // Required
+      title: z.string().min(1),
+      summary: z.string().min(1).max(160),
+      category: z.enum(projectCategories),
+
+      // Optional
+      stack: z.array(reference("skills")).default([]),
+      cover: image().optional(),
       repo: z.url().optional(),
       demo: z.url().optional(),
-      caseStudy: z.boolean().default(false),
       featured: z.boolean().default(false),
-      order: z.number(),
+      order: z.number().optional(),
+      year: z.number().int().optional(),
+      role: z.string().optional(),
+      duration: z.string().optional(),
+      team: z.string().optional(),
+      decisions: z
+        .array(
+          z.object({ title: z.string(), description: z.string().optional() }),
+        )
+        .default([]),
+      architecture: z
+        .object({
+          nodes: z
+            .array(
+              z.object({
+                name: z.string(),
+                tech: z.string().optional(),
+                highlight: z.boolean().default(false),
+              }),
+            )
+            .min(1),
+          caption: z.string().optional(),
+        })
+        .optional(),
+      metrics: z
+        .array(z.object({ value: z.string(), label: z.string() }))
+        .default([]),
+      learnings: z.string().optional(),
     }),
 });
 

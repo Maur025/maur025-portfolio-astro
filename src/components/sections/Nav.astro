@@ -5,6 +5,7 @@ import { languages } from "../../i18n/ui";
 import {
   getLangFromUrl,
   getPathInLang,
+  getProjectsPath,
   supportedLangs,
   useTranslations,
 } from "../../i18n/utils";
@@ -14,11 +15,18 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const profile = await getEntry("profile", "profile");
 
-// Anchors of the home page itself: the target pages do not exist yet
+const homePath = getRelativeLocaleUrl(lang, "/");
+const projectsPath = getProjectsPath(lang);
+// True on the projects list and on every detail page
+const inProjects = `${Astro.url.pathname}/`.startsWith(
+  `${projectsPath.replace(/\/$/, "")}/`,
+);
+
+// About and skills are still sections of the home page
 const links = [
-  { href: "#proyectos", label: t("nav.projects") },
-  { href: "#sobre-mi", label: t("nav.about") },
-  { href: "#skills", label: t("nav.skills") },
+  { href: projectsPath, label: t("nav.projects"), isCurrent: inProjects },
+  { href: `${homePath}#sobre-mi`, label: t("nav.about"), isCurrent: false },
+  { href: `${homePath}#skills`, label: t("nav.skills"), isCurrent: false },
 ];
 
 const languageOptions = supportedLangs.map((optionLang) => ({
@@ -36,17 +44,23 @@ const languageOptions = supportedLangs.map((optionLang) => ({
     class="mx-auto flex max-w-300 flex-wrap items-center gap-6 px-8 py-4.5"
   >
     <a
-      href={getRelativeLocaleUrl(lang, "/")}
+      href={homePath}
       class="inline-flex min-h-11 items-center font-mono text-mono font-semibold text-text hover:text-text"
     >
       {profile?.data.username}
     </a>
     <ul class="flex grow flex-wrap gap-1">
-      {links.map(({ href, label }) => (
+      {links.map(({ href, label, isCurrent }) => (
         <li>
           <a
             href={href}
-            class="inline-flex min-h-11 items-center px-3.5 text-text hover:text-interactive-hover"
+            aria-current={isCurrent ? "page" : undefined}
+            class:list={[
+              "inline-flex min-h-11 items-center px-3.5 hover:text-interactive-hover",
+              isCurrent
+                ? "border-b-2 border-interactive text-interactive"
+                : "text-text",
+            ]}
           >
             {label}
           </a>

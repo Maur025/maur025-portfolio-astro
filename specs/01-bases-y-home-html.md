@@ -1,6 +1,6 @@
 # SPEC 01 — Bases del sitio y Home HTML (es/en) desde el template
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** ninguna
 > **Date:** 2026-12-19
 > **Objective:** Adaptar el template de referencia "Portafolio · Noche lo-fi" a Astro: tokens, fuentes, i18n es/en, colecciones con placeholders y el Home HTML completo (nav, hero, proyectos destacados, estante de skills, ficha y hojas, footer).
@@ -133,22 +133,22 @@ Cada paso deja el sitio compilando (`pnpm build`).
 
 ## Criterios de aceptación
 
-- [ ] `pnpm build` termina sin errores ni warnings de esquema.
-- [ ] `pnpm lint` y `pnpm format:check` pasan.
-- [ ] `/` renderiza con `<html lang="es">` y `/en/` con `<html lang="en">`.
-- [ ] Ambas páginas incluyen `<link rel="alternate" hreflang>` para `es`, `en` y `x-default`.
-- [ ] El selector ES/EN lleva de `/` a `/en/` y viceversa; el idioma activo se marca con `aria-current`.
-- [ ] No hay redirección automática por idioma del navegador.
-- [ ] Ningún componente contiene colores hexadecimales sueltos; todo sale de tokens `@theme`.
-- [ ] Las tres fuentes se sirven desde el propio dominio (sin peticiones a `fonts.googleapis.com`).
-- [ ] El Home muestra Nav, Hero, 3 proyectos destacados, estante de skills, ficha, hojas y Footer, en ambos idiomas.
-- [ ] Los botones "Explorar en 3D" y "Descargar CV" tienen `disabled`/`aria-disabled="true"` y no navegan.
-- [ ] Editar un valor de `src/data/profile.json` cambia el texto visible tras recargar, sin tocar componentes.
-- [ ] Todos los textos de datos son `[placeholder]` y no hay contenido inventado que parezca real.
-- [ ] Todo elemento interactivo muestra contorno de foco con Tab y mide ≥ 44 px de alto.
-- [ ] A 390 px de ancho no hay scroll horizontal en la página (el estante puede desplazarse dentro de su contenedor).
-- [ ] El texto pequeño nunca usa `primary` sobre `bg`.
-- [ ] No hay enlaces a rutas inexistentes: el nav usa anclas (`#proyectos`, `#skills`, `#sobre-mi`).
+- [x] `pnpm build` termina sin errores ni warnings de esquema.
+- [x] `pnpm lint` y `pnpm format:check` pasan.
+- [x] `/` renderiza con `<html lang="es">` y `/en/` con `<html lang="en">`.
+- [x] Ambas páginas incluyen `<link rel="alternate" hreflang>` para `es`, `en` y `x-default`.
+- [x] El selector ES/EN lleva de `/` a `/en/` y viceversa; el idioma activo se marca con `aria-current`.
+- [x] No hay redirección automática por idioma del navegador.
+- [x] Ningún componente contiene colores hexadecimales sueltos; todo sale de tokens `@theme`.
+- [x] Las tres fuentes se sirven desde el propio dominio (sin peticiones a `fonts.googleapis.com`).
+- [x] El Home muestra Nav, Hero, 3 proyectos destacados, estante de skills, ficha, hojas y Footer, en ambos idiomas.
+- [x] Los botones "Explorar en 3D" y "Descargar CV" tienen `disabled`/`aria-disabled="true"` y no navegan.
+- [x] Editar un valor de `src/data/profile.json` cambia el texto visible tras recargar, sin tocar componentes.
+- [x] Todos los textos de datos son `[placeholder]` y no hay contenido inventado que parezca real.
+- [x] Todo elemento interactivo muestra contorno de foco con Tab y mide ≥ 44 px de alto.
+- [x] A 390 px de ancho no hay scroll horizontal en la página (el estante puede desplazarse dentro de su contenedor).
+- [x] El texto pequeño nunca usa `primary` sobre `bg`.
+- [x] No hay enlaces a rutas inexistentes: el nav usa anclas (`#proyectos`, `#skills`, `#sobre-mi`).
 
 ## Decisiones
 

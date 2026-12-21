@@ -58,16 +58,37 @@ describe("projects schema", () => {
   const valid = {
     title: "App",
     summary: "Short summary",
-    stack: ["skill-01"],
-    cover: "cover.svg",
-    order: 1,
+    category: "work",
   };
 
-  it("applies defaults for the optional flags", () => {
-    expect(projectSchema().parse(valid)).toMatchObject({
-      caseStudy: false,
+  it("accepts only the required fields and applies defaults", () => {
+    expect(projectSchema().parse(valid)).toEqual({
+      ...valid,
+      stack: [],
       featured: false,
+      decisions: [],
+      metrics: [],
     });
+  });
+
+  it.each(["title", "summary", "category"])("requires %s", (field) => {
+    const without = { ...valid, [field]: undefined };
+    expect(projectSchema().safeParse(without).success).toBe(false);
+  });
+
+  it("rejects an empty title or summary", () => {
+    expect(projectSchema().safeParse({ ...valid, title: "" }).success).toBe(
+      false,
+    );
+    expect(projectSchema().safeParse({ ...valid, summary: "" }).success).toBe(
+      false,
+    );
+  });
+
+  it("rejects an unknown category", () => {
+    expect(
+      projectSchema().safeParse({ ...valid, category: "other" }).success,
+    ).toBe(false);
   });
 
   it("accepts a summary of exactly 160 characters", () => {
@@ -91,9 +112,11 @@ describe("projects schema", () => {
     );
   });
 
-  it("requires order", () => {
-    const { order: _order, ...withoutOrder } = valid;
-    expect(projectSchema().safeParse(withoutOrder).success).toBe(false);
+  it("requires at least one architecture node", () => {
+    expect(
+      projectSchema().safeParse({ ...valid, architecture: { nodes: [] } })
+        .success,
+    ).toBe(false);
   });
 });
 

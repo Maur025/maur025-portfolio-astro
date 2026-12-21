@@ -1,0 +1,33 @@
+---
+import type { Project } from "../../../lib/projects";
+
+interface Props {
+  id: string;
+  title: string;
+  metrics: Project["data"]["metrics"];
+  learnings?: string;
+}
+
+const { id, title, metrics, learnings } = Astro.props;
+---
+
+<section id={id} class="scroll-mt-4">
+  <h2 class="mb-5 font-display text-[2rem] leading-tight font-bold">{title}</h2>
+  <div class="flex flex-col gap-6">
+    {metrics.length > 0 && (
+      <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4">
+        {metrics.map((metric) => (
+          <li class="rounded-b-xl border-t-[3px] border-warm bg-surface p-4.5">
+            <p class="font-display text-[1.75rem] leading-tight font-bold">
+              {metric.value}
+            </p>
+            <p class="text-sm text-text-muted">{metric.label}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+    {learnings && (
+      <p class="whitespace-pre-line text-text-muted">{learnings.trim()}</p>
+    )}
+  </div>
+</section>
