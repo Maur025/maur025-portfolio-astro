@@ -1,9 +1,7 @@
 ---
-import { Image } from "astro:assets";
-import { getEntries } from "astro:content";
-import Window from "../ui/Window.astro";
+import ProjectCard from "../ui/ProjectCard.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
-import { getFeaturedProjects, getProjectSlug } from "../../lib/projects";
+import { getFeaturedProjects } from "../../lib/projects";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -13,13 +11,6 @@ const featuredProjects = (await getFeaturedProjects(lang)).slice(
   0,
   MAX_FEATURED,
 );
-const projectCards = await Promise.all(
-  featuredProjects.map(async (project) => ({
-    slug: getProjectSlug(project),
-    ...project.data,
-    skills: await getEntries(project.data.stack),
-  })),
-);
 ---
 
 <section id="proyectos" class="mx-auto max-w-300 scroll-mt-4 px-8 pb-24">
@@ -28,34 +19,9 @@ const projectCards = await Promise.all(
     <h2 class="font-display text-h2 leading-[1.1]">{t("projects.title")}</h2>
   </div>
   <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
-    {projectCards.map((project) => (
+    {featuredProjects.map((project) => (
       <li class="flex">
-        <Window
-          title={`${project.slug}.app`}
-          tag={t(`projects.category.${project.category}`)}
-          class="w-full"
-        >
-          {project.cover && (
-            <Image
-              src={project.cover}
-              alt=""
-              class="aspect-video w-full border-b border-border object-cover"
-            />
-          )}
-          <div class="flex grow flex-col gap-3 px-5.5 pt-5 pb-6">
-            <h3 class="font-display text-h3 leading-tight">{project.title}</h3>
-            <p class="text-text-muted">{project.summary}</p>
-            {project.skills.length > 0 && (
-              <ul class="mt-auto flex flex-wrap gap-1.5 pt-2">
-                {project.skills.map((skill) => (
-                  <li class="rounded-md border border-border bg-bg px-2 py-1 font-mono text-mono-sm text-text">
-                    {skill.data.name}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </Window>
+        <ProjectCard project={project} />
       </li>
     ))}
   </ul>

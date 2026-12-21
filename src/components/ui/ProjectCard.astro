@@ -1,0 +1,48 @@
+---
+// Project card shared by the home page and the projects list.
+import { Image } from "astro:assets";
+import { getEntries } from "astro:content";
+import Window from "./Window.astro";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getProjectSlug, type Project } from "../../lib/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, summary, category, cover, stack } = project.data;
+const t = useTranslations(getLangFromUrl(Astro.url));
+const skills = await getEntries(stack);
+---
+
+<Window
+  title={`${getProjectSlug(project)}.app`}
+  tag={t(`projects.category.${category}`)}
+  class="w-full"
+>
+  {cover ? (
+    <Image
+      src={cover}
+      alt=""
+      class="aspect-video w-full border-b border-border object-cover"
+    />
+  ) : (
+    <div class="flex aspect-video w-full items-center justify-center border-b border-border bg-scene-dark text-sm text-text-muted">
+      {t("projects.screenshot")}
+    </div>
+  )}
+  <div class="flex grow flex-col gap-3 px-5.5 pt-5 pb-6">
+    <h3 class="font-display text-h3 leading-tight">{title}</h3>
+    <p class="text-text-muted">{summary}</p>
+    {skills.length > 0 && (
+      <ul class="mt-auto flex flex-wrap gap-1.5 pt-2">
+        {skills.map((skill) => (
+          <li class="rounded-md border border-border bg-bg px-2 py-1 font-mono text-mono-sm text-text">
+            {skill.data.name}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</Window>
