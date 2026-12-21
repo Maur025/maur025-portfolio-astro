@@ -68,8 +68,9 @@ export const ui = {
     "about.page.metaTitle": "Sobre mí · Mauro Moya",
     "about.page.description":
       "Ficha, experiencia, certificados y menciones de Mauro Moya, desarrollador de software.",
+    "about.page.experience": "Experiencia",
     "about.sheet": "PERFIL",
-    "about.sheetHeader": "FICHA DE PERSONAJE",
+    "about.sheetHeader": "PERFIL",
     "about.sheetNumber": "N.º 001",
     "about.class": "Clase",
     "about.base": "Base",
@@ -141,8 +142,9 @@ export const ui = {
     "about.page.metaTitle": "About me · Mauro Moya",
     "about.page.description":
       "Character sheet, experience, certificates and awards of Mauro Moya, software developer.",
-    "about.sheet": "CHARACTER SHEET",
-    "about.sheetHeader": "CHARACTER SHEET",
+    "about.page.experience": "Experience",
+    "about.sheet": "PROFILE",
+    "about.sheetHeader": "PROFILE",
     "about.sheetNumber": "No. 001",
     "about.class": "Class",
     "about.base": "Base",
