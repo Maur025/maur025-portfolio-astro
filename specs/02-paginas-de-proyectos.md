@@ -1,6 +1,6 @@
 # SPEC 02 — Páginas de proyectos: listado y detalle (es/en)
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-21
 > **Objective:** Crear el listado de proyectos y la página de detalle (según `Proyecto.dc.html`), con casi todos los datos opcionales y una plantilla para que el autor agregue proyectos por su cuenta.
@@ -146,24 +146,24 @@ Cada paso deja el sitio compilando (`pnpm build`).
 
 ## Criterios de aceptación
 
-- [ ] `pnpm build`, `pnpm test`, `pnpm lint` y `pnpm format:check` pasan.
-- [ ] Existen `/proyectos`, `/en/projects` y un detalle por proyecto y por idioma.
-- [ ] El listado muestra todos los proyectos del idioma, destacados o no, en el orden definido.
-- [ ] Sin proyectos, el listado muestra un mensaje de lista vacía y el build no falla.
-- [ ] Un proyecto con solo `title`, `summary` y `category` compila, y su detalle no muestra secciones, filas, botones ni etiquetas vacías.
-- [ ] Un proyecto sin `cover` muestra el bloque de relleno en tarjeta y detalle.
-- [ ] Omitir `title`, `summary` o `category`, o usar una categoría desconocida, hace fallar el build.
-- [ ] Un proyecto presente solo en un idioma hace fallar el build con un mensaje que nombra el slug.
-- [ ] `_plantilla.md` no genera página ni aparece en el listado.
-- [ ] Copiar la plantilla a `es/` y `en/` y rellenarla publica el proyecto sin tocar componentes.
-- [ ] El selector ES/EN lleva de `/proyectos/proyecto-1` a `/en/projects/proyecto-1` y viceversa; `hreflang` coincide.
-- [ ] El índice solo enlaza a secciones que existen en la página.
-- [ ] Con un solo proyecto no hay anterior/siguiente; con dos, solo "siguiente"; con más, ambos, en ciclo.
-- [ ] Toda la tarjeta es clicable, con un único enlace y foco visible.
-- [ ] No hay enlaces a rutas inexistentes.
-- [ ] A 390 px de ancho no hay scroll horizontal en listado ni detalle.
-- [ ] Ningún componente contiene colores hexadecimales; todo sale de tokens `@theme`.
-- [ ] Los textos de interfaz salen de `ui.ts` en ambos idiomas y los datos de ejemplo van entre `[corchetes]`.
+- [x] `pnpm build`, `pnpm test`, `pnpm lint` y `pnpm format:check` pasan.
+- [x] Existen `/proyectos`, `/en/projects` y un detalle por proyecto y por idioma.
+- [x] El listado muestra todos los proyectos del idioma, destacados o no, en el orden definido.
+- [x] Sin proyectos, el listado muestra un mensaje de lista vacía y el build no falla.
+- [x] Un proyecto con solo `title`, `summary` y `category` compila, y su detalle no muestra secciones, filas, botones ni etiquetas vacías.
+- [x] Un proyecto sin `cover` muestra el bloque de relleno en tarjeta y detalle.
+- [x] Omitir `title`, `summary` o `category`, o usar una categoría desconocida, hace fallar el build.
+- [x] Un proyecto presente solo en un idioma hace fallar el build con un mensaje que nombra el slug.
+- [x] `_plantilla.md` no genera página ni aparece en el listado.
+- [x] Copiar la plantilla a `es/` y `en/` y rellenarla publica el proyecto sin tocar componentes.
+- [x] El selector ES/EN lleva de `/proyectos/proyecto-1` a `/en/projects/proyecto-1` y viceversa; `hreflang` coincide.
+- [x] El índice solo enlaza a secciones que existen en la página.
+- [x] Con un solo proyecto no hay anterior/siguiente; con dos, solo "siguiente"; con más, ambos, en ciclo.
+- [x] Toda la tarjeta es clicable, con un único enlace y foco visible.
+- [x] No hay enlaces a rutas inexistentes.
+- [x] A 390 px de ancho no hay scroll horizontal en listado ni detalle.
+- [x] Ningún componente contiene colores hexadecimales; todo sale de tokens `@theme`.
+- [x] Los textos de interfaz salen de `ui.ts` en ambos idiomas y los datos de ejemplo van entre `[corchetes]`.
 
 ## Decisiones
 
