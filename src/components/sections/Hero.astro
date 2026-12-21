@@ -10,14 +10,19 @@ const profile = await getEntry("profile", "profile");
 const { name, role, tagline } = profile!.data;
 ---
 
-<section class="mx-auto flex max-w-300 flex-wrap items-center gap-14 px-8 pt-9 pb-22">
+<section class="mx-auto flex max-w-300 flex-wrap items-center gap-6 px-5 pt-8 pb-10 md:gap-14 md:px-8 md:pt-9 md:pb-22">
   <div class="min-w-0 flex-[1_1_300px]">
-    <h1 class="mb-3.5 font-display text-[2.5rem] leading-[1.05] font-bold tracking-[-0.02em] md:text-5xl">
+    <h1 class="mb-2.5 font-display text-[2.5rem] leading-[1.05] font-bold tracking-[-0.02em] md:mb-3.5 md:text-5xl">
       {name}
     </h1>
-    <p class="mb-4 font-mono text-mono text-warm">{role[lang]}</p>
-    <p class="mb-8 max-w-100 text-lg text-text-muted">{tagline[lang]}</p>
-    <div class="flex flex-wrap gap-3">
+    <p class="mb-3.5 font-mono text-mono text-warm md:mb-4">{role[lang]}</p>
+    <p class="mb-6 max-w-100 text-body text-text-muted md:mb-8 md:text-lg">
+      {tagline[lang]}
+    </p>
+    <Button disabled class="w-full md:hidden">
+      {t("hero.downloadCv")}
+    </Button>
+    <div class="hidden flex-wrap gap-3 md:flex">
       <Button disabled>
         <svg
           width="18"
@@ -42,8 +47,17 @@ const { name, role, tagline } = profile!.data;
     </div>
   </div>
   <div class="min-w-0 flex-[2_1_600px]">
-    <div class="rounded-[20px] border border-border bg-bg-deep p-4">
-      <HeroPoster label={t("hero.posterLabel")} />
+    <div class="overflow-hidden rounded-2xl border border-border bg-bg-deep md:rounded-[20px] md:p-4">
+      <div class="max-md:h-47.5 max-md:bg-scene-dark max-md:*:h-full">
+        <HeroPoster label={t("hero.posterLabel")} />
+      </div>
+      <div class="p-4 md:hidden">
+        <p class="mb-1 font-semibold">{t("hero.roomTitle")}</p>
+        <p class="mb-3.5 text-mono text-text-muted">{t("hero.roomNotice")}</p>
+        <Button variant="outline" disabled class="w-full">
+          {t("hero.explore3d")}
+        </Button>
+      </div>
     </div>
   </div>
 </section>
