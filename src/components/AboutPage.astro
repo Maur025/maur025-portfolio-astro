@@ -2,6 +2,7 @@
 import { getEntry } from "astro:content";
 import Footer from "./sections/Footer.astro";
 import Nav from "./sections/Nav.astro";
+import Certifications from "./sections/about/Certifications.astro";
 import ExperienceTimeline from "./sections/about/ExperienceTimeline.astro";
 import Button from "./ui/Button.astro";
 import CharacterSheet from "./ui/CharacterSheet.astro";
@@ -36,6 +37,7 @@ const { about } = profile!.data;
       </div>
     </div>
     <ExperienceTimeline />
+    <Certifications />
   </main>
   <Footer />
 </BaseLayout>
