@@ -8,6 +8,8 @@ interface Props {
   skills: Skill[];
   /** Heading level of the title, depending on the page outline. */
   headingTag?: "h2" | "h3";
+  /** Makes every book a link. */
+  hrefFor?: (skill: Skill) => string;
   /** Makes every book a toggle button. */
   selectable?: boolean;
   /** Book pressed on load, when `selectable`. */
@@ -18,6 +20,7 @@ const {
   title,
   skills,
   headingTag: Heading = "h3",
+  hrefFor,
   selectable = false,
   selectedId,
 } = Astro.props;
@@ -42,6 +45,7 @@ const spineHeights = [200, 180, 220, 190];
           name={skill.data.name}
           monogram={skill.data.logo}
           height={spineHeights[index % spineHeights.length]}
+          href={hrefFor?.(skill)}
           skillId={selectable ? skill.id : undefined}
           selected={skill.id === selectedId}
         />

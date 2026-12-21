@@ -1,22 +1,18 @@
 ---
-import { getCollection } from "astro:content";
 import Shelf from "./skills/Shelf.astro";
-import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import {
+  getLangFromUrl,
+  getSkillsPath,
+  useTranslations,
+} from "../../i18n/utils";
+import { getHomeShelves, type Skill } from "../../lib/skills";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const skillsPath = getSkillsPath(lang);
+const shelves = await getHomeShelves();
 
-const categories = ["language", "framework", "tool", "test"] as const;
-
-const shelfSkills = (await getCollection("skills")).filter(
-  (skill) => skill.data.onShelf,
-);
-const shelves = categories
-  .map((category) => ({
-    category,
-    skills: shelfSkills.filter((skill) => skill.data.category === category),
-  }))
-  .filter((shelf) => shelf.skills.length > 0);
+const skillHref = (skill: Skill) => `${skillsPath}?skill=${skill.id}`;
 ---
 
 <section id="skills" class="scroll-mt-4 border-y border-border bg-bg-alt">
@@ -26,13 +22,17 @@ const shelves = categories
       <h2 class="mb-4 font-display text-h2 leading-[1.1]">
         {t("skills.title")}
       </h2>
-      <p class="text-text-muted">{t("skills.description")}</p>
+      <p class="mb-4 text-text-muted">{t("skills.description")}</p>
+      <a href={skillsPath} class="inline-block py-2.5 font-semibold">
+        {t("skills.viewMore")}
+      </a>
     </div>
     <div class="flex min-w-0 flex-[1_1_560px] flex-col gap-8">
       {shelves.map((shelf) => (
         <Shelf
           title={t(`skills.category.${shelf.category}`)}
           skills={shelf.skills}
+          hrefFor={skillHref}
         />
       ))}
     </div>
