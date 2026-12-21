@@ -8,12 +8,7 @@ interface Props {
   class?: string;
 }
 
-const {
-  variant = "primary",
-  href,
-  disabled = false,
-  class: extraClasses,
-} = Astro.props;
+const { variant = "primary", href, disabled = false, class: extraClasses } = Astro.props;
 
 const baseClasses =
   "inline-flex min-h-12 items-center justify-center rounded-xl px-5.5 py-3.5 font-body text-body font-semibold transition-colors";
@@ -39,7 +34,7 @@ const classes = [
 ---
 
 {href && !disabled ? (
-  <a href={href} class:list={classes}>
+  <a href={href} class:list={classes} target="_blank" rel="noopener">
     <slot />
   </a>
 ) : (
