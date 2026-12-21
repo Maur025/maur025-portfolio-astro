@@ -52,3 +52,40 @@ const firstSkillId = skills[0]?.id;
   </main>
   <Footer />
 </BaseLayout>
+
+<script>
+  // Shows the card of the chosen book and keeps `?skill=<id>` in the URL
+  const books = document.querySelectorAll<HTMLButtonElement>("[data-skill-id]");
+  const cards = document.querySelectorAll<HTMLElement>("[data-skill-card]");
+
+  function select(skillId: string) {
+    for (const book of books) {
+      book.setAttribute(
+        "aria-pressed",
+        String(book.dataset.skillId === skillId),
+      );
+    }
+    for (const card of cards) {
+      card.hidden = card.dataset.skillCard !== skillId;
+    }
+  }
+
+  for (const book of books) {
+    book.addEventListener("click", () => {
+      const skillId = book.dataset.skillId!;
+      select(skillId);
+
+      const url = new URL(location.href);
+      url.searchParams.set("skill", skillId);
+      // Replaces the entry: going back leaves the page, not the previous book
+      history.replaceState(history.state, "", url);
+    });
+  }
+
+  // An unknown or missing id keeps the first skill, already selected in the HTML
+  const requestedId = new URLSearchParams(location.search).get("skill");
+  const isKnownId = [...books].some(
+    (book) => book.dataset.skillId === requestedId,
+  );
+  if (requestedId && isKnownId) select(requestedId);
+</script>
