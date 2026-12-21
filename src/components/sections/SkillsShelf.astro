@@ -1,14 +1,12 @@
 ---
 import { getCollection } from "astro:content";
-import Spine from "../ui/Spine.astro";
+import Shelf from "./skills/Shelf.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const categories = ["language", "framework", "tool", "test"] as const;
-// Books of different heights, repeated in order
-const spineHeights = [200, 180, 220, 190];
 
 const shelfSkills = (await getCollection("skills")).filter(
   (skill) => skill.data.onShelf,
@@ -32,26 +30,10 @@ const shelves = categories
     </div>
     <div class="flex min-w-0 flex-[1_1_560px] flex-col gap-8">
       {shelves.map((shelf) => (
-        <div class="min-w-0">
-          <h3 class="mb-3 font-mono text-mono font-semibold tracking-wider text-text-muted">
-            {t(`skills.category.${shelf.category}`)}
-          </h3>
-          <ul
-            tabindex="0"
-            aria-label={t(`skills.category.${shelf.category}`)}
-            class="flex items-end gap-2.5 overflow-x-auto border-b-10 border-wood px-6 pt-3"
-          >
-            {shelf.skills.map((skill, index) => (
-              <li class="flex">
-                <Spine
-                  name={skill.data.name}
-                  monogram={skill.data.logo}
-                  height={spineHeights[index % spineHeights.length]}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
+        <Shelf
+          title={t(`skills.category.${shelf.category}`)}
+          skills={shelf.skills}
+        />
       ))}
     </div>
   </div>

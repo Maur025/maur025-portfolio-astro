@@ -8,29 +8,49 @@ interface Props {
   height?: number;
   /** Selected spine rises and gets a cyan outline. */
   selected?: boolean;
-  /** Renders a link when set; a static (non-interactive) spine otherwise. */
+  /** Renders a link when set. */
   href?: string;
+  /**
+   * Renders a toggle button when set (and `href` is not). A script selects it
+   * by changing `aria-pressed`. Without `href` or `skillId` the spine is static.
+   */
+  skillId?: string;
 }
 
-const { name, monogram, height = 200, selected = false, href } = Astro.props;
+const {
+  name,
+  monogram,
+  height = 200,
+  selected = false,
+  href,
+  skillId,
+} = Astro.props;
 
-const Tag = href ? "a" : "div";
+const isButton = !href && skillId !== undefined;
+const Tag = href ? "a" : isButton ? "button" : "div";
 
 const classes = [
   "flex w-15.5 shrink-0 flex-col items-center gap-3 rounded-t-md rounded-b-xs bg-primary pt-3 text-text shadow-[inset_-6px_0_0_rgba(0,0,0,0.18)] transition-transform",
-  selected
-    ? "-translate-y-2.5 outline-2 outline-offset-3 outline-interactive"
-    : href && "hover:-translate-y-1",
+  // Buttons are styled by attribute, so a script only has to toggle it
+  isButton &&
+    "cursor-pointer aria-pressed:-translate-y-2.5 aria-pressed:outline-2 aria-pressed:outline-offset-3 aria-pressed:outline-interactive aria-[pressed=false]:hover:-translate-y-1",
+  !isButton &&
+    (selected
+      ? "-translate-y-2.5 outline-2 outline-offset-3 outline-interactive"
+      : href && "hover:-translate-y-1"),
 ];
 ---
 
 <Tag
   href={href}
-  role={href ? undefined : "img"}
+  type={isButton ? "button" : undefined}
+  role={href || isButton ? undefined : "img"}
   class:list={classes}
   style={`height: ${height}px`}
   aria-label={name}
   aria-current={href && selected ? "true" : undefined}
+  aria-pressed={isButton ? String(selected) : undefined}
+  data-skill-id={isButton ? skillId : undefined}
 >
   <span class="flex size-9.5 items-center justify-center rounded-full bg-bg font-mono text-mono font-semibold text-interactive">
     {monogram}

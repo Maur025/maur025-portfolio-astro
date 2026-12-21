@@ -1,0 +1,51 @@
+---
+// One wooden shelf: a category title and its books.
+import Spine from "../../ui/Spine.astro";
+import type { Skill } from "../../../lib/skills";
+
+interface Props {
+  title: string;
+  skills: Skill[];
+  /** Heading level of the title, depending on the page outline. */
+  headingTag?: "h2" | "h3";
+  /** Makes every book a toggle button. */
+  selectable?: boolean;
+  /** Book pressed on load, when `selectable`. */
+  selectedId?: string;
+}
+
+const {
+  title,
+  skills,
+  headingTag: Heading = "h3",
+  selectable = false,
+  selectedId,
+} = Astro.props;
+
+// Books of different heights, repeated in order
+const spineHeights = [200, 180, 220, 190];
+---
+
+<div class="min-w-0">
+  <Heading class="mb-3 font-mono text-mono font-semibold tracking-wider text-text-muted">
+    {title}
+  </Heading>
+  <!-- The top padding leaves room for the raised book and its outline -->
+  <ul
+    tabindex="0"
+    aria-label={title}
+    class="flex items-end gap-2.5 overflow-x-auto border-b-10 border-wood px-6 pt-4"
+  >
+    {skills.map((skill, index) => (
+      <li class="flex">
+        <Spine
+          name={skill.data.name}
+          monogram={skill.data.logo}
+          height={spineHeights[index % spineHeights.length]}
+          skillId={selectable ? skill.id : undefined}
+          selected={skill.id === selectedId}
+        />
+      </li>
+    ))}
+  </ul>
+</div>
