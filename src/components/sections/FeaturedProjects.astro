@@ -32,26 +32,28 @@ const projectCards = await Promise.all(
       <li class="flex">
         <Window
           title={`${project.slug}.app`}
-          tag={
-            project.caseStudy ? t("projects.caseStudy") : t("projects.project")
-          }
+          tag={t(`projects.category.${project.category}`)}
           class="w-full"
         >
-          <Image
-            src={project.cover}
-            alt=""
-            class="aspect-video w-full border-b border-border object-cover"
-          />
+          {project.cover && (
+            <Image
+              src={project.cover}
+              alt=""
+              class="aspect-video w-full border-b border-border object-cover"
+            />
+          )}
           <div class="flex grow flex-col gap-3 px-5.5 pt-5 pb-6">
             <h3 class="font-display text-h3 leading-tight">{project.title}</h3>
             <p class="text-text-muted">{project.summary}</p>
-            <ul class="mt-auto flex flex-wrap gap-1.5 pt-2">
-              {project.skills.map((skill) => (
-                <li class="rounded-md border border-border bg-bg px-2 py-1 font-mono text-mono-sm text-text">
-                  {skill.data.name}
-                </li>
-              ))}
-            </ul>
+            {project.skills.length > 0 && (
+              <ul class="mt-auto flex flex-wrap gap-1.5 pt-2">
+                {project.skills.map((skill) => (
+                  <li class="rounded-md border border-border bg-bg px-2 py-1 font-mono text-mono-sm text-text">
+                    {skill.data.name}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </Window>
       </li>

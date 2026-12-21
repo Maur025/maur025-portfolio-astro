@@ -4,15 +4,25 @@ const getCollectionMock = vi.hoisted(() => vi.fn());
 
 vi.mock("astro:content", () => ({ getCollection: getCollectionMock }));
 
-import { getFeaturedProjects, getProjectSlug } from "../../src/lib/projects";
+import {
+  getAdjacentProjects,
+  getFeaturedProjects,
+  getProjects,
+  getProjectSlug,
+} from "../../src/lib/projects";
 
 type FakeProject = {
   id: string;
-  data: { featured: boolean; order: number };
+  data: { title: string; featured: boolean; order?: number };
 };
 
-function fakeProject(id: string, order: number, featured = true): FakeProject {
-  return { id, data: { featured, order } };
+function fakeProject(
+  id: string,
+  order?: number,
+  featured = true,
+  title = id,
+): FakeProject {
+  return { id, data: { title, featured, order } };
 }
 
 function mockProjects(projects: FakeProject[]) {
@@ -75,21 +85,97 @@ describe("getFeaturedProjects", () => {
     expect(await getFeaturedProjects("es")).toEqual([]);
   });
 
-  it("throws when a featured project is missing in another language", async () => {
+  it("throws when the translation has a different featured value", async () => {
+    mockProjects([fakeProject("es/a", 1), fakeProject("en/a", 1, false)]);
+
+    await expect(getFeaturedProjects("es")).rejects.toThrow(
+      'Project "a" has a different "featured" value in "es" and "en".',
+    );
+    await expect(getFeaturedProjects("en")).rejects.toThrow(/"a"/);
+  });
+});
+
+describe("getProjects", () => {
+  beforeEach(() => getCollectionMock.mockReset());
+
+  it("includes featured and non-featured projects of one language", async () => {
     mockProjects([
       fakeProject("es/a", 1),
       fakeProject("en/a", 1),
-      fakeProject("es/b", 2),
+      fakeProject("es/b", 2, false),
+      fakeProject("en/b", 2, false),
     ]);
 
-    await expect(getFeaturedProjects("es")).rejects.toThrow(
-      'Featured project "b" exists in "es" but not in "en".',
-    );
+    const result = await getProjects("es");
+
+    expect(result.map((project) => project.id)).toEqual(["es/a", "es/b"]);
   });
 
-  it("throws when the translation exists but is not featured", async () => {
-    mockProjects([fakeProject("es/a", 1), fakeProject("en/a", 1, false)]);
+  it("puts projects without order last, sorted by title", async () => {
+    const projects = ["es", "en"].flatMap((lang) => [
+      fakeProject(`${lang}/x`, undefined, false, "Zeta"),
+      fakeProject(`${lang}/y`, undefined, false, "Alfa"),
+      fakeProject(`${lang}/z`, 5, false, "Omega"),
+    ]);
+    mockProjects(projects);
 
-    await expect(getFeaturedProjects("es")).rejects.toThrow(/"a"/);
+    const result = await getProjects("es");
+
+    expect(result.map((project) => project.id)).toEqual([
+      "es/z",
+      "es/y",
+      "es/x",
+    ]);
+  });
+
+  it("returns an empty list when there are no projects", async () => {
+    mockProjects([]);
+
+    expect(await getProjects("es")).toEqual([]);
+  });
+
+  it.each(["es", "en"] as const)(
+    "throws naming the slug of an untranslated project (%s)",
+    async (lang) => {
+      mockProjects([
+        fakeProject("es/a", 1),
+        fakeProject("en/a", 1),
+        fakeProject("es/b", 2, false),
+      ]);
+
+      await expect(getProjects(lang)).rejects.toThrow(
+        'Project "b" exists in "es" but not in "en".',
+      );
+    },
+  );
+});
+
+describe("getAdjacentProjects", () => {
+  const list = (...slugs: string[]) =>
+    slugs.map((slug) => fakeProject(`es/${slug}`)) as never[];
+
+  const adjacent = (slugs: string[], slug: string) => {
+    const { previous, next } = getAdjacentProjects(list(...slugs), slug);
+    return [previous, next].map(
+      (project) => project && getProjectSlug(project),
+    );
+  };
+
+  it("has no neighbours with a single project", () => {
+    expect(adjacent(["a"], "a")).toEqual([undefined, undefined]);
+  });
+
+  it("only has next with two projects", () => {
+    expect(adjacent(["a", "b"], "a")).toEqual([undefined, "b"]);
+    expect(adjacent(["a", "b"], "b")).toEqual([undefined, "a"]);
+  });
+
+  it("wraps around with more projects", () => {
+    expect(adjacent(["a", "b", "c"], "a")).toEqual(["c", "b"]);
+    expect(adjacent(["a", "b", "c"], "c")).toEqual(["b", "a"]);
+  });
+
+  it("has no neighbours for an unknown slug", () => {
+    expect(adjacent(["a", "b", "c"], "nope")).toEqual([undefined, undefined]);
   });
 });
