@@ -69,6 +69,20 @@
         "es": "Presencial, Híbrido, Remoto",
         "en": "On-site, Hybrid, Remote"
       }
+    },
+    "about": {
+      "title": {
+        "es": "[Titular de la página]",
+        "en": "[Page headline]"
+      },
+      "intro": {
+        "es": "[Párrafo sobre quién eres y qué construyes]",
+        "en": "[Paragraph about who you are and what you build]"
+      },
+      "goals": {
+        "es": "[Párrafo sobre qué estás aprendiendo y qué buscas]",
+        "en": "[Paragraph about what you are learning and looking for]"
+      }
     }
   }
 ]

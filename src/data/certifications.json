@@ -6,7 +6,8 @@
       "en": "[Certificate title]"
     },
     "issuer": "[Emisor]",
-    "year": 2000
+    "year": 2000,
+    "kind": "certificate"
   },
   {
     "id": "certification-2",
@@ -15,6 +16,7 @@
       "en": "[Certificate title]"
     },
     "issuer": "[Emisor]",
-    "year": 2000
+    "year": 2000,
+    "kind": "award"
   }
 ]

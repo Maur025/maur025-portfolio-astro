@@ -1,0 +1,119 @@
+---
+// Character sheet: `summary` for the Home, `full` for the about page.
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import Sheet from "./Sheet.astro";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+
+interface Props {
+  variant: "summary" | "full";
+  class?: string;
+}
+
+const { variant, class: extraClasses } = Astro.props;
+const isFull = variant === "full";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const profile = await getEntry("profile", "profile");
+const { name, sheet, photo } = profile!.data;
+
+const classField = { label: t("about.class"), value: sheet.class[lang] };
+const otherFields = [
+  { label: t("about.base"), value: sheet.base[lang] },
+  {
+    label: t("about.languages"),
+    value: sheet.languages.map((language) => language[lang]).join(" · "),
+  },
+  { label: t("about.mode"), value: sheet.mode[lang] },
+];
+
+// The full sheet heads its page, so the name is the page title there
+const NameTag = isFull ? "h1" : "p";
+const photoSize = isFull ? "h-52.5 w-42.5" : "h-42 w-35";
+---
+
+<Sheet class={extraClasses}>
+  {isFull && (
+    <div class="mb-6 flex justify-between gap-4 border-b-2 border-paper-text pb-2.5 font-mono text-mono-sm">
+      <span>{t("about.sheetHeader")}</span>
+      <span>{t("about.sheetNumber")}</span>
+    </div>
+  )}
+  <div class="flex flex-wrap gap-6">
+    {photo ? (
+      <Image
+        src={photo}
+        alt={name}
+        width={isFull ? 340 : 280}
+        height={isFull ? 420 : 336}
+        fit="cover"
+        loading={isFull ? "eager" : "lazy"}
+        class:list={[
+          "rounded-sm border-2 border-paper-text object-cover",
+          photoSize,
+        ]}
+      />
+    ) : (
+      <div
+        class:list={[
+          "flex items-center justify-center rounded-sm border-2 border-paper-text bg-paper-text/10 text-mono-sm text-paper-accent",
+          photoSize,
+        ]}
+      >
+        {t("about.photo")}
+      </div>
+    )}
+    <div class="min-w-0 flex-[1_1_200px]">
+      {!isFull && (
+        <p class="mb-1 font-mono text-mono-sm text-paper-accent">
+          {t("about.sheet")}
+        </p>
+      )}
+      <NameTag class="mb-3 font-display text-[1.625rem] leading-[1.1] font-bold">
+        {name}
+      </NameTag>
+      {isFull ? (
+        <p class="font-mono text-mono text-paper-accent">
+          {classField.label}: {classField.value}
+        </p>
+      ) : (
+        <dl class="grid grid-cols-2 gap-x-4 gap-y-1.5 font-mono text-mono">
+          {[classField, ...otherFields].map((field) => (
+            <>
+              <dt>{field.label}</dt>
+              <dd class="font-bold">{field.value}</dd>
+            </>
+          ))}
+        </dl>
+      )}
+      <ul class="mt-4 flex flex-col gap-2">
+        {sheet.stats.map((stat) => (
+          <li>
+            <div class="flex justify-between font-mono text-mono-sm">
+              <span>{stat.label[lang]}</span>
+              <span>{stat.value}</span>
+            </div>
+            <div class="h-2 rounded-full bg-paper-text/15" role="presentation">
+              <div
+                class="h-full rounded-full bg-paper-accent"
+                style={`width: ${stat.value}%`}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  {isFull && (
+    <dl class="mt-7 grid grid-cols-1 gap-3 font-mono text-mono-sm sm:grid-cols-3">
+      {otherFields.map((field) => (
+        <div class="rounded-sm border-[1.5px] border-paper-text p-2.5">
+          <dt class="uppercase">{field.label}</dt>
+          <dd class="text-mono font-bold">{field.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+</Sheet>
