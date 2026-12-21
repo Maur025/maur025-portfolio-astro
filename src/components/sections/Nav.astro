@@ -66,18 +66,20 @@ const mobileControl =
           lang={option.lang}
           hreflang={option.lang}
           aria-label={option.name}
-          class:list={[
-            mobileControl,
-            "font-mono text-mono font-semibold hover:text-text",
-          ]}
+          class:list={[mobileControl, "font-mono text-mono font-semibold hover:text-text"]}
         >
           {option.label}
         </a>
       ))}
       <button
+        id="nav-toggle"
         type="button"
+        aria-controls="nav-menu"
+        aria-expanded="false"
         aria-label={t("nav.openMenu")}
-        class:list={[mobileControl, "cursor-pointer"]}
+        data-open-label={t("nav.openMenu")}
+        data-close-label={t("nav.closeMenu")}
+        class:list={[mobileControl, "cursor-pointer noscript:hidden"]}
       >
         <svg
           width="20"
@@ -93,17 +95,18 @@ const mobileControl =
         </svg>
       </button>
     </div>
-    <ul class="flex grow flex-wrap gap-1 max-md:basis-full">
+    <ul
+      id="nav-menu"
+      class="flex grow flex-wrap gap-1 max-md:basis-full max-md:flex-col [@media(scripting:enabled)]:max-md:not-data-open:hidden"
+    >
       {links.map(({ href, label, isCurrent }) => (
         <li>
           <a
             href={href}
             aria-current={isCurrent ? "page" : undefined}
             class:list={[
-              "inline-flex min-h-11 items-center px-3.5 hover:text-interactive-hover",
-              isCurrent
-                ? "border-b-2 border-interactive text-interactive"
-                : "text-text",
+              "inline-flex min-h-11 items-center px-3.5 hover:text-interactive-hover max-md:flex",
+              isCurrent ? "border-b-2 border-interactive text-interactive" : "text-text",
             ]}
           >
             {label}
@@ -155,3 +158,27 @@ const mobileControl =
     </div>
   </nav>
 </header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("#nav-toggle");
+  const menu = document.querySelector<HTMLUListElement>("#nav-menu");
+
+  if (toggle && menu) {
+    const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+
+    const setOpen = (open: boolean) => {
+      menu.toggleAttribute("data-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      const label = open ? toggle.dataset.closeLabel : toggle.dataset.openLabel;
+      toggle.setAttribute("aria-label", label ?? "");
+    };
+
+    toggle.addEventListener("click", () => setOpen(!isOpen()));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !isOpen()) return;
+      setOpen(false);
+      toggle.focus();
+    });
+  }
+</script>
