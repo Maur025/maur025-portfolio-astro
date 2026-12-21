@@ -37,7 +37,7 @@ export const ui = {
     "about.label": "03 / sobre mí",
     "about.title": "Información general",
     "about.intro":
-      "Soy un profesional al que le apasiona el desarrollo de software, me gusta participar en proyectos poco convencionales, en un entorno donde se pueda aprender y desarrollarse profesionalmente. Estoy interesando en aprender sobre nuevas tecnologías y metodologías de desarrollo.",
+      "Soy un profesional al que le apasiona el desarrollo de software, me gusta participar en proyectos poco convencionales, en un entorno donde se pueda aprender y desarrollarse profesionalmente. Estoy interesado en aprender sobre nuevas tecnologías y metodologías de desarrollo.",
     "about.photo": "[Foto]",
     "about.sheet": "PERFIL",
     "about.class": "Clase",
