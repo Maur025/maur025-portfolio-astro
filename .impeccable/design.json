@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T23:26:48+00:00",
+  "title": "Design System: Portafolio maur025 · Noche lo-fi",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Noche índigo",
+        "canonical": "#1a1430",
+        "tonalRamp": [
+          "oklch(15% 0.027 291)",
+          "oklch(26% 0.043 291)",
+          "oklch(38% 0.054 291)",
+          "oklch(49% 0.054 291)",
+          "oklch(61% 0.054 291)",
+          "oklch(72% 0.054 291)",
+          "oklch(84% 0.043 291)",
+          "oklch(95% 0.027 291)"
+        ]
+      },
+      "bg-alt": {
+        "role": "neutral",
+        "displayName": "Noche de estante",
+        "canonical": "#150f29",
+        "tonalRamp": [
+          "oklch(15% 0.026 291)",
+          "oklch(26% 0.041 291)",
+          "oklch(38% 0.051 291)",
+          "oklch(49% 0.051 291)",
+          "oklch(61% 0.051 291)",
+          "oklch(72% 0.051 291)",
+          "oklch(84% 0.041 291)",
+          "oklch(95% 0.026 291)"
+        ]
+      },
+      "bg-deep": {
+        "role": "neutral",
+        "displayName": "Noche profunda",
+        "canonical": "#120e22",
+        "tonalRamp": [
+          "oklch(15% 0.020 291)",
+          "oklch(26% 0.032 291)",
+          "oklch(38% 0.040 291)",
+          "oklch(49% 0.040 291)",
+          "oklch(61% 0.040 291)",
+          "oklch(72% 0.040 291)",
+          "oklch(84% 0.032 291)",
+          "oklch(95% 0.020 291)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Pared",
+        "canonical": "#2a2150",
+        "tonalRamp": [
+          "oklch(15% 0.041 289)",
+          "oklch(26% 0.066 289)",
+          "oklch(38% 0.083 289)",
+          "oklch(49% 0.083 289)",
+          "oklch(61% 0.083 289)",
+          "oklch(72% 0.083 289)",
+          "oklch(84% 0.066 289)",
+          "oklch(95% 0.041 289)"
+        ]
+      },
+      "surface-bar": {
+        "role": "neutral",
+        "displayName": "Barra de ventana",
+        "canonical": "#221a44",
+        "tonalRamp": [
+          "oklch(15% 0.038 289)",
+          "oklch(26% 0.061 289)",
+          "oklch(38% 0.076 289)",
+          "oklch(49% 0.076 289)",
+          "oklch(61% 0.076 289)",
+          "oklch(72% 0.076 289)",
+          "oklch(84% 0.061 289)",
+          "oklch(95% 0.038 289)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Canto",
+        "canonical": "#3d3270",
+        "tonalRamp": [
+          "oklch(15% 0.052 288)",
+          "oklch(26% 0.082 288)",
+          "oklch(38% 0.103 288)",
+          "oklch(49% 0.103 288)",
+          "oklch(61% 0.103 288)",
+          "oklch(72% 0.103 288)",
+          "oklch(84% 0.082 288)",
+          "oklch(95% 0.052 288)"
+        ]
+      },
+      "wood": {
+        "role": "neutral",
+        "displayName": "Madera",
+        "canonical": "#4a3d85",
+        "tonalRamp": [
+          "oklch(15% 0.058 289)",
+          "oklch(26% 0.093 289)",
+          "oklch(38% 0.116 289)",
+          "oklch(49% 0.116 289)",
+          "oklch(61% 0.116 289)",
+          "oklch(72% 0.116 289)",
+          "oklch(84% 0.093 289)",
+          "oklch(95% 0.058 289)"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Lomo violeta",
+        "canonical": "#7c5cff",
+        "tonalRamp": [
+          "oklch(15% 0.115 286)",
+          "oklch(26% 0.184 286)",
+          "oklch(38% 0.230 286)",
+          "oklch(49% 0.230 286)",
+          "oklch(61% 0.230 286)",
+          "oklch(72% 0.230 286)",
+          "oklch(84% 0.184 286)",
+          "oklch(95% 0.115 286)"
+        ]
+      },
+      "warm": {
+        "role": "tertiary",
+        "displayName": "Ámbar de lámpara",
+        "canonical": "#ffb547",
+        "tonalRamp": [
+          "oklch(15% 0.074 73)",
+          "oklch(26% 0.119 73)",
+          "oklch(38% 0.149 73)",
+          "oklch(49% 0.149 73)",
+          "oklch(61% 0.149 73)",
+          "oklch(72% 0.149 73)",
+          "oklch(84% 0.119 73)",
+          "oklch(95% 0.074 73)"
+        ]
+      },
+      "interactive": {
+        "role": "secondary",
+        "displayName": "Cian interactivo",
+        "canonical": "#3dd9c5",
+        "tonalRamp": [
+          "oklch(15% 0.065 182)",
+          "oklch(26% 0.104 182)",
+          "oklch(38% 0.130 182)",
+          "oklch(49% 0.130 182)",
+          "oklch(61% 0.130 182)",
+          "oklch(72% 0.130 182)",
+          "oklch(84% 0.104 182)",
+          "oklch(95% 0.065 182)"
+        ]
+      },
+      "interactive-hover": {
+        "role": "secondary",
+        "displayName": "Cian encendido",
+        "canonical": "#8ef0e3",
+        "tonalRamp": [
+          "oklch(15% 0.047 185)",
+          "oklch(26% 0.076 185)",
+          "oklch(38% 0.095 185)",
+          "oklch(49% 0.095 185)",
+          "oklch(61% 0.095 185)",
+          "oklch(72% 0.095 185)",
+          "oklch(84% 0.076 185)",
+          "oklch(95% 0.047 185)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Luz de luna",
+        "canonical": "#ede9fe",
+        "tonalRamp": [
+          "oklch(15% 0.014 295)",
+          "oklch(26% 0.023 295)",
+          "oklch(38% 0.028 295)",
+          "oklch(49% 0.028 295)",
+          "oklch(61% 0.028 295)",
+          "oklch(72% 0.028 295)",
+          "oklch(84% 0.023 295)",
+          "oklch(95% 0.014 295)"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Penumbra",
+        "canonical": "#b3a9db",
+        "tonalRamp": [
+          "oklch(15% 0.036 294)",
+          "oklch(26% 0.057 294)",
+          "oklch(38% 0.072 294)",
+          "oklch(49% 0.072 294)",
+          "oklch(61% 0.072 294)",
+          "oklch(72% 0.072 294)",
+          "oklch(84% 0.057 294)",
+          "oklch(95% 0.036 294)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel de escritorio",
+        "canonical": "#f4efe6",
+        "tonalRamp": [
+          "oklch(15% 0.007 82)",
+          "oklch(26% 0.011 82)",
+          "oklch(38% 0.013 82)",
+          "oklch(49% 0.013 82)",
+          "oklch(61% 0.013 82)",
+          "oklch(72% 0.013 82)",
+          "oklch(84% 0.011 82)",
+          "oklch(95% 0.007 82)"
+        ]
+      },
+      "paper-text": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#2a2150",
+        "tonalRamp": [
+          "oklch(15% 0.041 289)",
+          "oklch(26% 0.066 289)",
+          "oklch(38% 0.083 289)",
+          "oklch(49% 0.083 289)",
+          "oklch(61% 0.083 289)",
+          "oklch(72% 0.083 289)",
+          "oklch(84% 0.066 289)",
+          "oklch(95% 0.041 289)"
+        ]
+      },
+      "paper-accent": {
+        "role": "neutral",
+        "displayName": "Tinta violeta",
+        "canonical": "#5a4a9e",
+        "tonalRamp": [
+          "oklch(15% 0.066 289)",
+          "oklch(26% 0.105 289)",
+          "oklch(38% 0.131 289)",
+          "oklch(49% 0.131 289)",
+          "oklch(61% 0.131 289)",
+          "oklch(72% 0.131 289)",
+          "oklch(84% 0.105 289)",
+          "oklch(95% 0.066 289)"
+        ]
+      },
+      "scene-edge": {
+        "role": "neutral",
+        "displayName": "Canto de escena",
+        "canonical": "#0e0b1c",
+        "tonalRamp": [
+          "oklch(15% 0.018 290)",
+          "oklch(26% 0.028 290)",
+          "oklch(38% 0.035 290)",
+          "oklch(49% 0.035 290)",
+          "oklch(61% 0.035 290)",
+          "oklch(72% 0.035 290)",
+          "oklch(84% 0.028 290)",
+          "oklch(95% 0.018 290)"
+        ]
+      },
+      "scene-floor": {
+        "role": "neutral",
+        "displayName": "Piso",
+        "canonical": "#3a2f66",
+        "tonalRamp": [
+          "oklch(15% 0.046 290)",
+          "oklch(26% 0.074 290)",
+          "oklch(38% 0.093 290)",
+          "oklch(49% 0.093 290)",
+          "oklch(61% 0.093 290)",
+          "oklch(72% 0.093 290)",
+          "oklch(84% 0.074 290)",
+          "oklch(95% 0.046 290)"
+        ]
+      },
+      "scene-wall-right": {
+        "role": "neutral",
+        "displayName": "Pared derecha",
+        "canonical": "#251c48",
+        "tonalRamp": [
+          "oklch(15% 0.039 289)",
+          "oklch(26% 0.063 289)",
+          "oklch(38% 0.079 289)",
+          "oklch(49% 0.079 289)",
+          "oklch(61% 0.079 289)",
+          "oklch(72% 0.079 289)",
+          "oklch(84% 0.063 289)",
+          "oklch(95% 0.039 289)"
+        ]
+      },
+      "scene-dark": {
+        "role": "neutral",
+        "displayName": "Sombra de mueble",
+        "canonical": "#1f1840",
+        "tonalRamp": [
+          "oklch(15% 0.037 288)",
+          "oklch(26% 0.059 288)",
+          "oklch(38% 0.073 288)",
+          "oklch(49% 0.073 288)",
+          "oklch(61% 0.073 288)",
+          "oklch(72% 0.073 288)",
+          "oklch(84% 0.059 288)",
+          "oklch(95% 0.037 288)"
+        ]
+      },
+      "plant": {
+        "role": "neutral",
+        "displayName": "Planta",
+        "canonical": "#2e8c7e",
+        "tonalRamp": [
+          "oklch(15% 0.045 181)",
+          "oklch(26% 0.072 181)",
+          "oklch(38% 0.089 181)",
+          "oklch(49% 0.089 181)",
+          "oklch(61% 0.089 181)",
+          "oklch(72% 0.089 181)",
+          "oklch(84% 0.072 181)",
+          "oklch(95% 0.045 181)"
+        ]
+      },
+      "plant-light": {
+        "role": "neutral",
+        "displayName": "Planta clara",
+        "canonical": "#3aa593",
+        "tonalRamp": [
+          "oklch(15% 0.050 180)",
+          "oklch(26% 0.080 180)",
+          "oklch(38% 0.100 180)",
+          "oklch(49% 0.100 180)",
+          "oklch(61% 0.100 180)",
+          "oklch(72% 0.100 180)",
+          "oklch(84% 0.080 180)",
+          "oklch(95% 0.050 180)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Nombre en el hero."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de sección y de página."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Empresas, certificados, puestos y tarjetas."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto de lectura."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas, barras de ventana y migas."
+      },
+      "label-sm": {
+        "displayName": "Label pequeño",
+        "purpose": "Chips y datos de ficha."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 12px 28px rgba(0,0,0,0.35)",
+        "purpose": "Hojas del escritorio."
+      },
+      {
+        "name": "open-book",
+        "value": "0 22px 48px rgba(0,0,0,0.4)",
+        "purpose": "Detalle de un skill."
+      },
+      {
+        "name": "spine-volume",
+        "value": "inset -6px 0 0 rgba(0,0,0,0.18)",
+        "purpose": "Grosor del lomo."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Transiciones de color y del lomo (valor por defecto de Tailwind)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "description": "Acción principal.",
+      "html": "<button class=\"ds-btn-p\">Descargar CV</button>",
+      "css": ".ds-btn-p{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 22px;border-radius:12px;font:600 1rem Inter,sans-serif;cursor:pointer;transition:color .15s,background-color .15s,border-color .15s;background:#3dd9c5;color:#1a1430;border:0} .ds-btn-p:hover{background:#8ef0e3} .ds-btn-p:active{background:#8ef0e3} .ds-btn-p:focus-visible{outline:2px solid #3dd9c5;outline-offset:3px}",
+      "refersTo": "button-primary"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "description": "Acción de apoyo.",
+      "html": "<button class=\"ds-btn-s\">GitHub</button>",
+      "css": ".ds-btn-s{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 22px;border-radius:12px;font:600 1rem Inter,sans-serif;cursor:pointer;transition:color .15s,background-color .15s,border-color .15s;background:transparent;color:#ede9fe;border:1.5px solid #3d3270} .ds-btn-s:hover{border-color:#3dd9c5} .ds-btn-s:active{border-color:#3dd9c5} .ds-btn-s:focus-visible{outline:2px solid #3dd9c5;outline-offset:3px}",
+      "refersTo": "button-secondary"
+    },
+    {
+      "name": "Botón de contorno",
+      "kind": "button",
+      "description": "Acción opcional, como explorar en 3D.",
+      "html": "<button class=\"ds-btn-o\">Explorar en 3D</button>",
+      "css": ".ds-btn-o{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 22px;border-radius:12px;font:600 1rem Inter,sans-serif;cursor:pointer;transition:color .15s,background-color .15s,border-color .15s;background:transparent;color:#3dd9c5;border:1.5px solid #3dd9c5} .ds-btn-o:hover{color:#8ef0e3} .ds-btn-o:active{color:#8ef0e3} .ds-btn-o:focus-visible{outline:2px solid #3dd9c5;outline-offset:3px}",
+      "refersTo": "button-outline"
+    },
+    {
+      "name": "Chip de stack",
+      "kind": "chip",
+      "description": "Tecnología usada; informativo.",
+      "html": "<span class=\"ds-chip\">Spring Boot</span>",
+      "css": ".ds-chip{display:inline-block;padding:4px 8px;border:1px solid #3d3270;border-radius:6px;background:#1a1430;color:#ede9fe;font:400 .75rem/1.5 'JetBrains Mono',monospace} .ds-chip:focus-visible{outline:2px solid #3dd9c5;outline-offset:3px}",
+      "refersTo": "chip"
+    },
+    {
+      "name": "Ventana de proyecto",
+      "kind": "card",
+      "description": "Pantalla de laptop para proyectos.",
+      "html": "<a href=\"#\" class=\"ds-window\"><span class=\"ds-window-bar\"><span>proyecto.app</span><span class=\"ds-window-tag\">personal</span></span><span class=\"ds-window-body\"><strong>Título del proyecto</strong><span>Resumen pendiente.</span></span></a>",
+      "css": ".ds-window{display:block;overflow:hidden;border:1px solid #3d3270;border-radius:16px;background:#2a2150;color:#ede9fe;text-decoration:none;transition:border-color .15s} .ds-window:hover,.ds-window:active{border-color:#3dd9c5} .ds-window-bar{display:flex;justify-content:space-between;padding:10px 14px;background:#221a44;border-bottom:1px solid #3d3270;color:#b3a9db;font:400 .875rem 'JetBrains Mono',monospace} .ds-window-tag{color:#ffb547} .ds-window-body{display:flex;flex-direction:column;gap:12px;padding:20px 22px 24px;font:400 1rem/1.6 Inter,sans-serif} .ds-window-body strong{font:500 1.375rem/1.25 'Space Grotesk',sans-serif} .ds-window:focus-visible{outline:2px solid #3dd9c5;outline-offset:3px}",
+      "refersTo": "window"
+    },
+    {
+      "name": "Hoja de escritorio",
+      "kind": "card",
+      "description": "Perfil, experiencia y certificados.",
+      "html": "<div class=\"ds-sheet\"><p class=\"ds-sheet-label\">FICHA</p><p class=\"ds-sheet-title\">Hoja de papel</p></div>",
+      "css": ".ds-sheet{padding:32px;border-radius:4px;background:#f4efe6;color:#2a2150;box-shadow:0 12px 28px rgba(0,0,0,.35);transform:rotate(-1.2deg)} .ds-sheet-label{margin:0;color:#5a4a9e;font:400 .75rem 'JetBrains Mono',monospace} .ds-sheet-title{margin:8px 0 0;font:700 1.375rem/1.3 'Space Grotesk',sans-serif} .ds-sheet:focus-visible{outline:2px solid #3dd9c5;outline-offset:3px}",
+      "refersTo": "sheet"
+    },
+    {
+      "name": "Lomo de libro",
+      "kind": "custom",
+      "description": "Un skill en el estante.",
+      "html": "<button class=\"ds-spine\" aria-pressed=\"false\"><span class=\"ds-spine-logo\">J</span><span class=\"ds-spine-name\">Java</span></button>",
+      "css": ".ds-spine{display:flex;flex-direction:column;align-items:center;gap:12px;width:62px;height:200px;padding:12px 0 0;border:0;border-radius:6px 6px 2px 2px;background:#7c5cff;color:#ede9fe;box-shadow:inset -6px 0 0 rgba(0,0,0,.18);cursor:pointer;transition:transform .15s} .ds-spine:hover{transform:translateY(-4px)} .ds-spine:active,.ds-spine[aria-pressed=true]{transform:translateY(-10px);outline:2px solid #3dd9c5;outline-offset:3px} .ds-spine-logo{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#1a1430;color:#3dd9c5;font:600 .875rem 'JetBrains Mono',monospace} .ds-spine-name{writing-mode:vertical-rl;transform:rotate(180deg);font:700 1rem 'Space Grotesk',sans-serif} .ds-spine:focus-visible{outline:2px solid #3dd9c5;outline-offset:3px}",
+      "refersTo": "spine"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "description": "Enlaces principales con el actual subrayado.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link\" aria-current=\"page\">Proyectos</a><a href=\"#\" class=\"ds-nav-link\">Sobre mí</a><a href=\"#\" class=\"ds-nav-link\">Skills</a></nav>",
+      "css": ".ds-nav{display:flex;gap:4px;padding:12px;background:#1a1430;border-bottom:1px solid #3d3270} .ds-nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:#ede9fe;font:400 1rem Inter,sans-serif;text-decoration:none} .ds-nav-link:hover,.ds-nav-link:active{color:#8ef0e3} .ds-nav-link[aria-current=page]{color:#3dd9c5;border-bottom:2px solid #3dd9c5} .ds-nav-link:focus-visible{outline:2px solid #3dd9c5;outline-offset:3px}",
+      "refersTo": "nav-link"
+    }
+  ],
+  "narrative": {
+    "northStar": "La habitación de noche",
+    "overview": "La web es el mismo cuarto que la escena 3D, visto como página. Las paredes son índigo, la lámpara es ámbar y cada componente importante es un objeto de la habitación: la pantalla de la laptop (proyectos), las hojas del escritorio (perfil, experiencia, certificados), el estante de libros (skills). El carácter es lúdico, de videojuego: una ficha de personaje con barras de stats, libros que se eligen y suben, un cuarto que se podrá explorar.\n\nEl juego vive en los objetos, no en la interfaz. La navegación, los botones, los textos y la jerarquía son convencionales, para que un reclutador identifique el perfil y llegue al CV o al contacto sin aprender nada.\n\nSe rechaza: la estética terminal o hacker (verde sobre negro, efecto de máquina de escribir, todo en monoespaciada), el neón y el glassmorphism (brillos, cristal difuminado, cyberpunk) y el portafolio SaaS genérico (degradados morados, rejillas de tarjetas idénticas con icono, cifras grandes de relleno). Tampoco hay modo claro en la v1.",
+    "keyCharacteristics": [
+      "Nocturno y cálido: índigo de fondo, ámbar como luz.",
+      "Cada contenedor con personalidad sale de un objeto del cuarto.",
+      "Juego en los objetos, convención en la interfaz.",
+      "Plano por defecto; solo el papel flota.",
+      "El cian indica lo que se puede tocar."
+    ],
+    "rules": [
+      {
+        "name": "The Cian Toca Rule",
+        "body": "El cian significa «esto se puede tocar». No decora. Las excepciones actuales son el monograma de skill y el punto del empleo actual.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lámpara Rule",
+        "body": "El ámbar solo destaca: etiquetas, datos de contexto y marcas. Nunca es fondo de un bloque ni color de un control.",
+        "section": "colors"
+      },
+      {
+        "name": "The Papel Rule",
+        "body": "Sobre `paper` el texto usa `paper-text` y `paper-accent`; el ámbar, el cian y `text-muted` no dan contraste suficiente ahí.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Etiqueta Rule",
+        "body": "La monoespaciada es para etiquetas y datos cortos. Nunca para párrafos.",
+        "section": "typography"
+      },
+      {
+        "name": "The Solo el Papel Flota Rule",
+        "body": "Tarjetas, ventanas y paneles no llevan sombra, ni en reposo ni al pasar el cursor. Responden cambiando el color del borde.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** tomar los colores de los tokens de `src/styles/global.css`.",
+      "**Do** dar a cada componente nuevo con personalidad un objeto del cuarto como referencia.",
+      "**Do** reservar `interactive` para lo clicable y `warm` para destacar.",
+      "**Do** mantener 4,5:1 en texto, 3:1 en títulos grandes y UI, y controles de 44px o más.",
+      "**Do** respetar `prefers-reduced-motion` en cualquier movimiento nuevo.",
+      "**Do** mostrar lo que falta como pendiente, sin inventar datos."
+    ],
+    "donts": [
+      "**Don't** usar estética terminal o hacker: verde sobre negro, efecto de máquina de escribir o párrafos en monoespaciada.",
+      "**Don't** usar neón, brillos, cristal difuminado ni estética cyberpunk.",
+      "**Don't** caer en el portafolio SaaS genérico: degradados morados, tarjetas idénticas con icono o cifras de relleno.",
+      "**Don't** añadir sombras a tarjetas, ventanas o paneles.",
+      "**Don't** llevar el lenguaje de juego a la navegación, los botones o los textos.",
+      "**Don't** añadir un modo claro en la v1."
+    ]
+  }
+}
