@@ -1,6 +1,6 @@
 # SPEC 04 — Página Skills (es/en) con estante y ficha de detalle
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01, SPEC 03
 > **Date:** 2026-12-21
 > **Objective:** Crear la página "Skills" (según `Skills.dc.html`) con todas las skills en cinco estantes y una ficha de detalle, y dejar en el Home una versión compacta de tres estantes que enlace a ella.
@@ -112,26 +112,26 @@ Cada paso deja el sitio compilando (`pnpm build`).
 
 ## Criterios de aceptación
 
-- [ ] `pnpm build`, `pnpm test`, `pnpm lint` y `pnpm format:check` pasan.
-- [ ] Existen `/habilidades` y `/en/skills`, con `title` y `description` propios en cada idioma.
-- [ ] La página muestra cinco estantes en el orden definido y todas las skills de `skills.json`.
-- [ ] El Home muestra solo Lenguajes, Frameworks y librerías y Herramientas y DevOps.
-- [ ] Una skill con `onShelf: false` no sale en el Home y sí en la página.
-- [ ] Cada libro del Home lleva a la página del idioma actual con su ficha abierta.
-- [ ] "Ver más →" lleva a la página del idioma actual.
-- [ ] En escritorio, al entrar sin parámetro se ve la ficha de la primera skill.
-- [ ] Al hacer clic en un libro cambian la ficha, el libro resaltado y el parámetro de la URL.
-- [ ] Un `?skill=` inexistente no produce errores en consola.
-- [ ] Una skill sin `level` ni `since` no deja tags ni contenedores vacíos; con ambos, se ven traducidos.
-- [ ] A 390 px el panel empieza cerrado, se abre al tocar un libro y se cierra con el botón y con Esc.
-- [ ] A 390 px se puede llegar al último estante y tocar sus libros con el panel abierto.
-- [ ] Los libros se pueden recorrer y seleccionar con el teclado, con foco visible.
-- [ ] La ficha no muestra enlaces a proyectos.
-- [ ] El nav "Skills" lleva a la página desde cualquier ruta y solo allí tiene `aria-current="page"`.
-- [ ] El selector ES/EN lleva de `/habilidades` a `/en/skills` y viceversa; `hreflang` coincide.
-- [ ] A 390 px de ancho no hay scroll horizontal de página en `/habilidades` ni en el Home.
-- [ ] Ningún componente contiene colores hexadecimales; todo sale de tokens `@theme`.
-- [ ] Los textos de interfaz salen de `ui.ts` en ambos idiomas.
+- [x] `pnpm build`, `pnpm test`, `pnpm lint` y `pnpm format:check` pasan.
+- [x] Existen `/habilidades` y `/en/skills`, con `title` y `description` propios en cada idioma.
+- [x] La página muestra cinco estantes en el orden definido y todas las skills de `skills.json`.
+- [x] El Home muestra solo Lenguajes, Frameworks y librerías y Herramientas y DevOps.
+- [x] Una skill con `onShelf: false` no sale en el Home y sí en la página.
+- [x] Cada libro del Home lleva a la página del idioma actual con su ficha abierta.
+- [x] "Ver más →" lleva a la página del idioma actual.
+- [x] En escritorio, al entrar sin parámetro se ve la ficha de la primera skill.
+- [x] Al hacer clic en un libro cambian la ficha, el libro resaltado y el parámetro de la URL.
+- [x] Un `?skill=` inexistente no produce errores en consola.
+- [x] Una skill sin `level` ni `since` no deja tags ni contenedores vacíos; con ambos, se ven traducidos.
+- [x] A 390 px el panel empieza cerrado, se abre al tocar un libro y se cierra con el botón y con Esc.
+- [x] A 390 px se puede llegar al último estante y tocar sus libros con el panel abierto.
+- [x] Los libros se pueden recorrer y seleccionar con el teclado, con foco visible.
+- [x] La ficha no muestra enlaces a proyectos.
+- [x] El nav "Skills" lleva a la página desde cualquier ruta y solo allí tiene `aria-current="page"`.
+- [x] El selector ES/EN lleva de `/habilidades` a `/en/skills` y viceversa; `hreflang` coincide.
+- [x] A 390 px de ancho no hay scroll horizontal de página en `/habilidades` ni en el Home.
+- [x] Ningún componente contiene colores hexadecimales; todo sale de tokens `@theme`.
+- [x] Los textos de interfaz salen de `ui.ts` en ambos idiomas.
 
 ## Decisiones
 
