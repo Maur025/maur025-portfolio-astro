@@ -1,6 +1,6 @@
 # SPEC 03 — Página Sobre mí (es/en) y resumen en el Home
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01, SPEC 02
 > **Date:** 2026-12-21
 > **Objective:** Crear la página "Sobre mí" (según `SobreMi.dc.html`) con la ficha, la trayectoria completa y todos los certificados, y dejar en el Home un resumen que enlace a ella.
@@ -102,22 +102,22 @@ Cada paso deja el sitio compilando (`pnpm build`).
 
 ## Criterios de aceptación
 
-- [ ] `pnpm build`, `pnpm test`, `pnpm lint` y `pnpm format:check` pasan.
-- [ ] Existen `/sobre-mi` y `/en/about`, con `title` y `description` propios en cada idioma.
-- [ ] El Home muestra como máximo 2 experiencias y 2 certificados; la página los muestra todos.
-- [ ] Con 3 experiencias y 3 certificados de prueba, el Home omite la tercera experiencia y el certificado más antiguo.
-- [ ] El enlace "Ver más sobre mí →" del Home lleva a la página en el idioma actual.
-- [ ] El nav "Sobre mí" lleva a la página desde cualquier ruta y solo allí tiene `aria-current="page"`.
-- [ ] El selector ES/EN lleva de `/sobre-mi` a `/en/about` y viceversa; `hreflang` coincide.
-- [ ] Un empleo sin `location`, `highlights` ni `stack` no deja filas, separadores ni contenedores vacíos.
-- [ ] Solo los empleos con `current: true` tienen el punto resaltado.
-- [ ] Un certificado sin `url` no muestra enlace.
-- [ ] Sin `photo` se ve el hueco "[Foto]"; con `photo` se ve la imagen optimizada con `alt`.
-- [ ] Un `stack` de experiencia con un id inexistente hace fallar los tests.
-- [ ] El botón "Descargar CV (PDF)" está deshabilitado y no navega.
-- [ ] A 390 px de ancho no hay scroll horizontal en la página ni en el Home.
-- [ ] Ningún componente contiene colores hexadecimales; todo sale de tokens `@theme`.
-- [ ] Los textos de interfaz salen de `ui.ts` en ambos idiomas y los datos nuevos van entre `[corchetes]`.
+- [x] `pnpm build`, `pnpm test`, `pnpm lint` y `pnpm format:check` pasan.
+- [x] Existen `/sobre-mi` y `/en/about`, con `title` y `description` propios en cada idioma.
+- [x] El Home muestra como máximo 2 experiencias y 2 certificados; la página los muestra todos.
+- [x] Con 3 experiencias y 3 certificados de prueba, el Home omite la tercera experiencia y el certificado más antiguo.
+- [x] El enlace "Ver más sobre mí →" del Home lleva a la página en el idioma actual.
+- [x] El nav "Sobre mí" lleva a la página desde cualquier ruta y solo allí tiene `aria-current="page"`.
+- [x] El selector ES/EN lleva de `/sobre-mi` a `/en/about` y viceversa; `hreflang` coincide.
+- [x] Un empleo sin `location`, `highlights` ni `stack` no deja filas, separadores ni contenedores vacíos.
+- [x] Solo los empleos con `current: true` tienen el punto resaltado.
+- [x] Un certificado sin `url` no muestra enlace.
+- [x] Sin `photo` se ve el hueco "[Foto]"; con `photo` se ve la imagen optimizada con `alt`.
+- [x] Un `stack` de experiencia con un id inexistente hace fallar los tests.
+- [x] El botón "Descargar CV (PDF)" está deshabilitado y no navega.
+- [x] A 390 px de ancho no hay scroll horizontal en la página ni en el Home.
+- [x] Ningún componente contiene colores hexadecimales; todo sale de tokens `@theme`.
+- [x] Los textos de interfaz salen de `ui.ts` en ambos idiomas y los datos nuevos van entre `[corchetes]`.
 
 ## Decisiones
 
