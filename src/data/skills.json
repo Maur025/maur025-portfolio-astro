@@ -232,5 +232,39 @@
       "es": "Framework de pruebas end-to-end para JavaScript y TypeScript, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
       "en": "End-to-end testing framework for JavaScript and TypeScript, which allows you to write and run automated tests to ensure the quality of the code."
     }
+  },
+
+  {
+    "id": "skill-22",
+    "name": "PostgreSQL",
+    "logo": "PG",
+    "category": "database",
+    "onShelf": false,
+    "summary": {
+      "es": "Base de datos relacional de código abierto, conocida por su fiabilidad, extensibilidad y cumplimiento del estándar SQL.",
+      "en": "Open-source relational database known for its reliability, extensibility and SQL standards compliance."
+    }
+  },
+  {
+    "id": "skill-23",
+    "name": "MongoDB",
+    "logo": "MG",
+    "category": "database",
+    "onShelf": false,
+    "summary": {
+      "es": "Base de datos NoSQL orientada a documentos, que almacena la información en estructuras flexibles similares a JSON.",
+      "en": "Document-oriented NoSQL database that stores information in flexible, JSON-like structures."
+    }
+  },
+  {
+    "id": "skill-24",
+    "name": "Redis",
+    "logo": "RD",
+    "category": "database",
+    "onShelf": false,
+    "summary": {
+      "es": "Almacén de datos en memoria de tipo clave-valor, usado como base de datos, caché y broker de mensajes.",
+      "en": "In-memory key-value data store used as a database, cache and message broker."
+    }
   }
 ]
