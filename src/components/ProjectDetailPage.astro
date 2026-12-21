@@ -4,6 +4,10 @@ import { getEntries, render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Footer from "./sections/Footer.astro";
 import Nav from "./sections/Nav.astro";
+import Architecture from "./sections/project/Architecture.astro";
+import Decisions from "./sections/project/Decisions.astro";
+import Outcome from "./sections/project/Outcome.astro";
+import ProjectPager from "./sections/project/ProjectPager.astro";
 import Button from "./ui/Button.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
@@ -30,6 +34,10 @@ const {
   duration,
   team,
   stack,
+  decisions,
+  architecture,
+  metrics,
+  learnings,
 } = project.data;
 
 const lang = getLangFromUrl(Astro.url);
@@ -46,9 +54,33 @@ const facts = [
   { label: t("project.team"), value: team },
 ].filter(({ value }) => value);
 
-const tocEntries = headings
-  .filter(({ depth }) => depth === 2)
-  .map((heading) => ({ id: heading.slug, label: heading.text }));
+// Prefixed ids cannot clash with the ones of the Markdown headings
+const sections = {
+  decisions: {
+    id: "section-decisions",
+    title: t("project.decisions"),
+    isShown: decisions.length > 0,
+  },
+  architecture: {
+    id: "section-architecture",
+    title: t("project.architecture"),
+    isShown: Boolean(architecture),
+  },
+  outcome: {
+    id: "section-outcome",
+    title: t("project.outcome"),
+    isShown: metrics.length > 0 || Boolean(learnings),
+  },
+};
+const shownSections = Object.values(sections).filter(({ isShown }) => isShown);
+const hasContent = hasBody || shownSections.length > 0;
+
+const tocEntries = [
+  ...headings
+    .filter(({ depth }) => depth === 2)
+    .map(({ slug, text }) => ({ id: slug, label: text })),
+  ...shownSections.map(({ id, title }) => ({ id, label: title })),
+];
 // A table of contents with a single entry is useless
 const showToc = tocEntries.length > 1;
 const hasFacts = facts.length > 0 || skills.length > 0;
@@ -111,7 +143,7 @@ const hasSidebar = hasFacts || showToc;
         </div>
       )}
 
-      {(hasSidebar || hasBody) && (
+      {(hasSidebar || hasContent) && (
         <div class="flex flex-wrap items-start gap-12">
           {hasSidebar && (
             <aside class="min-w-0 flex-[1_1_16rem] rounded-2xl border border-border bg-surface p-6">
@@ -163,15 +195,32 @@ const hasSidebar = hasFacts || showToc;
               )}
             </aside>
           )}
-          <div class="max-w-190 min-w-0 flex-[999_1_35rem]">
+          <div class="flex max-w-190 min-w-0 flex-[999_1_35rem] flex-col gap-14">
             {hasBody && (
-              <div class="mb-14 text-text-muted [&_h2]:mt-14 [&_h2]:mb-4 [&_h2]:scroll-mt-4 [&_h2]:font-display [&_h2]:text-[2rem] [&_h2]:leading-tight [&_h2]:font-bold [&_h2]:text-text [&_h2:first-child]:mt-0 [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:font-display [&_h3]:text-h3 [&_h3]:text-text [&_ol]:list-decimal [&_ol]:pl-6 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:p-4 [&_ul]:list-disc [&_ul]:pl-6 [&>*+*]:mt-4">
+              <div class="text-text-muted [&_h2]:mt-14 [&_h2]:mb-4 [&_h2]:scroll-mt-4 [&_h2]:font-display [&_h2]:text-[2rem] [&_h2]:leading-tight [&_h2]:font-bold [&_h2]:text-text [&_h2:first-child]:mt-0 [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:font-display [&_h3]:text-h3 [&_h3]:text-text [&_ol]:list-decimal [&_ol]:pl-6 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:p-4 [&_ul]:list-disc [&_ul]:pl-6 [&>*+*]:mt-4">
                 <Content />
               </div>
+            )}
+            {sections.decisions.isShown && (
+              <Decisions {...sections.decisions} decisions={decisions} />
+            )}
+            {architecture && (
+              <Architecture
+                {...sections.architecture}
+                architecture={architecture}
+              />
+            )}
+            {sections.outcome.isShown && (
+              <Outcome
+                {...sections.outcome}
+                metrics={metrics}
+                learnings={learnings}
+              />
             )}
           </div>
         </div>
       )}
+      <ProjectPager slug={slug} />
     </article>
   </main>
   <Footer />

@@ -1,0 +1,54 @@
+---
+import type { Project } from "../../../lib/projects";
+
+interface Props {
+  id: string;
+  title: string;
+  architecture: NonNullable<Project["data"]["architecture"]>;
+}
+
+const { id, title, architecture } = Astro.props;
+const { nodes, caption } = architecture;
+---
+
+<section id={id} class="scroll-mt-4">
+  <h2 class="mb-5 font-display text-[2rem] leading-tight font-bold">{title}</h2>
+  <figure class="rounded-2xl border border-border bg-bg-deep px-6 py-8">
+    <ol class="flex flex-wrap items-center justify-center gap-3">
+      {nodes.map((node, index) => (
+        <li class="flex max-w-full items-center gap-3">
+          <div
+            class:list={[
+              "min-w-25 rounded-xl border-[1.5px] bg-surface px-3.5 py-3 text-center",
+              node.highlight ? "border-primary" : "border-border",
+            ]}
+          >
+            <p class="font-semibold">{node.name}</p>
+            {node.tech && (
+              <p class="font-mono text-mono-sm text-text-muted">{node.tech}</p>
+            )}
+          </div>
+          {index < nodes.length - 1 && (
+            <svg
+              width="28"
+              height="16"
+              viewBox="0 0 28 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+              class="flex-none text-text-muted"
+            >
+              <path d="M0 8h24m-6-6l6 6-6 6" />
+            </svg>
+          )}
+        </li>
+      ))}
+    </ol>
+    {caption && (
+      <figcaption class="mt-5 text-center text-sm text-text-muted">
+        {caption}
+      </figcaption>
+    )}
+  </figure>
+</section>
