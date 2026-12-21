@@ -3,11 +3,16 @@ import { defaultLang, languages, ui, type Lang, type UiKey } from "./ui";
 
 export const supportedLangs = Object.keys(languages) as Lang[];
 
-// URL segment of the projects section in each language
+// URL segment of each translated section in each language
 const projectsSegment: Record<Lang, string> = {
   es: "proyectos",
   en: "projects",
 };
+const aboutSegment: Record<Lang, string> = {
+  es: "sobre-mi",
+  en: "about",
+};
+const translatedSegments = [projectsSegment, aboutSegment];
 
 function isLang(value: string | undefined): value is Lang {
   return value !== undefined && Object.hasOwn(languages, value);
@@ -27,7 +32,7 @@ export function useTranslations(lang: Lang) {
 
 /**
  * Same page as `url`, but in `targetLang`: swaps the prefix and translates the
- * projects segment.
+ * section segment.
  */
 export function getPathInLang(url: URL, targetLang: Lang): string {
   const currentLang = getLangFromUrl(url);
@@ -38,8 +43,11 @@ export function getPathInLang(url: URL, targetLang: Lang): string {
       : url.pathname;
 
   const segments = pathWithoutLang.split("/");
-  if (segments[1] === projectsSegment[currentLang]) {
-    segments[1] = projectsSegment[targetLang];
+  const section = translatedSegments.find(
+    (names) => names[currentLang] === segments[1],
+  );
+  if (section) {
+    segments[1] = section[targetLang];
   }
 
   return getRelativeLocaleUrl(targetLang, segments.join("/"));
@@ -49,4 +57,8 @@ export function getPathInLang(url: URL, targetLang: Lang): string {
 export function getProjectsPath(lang: Lang, slug?: string): string {
   const path = [projectsSegment[lang], slug].filter(Boolean).join("/");
   return getRelativeLocaleUrl(lang, `/${path}`);
+}
+
+export function getAboutPath(lang: Lang): string {
+  return getRelativeLocaleUrl(lang, `/${aboutSegment[lang]}`);
 }

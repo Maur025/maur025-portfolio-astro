@@ -12,6 +12,7 @@ vi.mock("astro:i18n", () => ({
 
 import { ui } from "../../src/i18n/ui";
 import {
+  getAboutPath,
   getLangFromUrl,
   getPathInLang,
   getProjectsPath,
@@ -56,12 +57,12 @@ describe("useTranslations", () => {
 
 describe("getPathInLang", () => {
   it("adds the prefix when going from the default language", () => {
-    expect(getPathInLang(url("/about"), "en")).toBe("/en/about");
+    expect(getPathInLang(url("/blog"), "en")).toBe("/en/blog");
     expect(getPathInLang(url("/"), "en")).toBe("/en/");
   });
 
   it("strips the current prefix when going to the default language", () => {
-    expect(getPathInLang(url("/en/about"), "es")).toBe("/about");
+    expect(getPathInLang(url("/en/blog"), "es")).toBe("/blog");
     expect(getPathInLang(url("/en/"), "es")).toBe("/");
   });
 
@@ -80,6 +81,16 @@ describe("getPathInLang", () => {
     );
   });
 
+  it("translates the about segment from es to en", () => {
+    expect(getPathInLang(url("/sobre-mi"), "en")).toBe("/en/about");
+    expect(getPathInLang(url("/sobre-mi/"), "en")).toBe("/en/about/");
+  });
+
+  it("translates the about segment from en to es", () => {
+    expect(getPathInLang(url("/en/about"), "es")).toBe("/sobre-mi");
+    expect(getPathInLang(url("/en/about/"), "es")).toBe("/sobre-mi/");
+  });
+
   it("only translates the first segment", () => {
     expect(getPathInLang(url("/proyectos/proyectos"), "en")).toBe(
       "/en/projects/proyectos",
@@ -96,8 +107,8 @@ describe("getPathInLang", () => {
 
   it("delegates the final URL to Astro with the unprefixed route", () => {
     getRelativeLocaleUrlMock.mockClear();
-    getPathInLang(url("/en/about"), "es");
-    expect(getRelativeLocaleUrlMock).toHaveBeenCalledWith("es", "/about");
+    getPathInLang(url("/en/blog"), "es");
+    expect(getRelativeLocaleUrlMock).toHaveBeenCalledWith("es", "/blog");
   });
 });
 
@@ -110,5 +121,12 @@ describe("getProjectsPath", () => {
   it("builds the detail path of each language", () => {
     expect(getProjectsPath("es", "my-app")).toBe("/proyectos/my-app");
     expect(getProjectsPath("en", "my-app")).toBe("/en/projects/my-app");
+  });
+});
+
+describe("getAboutPath", () => {
+  it("builds the about path of each language", () => {
+    expect(getAboutPath("es")).toBe("/sobre-mi");
+    expect(getAboutPath("en")).toBe("/en/about");
   });
 });
