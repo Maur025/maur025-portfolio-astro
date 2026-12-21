@@ -1,6 +1,6 @@
 # SPEC 02 — Páginas de proyectos: listado y detalle (es/en)
 
-> **Status:** Borrador
+> **Status:** Aprobado
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-21
 > **Objective:** Crear el listado de proyectos y la página de detalle (según `Proyecto.dc.html`), con casi todos los datos opcionales y una plantilla para que el autor agregue proyectos por su cuenta.
