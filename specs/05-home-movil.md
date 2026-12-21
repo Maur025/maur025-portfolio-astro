@@ -1,6 +1,6 @@
 # SPEC 05 — Versión móvil del Home (según `HomeMovil.dc.html`)
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01, SPEC 03, SPEC 04
 > **Date:** 2026-12-21
 > **Objective:** Adaptar el Home a móvil (menos de 768 px) siguiendo `HomeMovil.dc.html`, con menú hamburguesa y footer móvil en todo el sitio, sin cambiar el diseño desde 768 px.
@@ -87,25 +87,25 @@ Cada paso deja el sitio compilando (`pnpm build`).
 
 ## Criterios de aceptación
 
-- [ ] `pnpm build`, `pnpm test`, `pnpm lint` y `pnpm format:check` pasan.
-- [ ] A 390 px el header ocupa una sola fila en todas las páginas, en es y en.
-- [ ] El enlace de idioma del header móvil lleva a la página equivalente en el otro idioma.
-- [ ] El menú se abre y se cierra con el botón, se cierra con Esc y devuelve el foco al botón.
-- [ ] `aria-expanded` y la etiqueta del botón reflejan el estado del menú.
-- [ ] Con JavaScript desactivado se puede navegar a las tres secciones a 390 px.
-- [ ] A 390 px "Descargar CV" es el botón principal, a todo el ancho, y la tarjeta 3D muestra póster, aviso y botón.
-- [ ] "Descargar CV" y "Explorar en 3D" siguen deshabilitados y no navegan.
-- [ ] A 390 px los proyectos del Home no muestran portada; en `/proyectos` sí.
-- [ ] A 390 px el Home muestra solo el estante de Lenguajes y cada libro lleva a su ficha en la página de Skills.
-- [ ] Los libros de la página de Skills no cambian de tamaño.
-- [ ] A 390 px la ficha muestra foto, nombre, clase y base, sin stats, experiencia ni certificados.
-- [ ] A 390 px el footer no muestra botón de CV y GitHub y LinkedIn tienen el mismo ancho.
-- [ ] A 768 y 1280 px el Home, el header y el footer se ven igual que antes de este spec.
-- [ ] A 360 y 390 px no hay scroll horizontal de página.
-- [ ] Todo elemento interactivo móvil mide al menos 44 px de alto y muestra foco visible.
-- [ ] La página tiene un solo `h1`.
-- [ ] Ningún componente contiene colores hexadecimales; todo sale de tokens `@theme`.
-- [ ] Los textos de interfaz salen de `ui.ts` en ambos idiomas.
+- [x] `pnpm build`, `pnpm test`, `pnpm lint` y `pnpm format:check` pasan.
+- [x] A 390 px el header ocupa una sola fila en todas las páginas, en es y en.
+- [x] El enlace de idioma del header móvil lleva a la página equivalente en el otro idioma.
+- [x] El menú se abre y se cierra con el botón, se cierra con Esc y devuelve el foco al botón.
+- [x] `aria-expanded` y la etiqueta del botón reflejan el estado del menú.
+- [x] Con JavaScript desactivado se puede navegar a las tres secciones a 390 px.
+- [x] A 390 px "Descargar CV" es el botón principal, a todo el ancho, y la tarjeta 3D muestra póster, aviso y botón.
+- [x] "Descargar CV" y "Explorar en 3D" siguen deshabilitados y no navegan.
+- [x] A 390 px los proyectos del Home no muestran portada; en `/proyectos` sí.
+- [x] A 390 px el Home muestra solo el estante de Lenguajes y cada libro lleva a su ficha en la página de Skills.
+- [x] Los libros de la página de Skills no cambian de tamaño.
+- [x] A 390 px la ficha muestra foto, nombre, clase y base, sin stats, experiencia ni certificados.
+- [x] A 390 px el footer no muestra botón de CV y GitHub y LinkedIn tienen el mismo ancho.
+- [x] A 768 y 1280 px el Home, el header y el footer se ven igual que antes de este spec.
+- [x] A 360 y 390 px no hay scroll horizontal de página.
+- [x] Todo elemento interactivo móvil mide al menos 44 px de alto y muestra foco visible.
+- [x] La página tiene un solo `h1`.
+- [x] Ningún componente contiene colores hexadecimales; todo sale de tokens `@theme`.
+- [x] Los textos de interfaz salen de `ui.ts` en ambos idiomas.
 
 ## Decisiones
 
