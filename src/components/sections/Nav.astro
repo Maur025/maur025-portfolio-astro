@@ -42,12 +42,16 @@ const languageOptions = supportedLangs.map((optionLang) => ({
   href: getPathInLang(Astro.url, optionLang),
   isCurrent: optionLang === lang,
 }));
+const otherLanguages = languageOptions.filter((option) => !option.isCurrent);
+
+const mobileControl =
+  "inline-flex h-11 min-w-11 items-center justify-center rounded-[10px] border border-border text-text";
 ---
 
 <header class="border-b border-border">
   <nav
     aria-label={t("nav.main")}
-    class="mx-auto flex max-w-300 flex-wrap items-center gap-6 px-8 py-4.5"
+    class="mx-auto flex max-w-300 flex-wrap items-center gap-3 px-5 py-3 md:gap-6 md:px-8 md:py-4.5"
   >
     <a
       href={homePath}
@@ -55,7 +59,41 @@ const languageOptions = supportedLangs.map((optionLang) => ({
     >
       {profile?.data.username}
     </a>
-    <ul class="flex grow flex-wrap gap-1">
+    <div class="ml-auto flex gap-2 md:hidden">
+      {otherLanguages.map((option) => (
+        <a
+          href={option.href}
+          lang={option.lang}
+          hreflang={option.lang}
+          aria-label={option.name}
+          class:list={[
+            mobileControl,
+            "font-mono text-mono font-semibold hover:text-text",
+          ]}
+        >
+          {option.label}
+        </a>
+      ))}
+      <button
+        type="button"
+        aria-label={t("nav.openMenu")}
+        class:list={[mobileControl, "cursor-pointer"]}
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="flex grow flex-wrap gap-1 max-md:basis-full">
       {links.map(({ href, label, isCurrent }) => (
         <li>
           <a
@@ -73,7 +111,7 @@ const languageOptions = supportedLangs.map((optionLang) => ({
         </li>
       ))}
     </ul>
-    <div class="flex items-center gap-3">
+    <div class="hidden items-center gap-3 md:flex">
       <div
         role="group"
         aria-label={t("nav.language")}
