@@ -16,25 +16,38 @@ const skillHref = (skill: Skill) => `${skillsPath}?skill=${skill.id}`;
 ---
 
 <section id="skills" class="scroll-mt-4 border-y border-border bg-bg-alt">
-  <div class="mx-auto flex max-w-300 flex-wrap items-center gap-12 px-8 py-20">
+  <div class="mx-auto flex max-w-300 flex-wrap items-center gap-4.5 px-5 pt-8 pb-10 md:gap-12 md:px-8 md:py-20">
     <div class="min-w-0 flex-[1_1_340px]">
       <p class="mb-2 font-mono text-mono-sm text-warm">{t("skills.label")}</p>
-      <h2 class="mb-4 font-display text-h2 leading-[1.1]">
+      <h2 class="font-display text-[1.75rem] leading-[1.1] md:mb-4 md:text-h2">
         {t("skills.title")}
       </h2>
-      <p class="mb-4 text-text-muted">{t("skills.description")}</p>
-      <a href={skillsPath} class="inline-block py-2.5 font-semibold">
+      <p class="mb-4 hidden text-text-muted md:block">
+        {t("skills.description")}
+      </p>
+      <a href={skillsPath} class="hidden py-2.5 font-semibold md:inline-block">
         {t("skills.viewMore")}
       </a>
     </div>
     <div class="flex min-w-0 flex-[1_1_560px] flex-col gap-8">
       {shelves.map((shelf) => (
-        <Shelf
-          title={t(`skills.category.${shelf.category}`)}
-          skills={shelf.skills}
-          hrefFor={skillHref}
-        />
+        <div
+          class:list={[
+            "min-w-0",
+            shelf.category !== "language" && "max-md:hidden",
+          ]}
+        >
+          <Shelf
+            title={t(`skills.category.${shelf.category}`)}
+            skills={shelf.skills}
+            hrefFor={skillHref}
+            compact
+          />
+        </div>
       ))}
     </div>
+    <a href={skillsPath} class="inline-block py-2.5 font-semibold md:hidden">
+      {t("skills.viewMore")}
+    </a>
   </div>
 </section>
