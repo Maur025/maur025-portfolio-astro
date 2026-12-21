@@ -19,23 +19,25 @@ const certifications = await getCertifications(SUMMARY_LIMIT);
 
 <section
   id="sobre-mi"
-  class="mx-auto flex max-w-300 scroll-mt-4 flex-col gap-16 px-8 py-24"
+  class="mx-auto flex max-w-300 scroll-mt-4 flex-col gap-16 px-5 py-10 md:px-8 md:py-24"
 >
-  <div class="flex flex-wrap items-center gap-12">
+  <div class="flex flex-wrap items-center gap-6 md:gap-12">
     <CharacterSheet variant="summary" class="min-w-0 flex-[1_1_420px]" />
     <div class="min-w-0 flex-[1_1_380px]">
-      <p class="mb-2 font-mono text-mono-sm text-warm">{t("about.label")}</p>
-      <h2 class="mb-4 font-display text-h2 leading-[1.1]">
+      <p class="mb-2 hidden font-mono text-mono-sm text-warm md:block">
+        {t("about.label")}
+      </p>
+      <h2 class="mb-4 hidden font-display text-h2 leading-[1.1] md:block">
         {t("about.title")}
       </h2>
-      <p class="mb-4 text-text-muted">{t("about.intro")}</p>
+      <p class="mb-4 hidden text-text-muted md:block">{t("about.intro")}</p>
       <a href={getAboutPath(lang)} class="inline-block py-2.5 font-semibold">
         {t("about.viewMore")} →
       </a>
     </div>
   </div>
   {(experience.length > 0 || certifications.length > 0) && (
-    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-10">
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-10 max-md:hidden">
       {experience.length > 0 && (
         <Sheet label={t("about.experience")} tilt="right">
           <ul class="mt-3 flex flex-col gap-4">
