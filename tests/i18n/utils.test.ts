@@ -16,6 +16,7 @@ import {
   getLangFromUrl,
   getPathInLang,
   getProjectsPath,
+  getSkillsPath,
   supportedLangs,
   useTranslations,
 } from "../../src/i18n/utils";
@@ -91,6 +92,16 @@ describe("getPathInLang", () => {
     expect(getPathInLang(url("/en/about/"), "es")).toBe("/sobre-mi/");
   });
 
+  it("translates the skills segment from es to en", () => {
+    expect(getPathInLang(url("/habilidades"), "en")).toBe("/en/skills");
+    expect(getPathInLang(url("/habilidades/"), "en")).toBe("/en/skills/");
+  });
+
+  it("translates the skills segment from en to es", () => {
+    expect(getPathInLang(url("/en/skills"), "es")).toBe("/habilidades");
+    expect(getPathInLang(url("/en/skills/"), "es")).toBe("/habilidades/");
+  });
+
   it("only translates the first segment", () => {
     expect(getPathInLang(url("/proyectos/proyectos"), "en")).toBe(
       "/en/projects/proyectos",
@@ -128,5 +139,12 @@ describe("getAboutPath", () => {
   it("builds the about path of each language", () => {
     expect(getAboutPath("es")).toBe("/sobre-mi");
     expect(getAboutPath("en")).toBe("/en/about");
+  });
+});
+
+describe("getSkillsPath", () => {
+  it("builds the skills path of each language", () => {
+    expect(getSkillsPath("es")).toBe("/habilidades");
+    expect(getSkillsPath("en")).toBe("/en/skills");
   });
 });

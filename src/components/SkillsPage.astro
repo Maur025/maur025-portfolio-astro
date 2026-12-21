@@ -1,0 +1,156 @@
+---
+import Footer from "./sections/Footer.astro";
+import Nav from "./sections/Nav.astro";
+import Shelf from "./sections/skills/Shelf.astro";
+import SkillCard from "./sections/skills/SkillCard.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import { getSkillShelves } from "../lib/skills";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const shelves = await getSkillShelves();
+// Same order as the shelves, so the first card is the first book
+const skills = shelves.flatMap((shelf) => shelf.skills);
+const firstSkillId = skills[0]?.id;
+---
+
+<!-- Shared by /habilidades and /en/skills: the language comes from the URL -->
+<BaseLayout
+  title={t("skills.page.metaTitle")}
+  description={t("skills.page.description")}
+>
+  <Nav />
+  <main class="mx-auto max-w-300 px-8 pt-12 pb-24">
+    <div class="mb-12">
+      <p class="mb-2 font-mono text-mono-sm text-warm">
+        {t("skills.page.label")}
+      </p>
+      <h1 class="mb-3 font-display text-h2 leading-[1.1]">
+        {t("skills.page.title")}
+      </h1>
+      <p class="max-w-155 text-text-muted">{t("skills.page.intro")}</p>
+    </div>
+    <div class="flex flex-col gap-12 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+      <div class="flex min-w-0 flex-col gap-10">
+        {shelves.map((shelf) => (
+          <Shelf
+            title={t(`skills.category.${shelf.category}`)}
+            skills={shelf.skills}
+            headingTag="h2"
+            selectable
+            selectedId={firstSkillId}
+          />
+        ))}
+      </div>
+      <!-- Below `lg`, the script sets `data-state` and it becomes a bottom panel.
+           Without JavaScript it stays in the page flow. -->
+      <aside
+        aria-live="polite"
+        class="group min-w-0 max-lg:data-[state=closed]:hidden max-lg:data-[state=open]:fixed max-lg:data-[state=open]:inset-x-0 max-lg:data-[state=open]:bottom-0 max-lg:data-[state=open]:z-10 lg:sticky lg:top-6"
+        data-skill-panel
+      >
+        <div class="max-lg:group-data-[state=open]:max-h-[55dvh] max-lg:group-data-[state=open]:overflow-y-auto max-lg:group-data-[state=open]:rounded-t-md max-lg:group-data-[state=open]:bg-paper">
+          {skills.map((skill) => (
+            <SkillCard skill={skill} hidden={skill.id !== firstSkillId} />
+          ))}
+        </div>
+        <button
+          type="button"
+          class="absolute top-2 right-2 hidden size-11 cursor-pointer items-center justify-center rounded-md text-h3 text-paper-text max-lg:group-data-[state=open]:flex"
+          aria-label={t("skills.card.close")}
+          data-skill-close
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </aside>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  // Shows the card of the chosen book and keeps `?skill=<id>` in the URL.
+  // From `lg` there is always a card; below it, a panel that starts closed.
+  const books = [
+    ...document.querySelectorAll<HTMLButtonElement>("[data-skill-id]"),
+  ];
+  const cards = document.querySelectorAll<HTMLElement>("[data-skill-card]");
+  const panel = document.querySelector<HTMLElement>("[data-skill-panel]")!;
+  const closeButton =
+    panel.querySelector<HTMLButtonElement>("[data-skill-close]")!;
+  const desktop = window.matchMedia("(min-width: 64rem)"); // Tailwind `lg`
+
+  const findBook = (skillId: string | null) =>
+    books.find((book) => book.dataset.skillId === skillId);
+
+  // Skill picked by the visitor or the URL; an unknown id counts as none
+  const requestedId = new URLSearchParams(location.search).get("skill");
+  let chosenId = findBook(requestedId) ? requestedId : null;
+
+  function render() {
+    const firstId = books[0]?.dataset.skillId ?? null;
+    const shownId = chosenId ?? (desktop.matches ? firstId : null);
+
+    for (const book of books) {
+      book.setAttribute(
+        "aria-pressed",
+        String(book.dataset.skillId === shownId),
+      );
+    }
+    // A closed panel keeps its last card: it is not visible anyway
+    if (shownId) {
+      for (const card of cards) {
+        card.hidden = card.dataset.skillCard !== shownId;
+      }
+    }
+    panel.dataset.state = shownId ? "open" : "closed";
+
+    // Room to scroll the last shelf above the panel
+    const covered =
+      shownId && !desktop.matches ? `${panel.offsetHeight}px` : "";
+    document.body.style.paddingBottom = covered;
+    // The extra 16px keep the outline of a revealed book clear of the panel
+    document.documentElement.style.scrollPaddingBottom =
+      covered && `${panel.offsetHeight + 16}px`;
+  }
+
+  /** Scrolls the chosen book out from behind the panel. */
+  function revealChosenBook() {
+    if (desktop.matches) return;
+    findBook(chosenId)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  function choose(skillId: string | null) {
+    chosenId = skillId;
+    render();
+
+    const url = new URL(location.href);
+    if (skillId) url.searchParams.set("skill", skillId);
+    else url.searchParams.delete("skill");
+    // Replaces the entry: going back leaves the page, not the previous book
+    history.replaceState(history.state, "", url);
+  }
+
+  function closePanel() {
+    const book = findBook(chosenId);
+    choose(null);
+    book?.focus();
+  }
+
+  for (const book of books) {
+    book.addEventListener("click", () => {
+      choose(book.dataset.skillId!);
+      revealChosenBook();
+    });
+  }
+
+  closeButton.addEventListener("click", closePanel);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !desktop.matches && chosenId) closePanel();
+  });
+  desktop.addEventListener("change", render);
+
+  render();
+  revealChosenBook();
+</script>

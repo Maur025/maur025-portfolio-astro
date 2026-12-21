@@ -7,6 +7,7 @@ import {
   getLangFromUrl,
   getPathInLang,
   getProjectsPath,
+  getSkillsPath,
   supportedLangs,
   useTranslations,
 } from "../../i18n/utils";
@@ -19,18 +20,19 @@ const profile = await getEntry("profile", "profile");
 const homePath = getRelativeLocaleUrl(lang, "/");
 const projectsPath = getProjectsPath(lang);
 const aboutPath = getAboutPath(lang);
+const skillsPath = getSkillsPath(lang);
 
 const withSlash = (path: string) => `${path.replace(/\/$/, "")}/`;
 const currentPath = withSlash(Astro.url.pathname);
 // True on the projects list and on every detail page
 const inProjects = currentPath.startsWith(withSlash(projectsPath));
 const inAbout = currentPath === withSlash(aboutPath);
+const inSkills = currentPath === withSlash(skillsPath);
 
-// Skills is still a section of the home page
 const links = [
   { href: projectsPath, label: t("nav.projects"), isCurrent: inProjects },
   { href: aboutPath, label: t("nav.about"), isCurrent: inAbout },
-  { href: `${homePath}#skills`, label: t("nav.skills"), isCurrent: false },
+  { href: skillsPath, label: t("nav.skills"), isCurrent: inSkills },
 ];
 
 const languageOptions = supportedLangs.map((optionLang) => ({

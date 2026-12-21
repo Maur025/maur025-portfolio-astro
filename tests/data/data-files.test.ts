@@ -53,6 +53,20 @@ describe.each(dataFiles)("src/data/%s.json", (name) => {
   );
 });
 
+describe("database skills", () => {
+  it("lists PostgreSQL, MongoDB and Redis, off the home shelf", () => {
+    const databases = readJson("skills").filter(
+      (skill) => skill.category === "database",
+    );
+    expect(databases.map((skill) => skill.name)).toEqual([
+      "PostgreSQL",
+      "MongoDB",
+      "Redis",
+    ]);
+    expect(databases.every((skill) => skill.onShelf === false)).toBe(true);
+  });
+});
+
 describe("skills references", () => {
   it("every experience stack entry points to an existing skill", () => {
     const skillIds = new Set(readJson("skills").map((skill) => skill.id));

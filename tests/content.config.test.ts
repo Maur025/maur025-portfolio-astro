@@ -51,6 +51,25 @@ describe("skills schema", () => {
     ).toBe(false);
   });
 
+  it("accepts the database category", () => {
+    expect(
+      schemaOf("skills").safeParse({ ...valid, category: "database" }).success,
+    ).toBe(true);
+  });
+
+  it("accepts an optional level and since year", () => {
+    expect(
+      schemaOf("skills").parse({ ...valid, level: "advanced", since: 2020 }),
+    ).toMatchObject({ level: "advanced", since: 2020 });
+  });
+
+  it("rejects an unknown level and a non-integer year", () => {
+    const schema = schemaOf("skills");
+    expect(schema.safeParse({ ...valid, level: "expert" }).success).toBe(false);
+    expect(schema.safeParse({ ...valid, since: "2020" }).success).toBe(false);
+    expect(schema.safeParse({ ...valid, since: 2020.5 }).success).toBe(false);
+  });
+
   it("requires both languages in the summary", () => {
     expect(
       schemaOf("skills").safeParse({ ...valid, summary: { es: "solo" } })

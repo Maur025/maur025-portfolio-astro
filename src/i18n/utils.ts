@@ -12,7 +12,11 @@ const aboutSegment: Record<Lang, string> = {
   es: "sobre-mi",
   en: "about",
 };
-const translatedSegments = [projectsSegment, aboutSegment];
+const skillsSegment: Record<Lang, string> = {
+  es: "habilidades",
+  en: "skills",
+};
+const translatedSegments = [projectsSegment, aboutSegment, skillsSegment];
 
 function isLang(value: string | undefined): value is Lang {
   return value !== undefined && Object.hasOwn(languages, value);
@@ -61,4 +65,8 @@ export function getProjectsPath(lang: Lang, slug?: string): string {
 
 export function getAboutPath(lang: Lang): string {
   return getRelativeLocaleUrl(lang, `/${aboutSegment[lang]}`);
+}
+
+export function getSkillsPath(lang: Lang): string {
+  return getRelativeLocaleUrl(lang, `/${skillsSegment[lang]}`);
 }
