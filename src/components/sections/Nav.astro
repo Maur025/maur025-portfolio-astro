@@ -66,7 +66,10 @@ const mobileControl =
           lang={option.lang}
           hreflang={option.lang}
           aria-label={option.name}
-          class:list={[mobileControl, "font-mono text-mono font-semibold hover:text-text"]}
+          class:list={[
+            mobileControl,
+            "font-mono text-mono font-semibold hover:text-text",
+          ]}
         >
           {option.label}
         </a>
@@ -106,7 +109,9 @@ const mobileControl =
             aria-current={isCurrent ? "page" : undefined}
             class:list={[
               "inline-flex min-h-11 items-center px-3.5 hover:text-interactive-hover max-md:flex",
-              isCurrent ? "border-b-2 border-interactive text-interactive" : "text-text",
+              isCurrent
+                ? "border-b-2 border-interactive text-interactive"
+                : "text-text",
             ]}
           >
             {label}
