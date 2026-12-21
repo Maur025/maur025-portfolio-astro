@@ -2,6 +2,7 @@
 import Footer from "./sections/Footer.astro";
 import Nav from "./sections/Nav.astro";
 import Shelf from "./sections/skills/Shelf.astro";
+import SkillCard from "./sections/skills/SkillCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
 import { getSkillShelves } from "../lib/skills";
@@ -9,6 +10,9 @@ import { getSkillShelves } from "../lib/skills";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const shelves = await getSkillShelves();
+// Same order as the shelves, so the first card is the first book
+const skills = shelves.flatMap((shelf) => shelf.skills);
+const firstSkillId = skills[0]?.id;
 ---
 
 <!-- Shared by /habilidades and /en/skills: the language comes from the URL -->
@@ -27,15 +31,23 @@ const shelves = await getSkillShelves();
       </h1>
       <p class="max-w-155 text-text-muted">{t("skills.page.intro")}</p>
     </div>
-    <div class="flex min-w-0 flex-col gap-10">
-      {shelves.map((shelf) => (
-        <Shelf
-          title={t(`skills.category.${shelf.category}`)}
-          skills={shelf.skills}
-          headingTag="h2"
-          selectable
-        />
-      ))}
+    <div class="flex flex-col gap-12 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+      <div class="flex min-w-0 flex-col gap-10">
+        {shelves.map((shelf) => (
+          <Shelf
+            title={t(`skills.category.${shelf.category}`)}
+            skills={shelf.skills}
+            headingTag="h2"
+            selectable
+            selectedId={firstSkillId}
+          />
+        ))}
+      </div>
+      <aside aria-live="polite" class="min-w-0 lg:sticky lg:top-6">
+        {skills.map((skill) => (
+          <SkillCard skill={skill} hidden={skill.id !== firstSkillId} />
+        ))}
+      </aside>
     </div>
   </main>
   <Footer />
