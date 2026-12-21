@@ -25,6 +25,7 @@ export const ui = {
     "projects.label": "01 / proyectos",
     "projects.title": "Proyectos destacados",
     "projects.screenshot": "Captura del proyecto",
+    "projects.viewAll": "Ver todos los proyectos",
     "projects.list.title": "Proyectos",
     "projects.list.metaTitle": "Proyectos · Mauro Moya",
     "projects.list.description":
@@ -91,6 +92,7 @@ export const ui = {
     "projects.label": "01 / projects",
     "projects.title": "Featured projects",
     "projects.screenshot": "Project screenshot",
+    "projects.viewAll": "View all projects",
     "projects.list.title": "Projects",
     "projects.list.metaTitle": "Projects · Mauro Moya",
     "projects.list.description":

@@ -1,6 +1,10 @@
 ---
 import ProjectCard from "../ui/ProjectCard.astro";
-import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import {
+  getLangFromUrl,
+  getProjectsPath,
+  useTranslations,
+} from "../../i18n/utils";
 import { getFeaturedProjects } from "../../lib/projects";
 
 const lang = getLangFromUrl(Astro.url);
@@ -14,9 +18,14 @@ const featuredProjects = (await getFeaturedProjects(lang)).slice(
 ---
 
 <section id="proyectos" class="mx-auto max-w-300 scroll-mt-4 px-8 pb-24">
-  <div class="mb-8">
-    <p class="mb-2 font-mono text-mono-sm text-warm">{t("projects.label")}</p>
-    <h2 class="font-display text-h2 leading-[1.1]">{t("projects.title")}</h2>
+  <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="mb-2 font-mono text-mono-sm text-warm">{t("projects.label")}</p>
+      <h2 class="font-display text-h2 leading-[1.1]">{t("projects.title")}</h2>
+    </div>
+    <a href={getProjectsPath(lang)} class="py-2.5 font-semibold">
+      {t("projects.viewAll")} →
+    </a>
   </div>
   <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
     {featuredProjects.map((project) => (

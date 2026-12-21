@@ -3,7 +3,11 @@
 import { Image } from "astro:assets";
 import { getEntries } from "astro:content";
 import Window from "./Window.astro";
-import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import {
+  getLangFromUrl,
+  getProjectsPath,
+  useTranslations,
+} from "../../i18n/utils";
 import { getProjectSlug, type Project } from "../../lib/projects";
 
 interface Props {
@@ -14,14 +18,16 @@ interface Props {
 
 const { project, headingLevel: Heading = "h3" } = Astro.props;
 const { title, summary, category, cover, stack } = project.data;
-const t = useTranslations(getLangFromUrl(Astro.url));
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const slug = getProjectSlug(project);
 const skills = await getEntries(stack);
 ---
 
 <Window
-  title={`${getProjectSlug(project)}.app`}
+  title={`${slug}.app`}
   tag={t(`projects.category.${category}`)}
-  class="w-full"
+  class="relative w-full transition-colors hover:border-interactive has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-interactive"
 >
   {cover ? (
     <Image
@@ -35,7 +41,15 @@ const skills = await getEntries(stack);
     </div>
   )}
   <div class="flex grow flex-col gap-3 px-5.5 pt-5 pb-6">
-    <Heading class="font-display text-h3 leading-tight">{title}</Heading>
+    <Heading class="font-display text-h3 leading-tight">
+      <!-- The only link of the card: stretched so the whole card is clickable -->
+      <a
+        href={getProjectsPath(lang, slug)}
+        class="text-text after:absolute after:inset-0 hover:text-text focus-visible:outline-none"
+      >
+        {title}
+      </a>
+    </Heading>
     <p class="text-text-muted">{summary}</p>
     {skills.length > 0 && (
       <ul class="mt-auto flex flex-wrap gap-1.5 pt-2">
