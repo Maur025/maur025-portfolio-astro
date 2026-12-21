@@ -1,5 +1,6 @@
 ---
 // Character sheet: `summary` for the Home, `full` for the about page.
+// Below `md`, `summary` shrinks to photo, name, class and base.
 import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
 import Sheet from "./Sheet.astro";
@@ -31,17 +32,19 @@ const otherFields = [
 
 // The full sheet heads its page, so the name is the page title there
 const NameTag = isFull ? "h1" : "p";
-const photoSize = isFull ? "h-52.5 w-42.5" : "h-42 w-35";
+const photoSize = isFull
+  ? "h-52.5 w-42.5"
+  : "h-28 w-23 shrink-0 md:h-42 md:w-35";
 ---
 
-<Sheet class={extraClasses}>
+<Sheet class:list={[!isFull && "max-md:p-5.5", extraClasses]}>
   {isFull && (
     <div class="mb-6 flex justify-between gap-4 border-b-2 border-paper-text pb-2.5 font-mono text-mono-sm">
       <span>{t("about.sheetHeader")}</span>
       <span>{t("about.sheetNumber")}</span>
     </div>
   )}
-  <div class="flex flex-wrap gap-6">
+  <div class:list={["flex flex-wrap gap-6", !isFull && "max-md:gap-4"]}>
     {photo ? (
       <Image
         src={photo}
@@ -65,13 +68,23 @@ const photoSize = isFull ? "h-52.5 w-42.5" : "h-42 w-35";
         {t("about.photo")}
       </div>
     )}
-    <div class="min-w-0 flex-[1_1_200px]">
+    <div
+      class:list={[
+        "min-w-0",
+        isFull ? "flex-[1_1_200px]" : "flex-1 md:flex-[1_1_200px]",
+      ]}
+    >
       {!isFull && (
         <p class="mb-1 font-mono text-mono-sm text-paper-accent">
           {t("about.sheet")}
         </p>
       )}
-      <NameTag class="mb-3 font-display text-[1.625rem] leading-[1.1] font-bold">
+      <NameTag
+        class:list={[
+          "mb-3 font-display text-[1.625rem] leading-[1.1] font-bold",
+          !isFull && "max-md:mb-2 max-md:text-xl",
+        ]}
+      >
         {name}
       </NameTag>
       {isFull ? (
@@ -79,16 +92,20 @@ const photoSize = isFull ? "h-52.5 w-42.5" : "h-42 w-35";
           {classField.label}: {classField.value}
         </p>
       ) : (
-        <dl class="grid grid-cols-2 gap-x-4 gap-y-1.5 font-mono text-mono">
-          {[classField, ...otherFields].map((field) => (
-            <>
-              <dt>{field.label}</dt>
-              <dd class="font-bold">{field.value}</dd>
-            </>
+        <dl class="font-mono text-mono-sm md:grid md:grid-cols-2 md:gap-x-4 md:gap-y-1.5 md:text-mono">
+          {[classField, ...otherFields].map((field, index) => (
+            // Only the first two fields (class and base) show on mobile
+            <div class:list={["md:contents", index > 1 && "max-md:hidden"]}>
+              <dt class="inline">
+                {field.label}
+                <span class="md:hidden">:</span>
+              </dt>{" "}
+              <dd class="inline md:font-bold">{field.value}</dd>
+            </div>
           ))}
         </dl>
       )}
-      <ul class="mt-4 flex flex-col gap-2">
+      <ul class:list={["mt-4 flex flex-col gap-2", !isFull && "max-md:hidden"]}>
         {sheet.stats.map((stat) => (
           <li>
             <div class="flex justify-between font-mono text-mono-sm">

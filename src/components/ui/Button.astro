@@ -1,6 +1,6 @@
 ---
 interface Props {
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "outline";
   /** Renders a link when set; a button otherwise. */
   href?: string;
   /** Visible but inert: no navigation, no click. */
@@ -21,11 +21,13 @@ const baseClasses =
 const variantClasses = {
   primary: "bg-interactive text-bg",
   secondary: "border-[1.5px] border-border bg-transparent text-text",
+  outline: "border-[1.5px] border-interactive bg-transparent text-interactive",
 };
 
 const enabledClasses = {
   primary: "hover:bg-interactive-hover",
   secondary: "hover:border-interactive",
+  outline: "hover:text-interactive-hover",
 };
 
 const classes = [

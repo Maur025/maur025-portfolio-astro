@@ -18,10 +18,15 @@ export const ui = {
     "nav.about": "Sobre mí",
     "nav.skills": "Habilidades",
     "nav.language": "Idioma",
+    "nav.openMenu": "Abrir menú",
+    "nav.closeMenu": "Cerrar menú",
     "nav.cv": "CV",
 
     "hero.explore3d": "Explorar en 3D",
     "hero.downloadCv": "Descargar CV",
+    "hero.roomTitle": "Hay una habitación en 3D",
+    "hero.roomNotice":
+      "Funciona mejor en computadora. En el celular puede ir lenta y gastar batería.",
     "hero.posterLabel":
       "Ilustración de la habitación: escritorio con laptop y lámpara, ventana con luna, estante con libros",
 
@@ -120,10 +125,15 @@ export const ui = {
     "nav.about": "About me",
     "nav.skills": "Skills",
     "nav.language": "Language",
+    "nav.openMenu": "Open menu",
+    "nav.closeMenu": "Close menu",
     "nav.cv": "CV",
 
     "hero.explore3d": "Explore in 3D",
     "hero.downloadCv": "Download CV",
+    "hero.roomTitle": "There is a 3D room",
+    "hero.roomNotice":
+      "It works best on a computer. On a phone it may be slow and drain the battery.",
     "hero.posterLabel":
       "Illustration of the room: desk with laptop and lamp, window with moon, shelf with books",
 
