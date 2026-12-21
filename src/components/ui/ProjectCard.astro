@@ -14,9 +14,15 @@ interface Props {
   project: Project;
   /** Depends on the headings above the card. */
   headingLevel?: "h2" | "h3";
+  /** Drops the cover below `md`, for a shorter page. */
+  hideCoverOnMobile?: boolean;
 }
 
-const { project, headingLevel: Heading = "h3" } = Astro.props;
+const {
+  project,
+  headingLevel: Heading = "h3",
+  hideCoverOnMobile = false,
+} = Astro.props;
 const { title, summary, category, cover, stack } = project.data;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -33,10 +39,18 @@ const skills = await getEntries(stack);
     <Image
       src={cover}
       alt=""
-      class="aspect-video w-full border-b border-border object-cover"
+      class:list={[
+        "aspect-video w-full border-b border-border object-cover",
+        hideCoverOnMobile && "max-md:hidden",
+      ]}
     />
   ) : (
-    <div class="flex aspect-video w-full items-center justify-center border-b border-border bg-scene-dark text-sm text-text-muted">
+    <div
+      class:list={[
+        "flex aspect-video w-full items-center justify-center border-b border-border bg-scene-dark text-sm text-text-muted",
+        hideCoverOnMobile && "max-md:hidden",
+      ]}
+    >
       {t("projects.screenshot")}
     </div>
   )}
