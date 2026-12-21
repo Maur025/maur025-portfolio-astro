@@ -1,0 +1,40 @@
+---
+import Footer from "./sections/Footer.astro";
+import Nav from "./sections/Nav.astro";
+import ProjectCard from "./ui/ProjectCard.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import { getProjects } from "../lib/projects";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const projects = await getProjects(lang);
+---
+
+<!-- Shared by /proyectos and /en/projects: the language comes from the URL -->
+<BaseLayout
+  title={t("projects.list.metaTitle")}
+  description={t("projects.list.description")}
+>
+  <Nav />
+  <main class="mx-auto max-w-300 px-8 pt-12 pb-24">
+    <div class="mb-8">
+      <h1 class="mb-3 font-display text-h2 leading-[1.1]">
+        {t("projects.list.title")}
+      </h1>
+      <p class="max-w-170 text-text-muted">{t("projects.list.description")}</p>
+    </div>
+    {projects.length > 0 ? (
+      <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-6">
+        {projects.map((project) => (
+          <li class="flex">
+            <ProjectCard project={project} headingLevel="h2" />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="text-text-muted">{t("projects.list.empty")}</p>
+    )}
+  </main>
+  <Footer />
+</BaseLayout>

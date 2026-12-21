@@ -25,6 +25,11 @@ export const ui = {
     "projects.label": "01 / proyectos",
     "projects.title": "Proyectos destacados",
     "projects.screenshot": "Captura del proyecto",
+    "projects.list.title": "Proyectos",
+    "projects.list.metaTitle": "Proyectos · Mauro Moya",
+    "projects.list.description":
+      "Proyectos de trabajo, personales, casos de estudio y cursos de Mauro Moya.",
+    "projects.list.empty": "Todavía no hay proyectos publicados.",
     "projects.category.work": "Trabajo",
     "projects.category.personal": "Personal",
     "projects.category.case-study": "Caso de estudio",
@@ -70,6 +75,11 @@ export const ui = {
     "projects.label": "01 / projects",
     "projects.title": "Featured projects",
     "projects.screenshot": "Project screenshot",
+    "projects.list.title": "Projects",
+    "projects.list.metaTitle": "Projects · Mauro Moya",
+    "projects.list.description":
+      "Work, personal, case study and course projects by Mauro Moya.",
+    "projects.list.empty": "There are no published projects yet.",
     "projects.category.work": "Work",
     "projects.category.personal": "Personal",
     "projects.category.case-study": "Case study",
