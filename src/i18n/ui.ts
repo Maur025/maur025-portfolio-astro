@@ -64,6 +64,10 @@ export const ui = {
     "about.intro":
       "Soy un profesional al que le apasiona el desarrollo de software, me gusta participar en proyectos poco convencionales, en un entorno donde se pueda aprender y desarrollarse profesionalmente. Estoy interesado en aprender sobre nuevas tecnologías y metodologías de desarrollo.",
     "about.photo": "[Foto]",
+    "about.page.label": "sobre mí",
+    "about.page.metaTitle": "Sobre mí · Mauro Moya",
+    "about.page.description":
+      "Ficha, experiencia, certificados y menciones de Mauro Moya, desarrollador de software.",
     "about.sheet": "PERFIL",
     "about.sheetHeader": "FICHA DE PERSONAJE",
     "about.sheetNumber": "N.º 001",
@@ -133,6 +137,10 @@ export const ui = {
     "about.intro":
       "I'm a professional passionate about software development. I enjoy taking part in unconventional projects, in an environment where I can learn and grow professionally. I'm interested in learning about new technologies and development methodologies.",
     "about.photo": "[Photo]",
+    "about.page.label": "about me",
+    "about.page.metaTitle": "About me · Mauro Moya",
+    "about.page.description":
+      "Character sheet, experience, certificates and awards of Mauro Moya, software developer.",
     "about.sheet": "CHARACTER SHEET",
     "about.sheetHeader": "CHARACTER SHEET",
     "about.sheetNumber": "No. 001",
