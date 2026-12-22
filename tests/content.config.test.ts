@@ -15,10 +15,15 @@ import { collections } from "../src/content.config";
 
 const localized = { es: "texto", en: "text" };
 
-function schemaOf(
-  name: "skills" | "profile" | "experience" | "certifications",
-) {
+function schemaOf(name: "skills" | "experience" | "certifications") {
   return collections[name].schema as z.ZodType;
+}
+
+function profileSchema() {
+  const schema = collections.profile.schema as unknown as (ctx: {
+    image: () => z.ZodType;
+  }) => z.ZodType;
+  return schema({ image: () => z.string() });
 }
 
 function projectSchema() {
@@ -46,6 +51,25 @@ describe("skills schema", () => {
     ).toBe(false);
   });
 
+  it("accepts the database category", () => {
+    expect(
+      schemaOf("skills").safeParse({ ...valid, category: "database" }).success,
+    ).toBe(true);
+  });
+
+  it("accepts an optional level and since year", () => {
+    expect(
+      schemaOf("skills").parse({ ...valid, level: "advanced", since: 2020 }),
+    ).toMatchObject({ level: "advanced", since: 2020 });
+  });
+
+  it("rejects an unknown level and a non-integer year", () => {
+    const schema = schemaOf("skills");
+    expect(schema.safeParse({ ...valid, level: "expert" }).success).toBe(false);
+    expect(schema.safeParse({ ...valid, since: "2020" }).success).toBe(false);
+    expect(schema.safeParse({ ...valid, since: 2020.5 }).success).toBe(false);
+  });
+
   it("requires both languages in the summary", () => {
     expect(
       schemaOf("skills").safeParse({ ...valid, summary: { es: "solo" } })
@@ -58,16 +82,37 @@ describe("projects schema", () => {
   const valid = {
     title: "App",
     summary: "Short summary",
-    stack: ["skill-01"],
-    cover: "cover.svg",
-    order: 1,
+    category: "work",
   };
 
-  it("applies defaults for the optional flags", () => {
-    expect(projectSchema().parse(valid)).toMatchObject({
-      caseStudy: false,
+  it("accepts only the required fields and applies defaults", () => {
+    expect(projectSchema().parse(valid)).toEqual({
+      ...valid,
+      stack: [],
       featured: false,
+      decisions: [],
+      metrics: [],
     });
+  });
+
+  it.each(["title", "summary", "category"])("requires %s", (field) => {
+    const without = { ...valid, [field]: undefined };
+    expect(projectSchema().safeParse(without).success).toBe(false);
+  });
+
+  it("rejects an empty title or summary", () => {
+    expect(projectSchema().safeParse({ ...valid, title: "" }).success).toBe(
+      false,
+    );
+    expect(projectSchema().safeParse({ ...valid, summary: "" }).success).toBe(
+      false,
+    );
+  });
+
+  it("rejects an unknown category", () => {
+    expect(
+      projectSchema().safeParse({ ...valid, category: "other" }).success,
+    ).toBe(false);
   });
 
   it("accepts a summary of exactly 160 characters", () => {
@@ -91,9 +136,11 @@ describe("projects schema", () => {
     );
   });
 
-  it("requires order", () => {
-    const { order: _order, ...withoutOrder } = valid;
-    expect(projectSchema().safeParse(withoutOrder).success).toBe(false);
+  it("requires at least one architecture node", () => {
+    expect(
+      projectSchema().safeParse({ ...valid, architecture: { nodes: [] } })
+        .success,
+    ).toBe(false);
   });
 });
 
@@ -115,6 +162,7 @@ describe("profile schema", () => {
       languages: [localized],
       mode: localized,
     },
+    about: { title: localized, intro: localized, goals: localized },
   };
 
   const withStat = (value: number) => ({
@@ -123,17 +171,17 @@ describe("profile schema", () => {
   });
 
   it("accepts a valid profile", () => {
-    expect(schemaOf("profile").safeParse(valid).success).toBe(true);
+    expect(profileSchema().safeParse(valid).success).toBe(true);
   });
 
   it("accepts stat values at the 0 and 100 limits", () => {
-    expect(schemaOf("profile").safeParse(withStat(0)).success).toBe(true);
-    expect(schemaOf("profile").safeParse(withStat(100)).success).toBe(true);
+    expect(profileSchema().safeParse(withStat(0)).success).toBe(true);
+    expect(profileSchema().safeParse(withStat(100)).success).toBe(true);
   });
 
   it("rejects stat values outside 0-100", () => {
-    expect(schemaOf("profile").safeParse(withStat(-1)).success).toBe(false);
-    expect(schemaOf("profile").safeParse(withStat(101)).success).toBe(false);
+    expect(profileSchema().safeParse(withStat(-1)).success).toBe(false);
+    expect(profileSchema().safeParse(withStat(101)).success).toBe(false);
   });
 
   it("rejects invalid social URLs", () => {
@@ -141,7 +189,12 @@ describe("profile schema", () => {
       ...valid,
       contact: { ...valid.contact, github: "github.com/user" },
     };
-    expect(schemaOf("profile").safeParse(invalid).success).toBe(false);
+    expect(profileSchema().safeParse(invalid).success).toBe(false);
+  });
+
+  it("requires the about texts but not the photo", () => {
+    const { about: _about, ...withoutAbout } = valid;
+    expect(profileSchema().safeParse(withoutAbout).success).toBe(false);
   });
 });
 
@@ -157,6 +210,20 @@ describe("experience schema", () => {
     const { period: _period, ...withoutPeriod } = valid;
     expect(schemaOf("experience").safeParse(withoutPeriod).success).toBe(false);
   });
+
+  it("applies defaults to the optional fields", () => {
+    const valid = {
+      company: "ACME",
+      role: localized,
+      period: "2020 – 2022",
+      summary: localized,
+    };
+    expect(schemaOf("experience").parse(valid)).toMatchObject({
+      current: false,
+      highlights: [],
+      stack: [],
+    });
+  });
 });
 
 describe("certifications schema", () => {
@@ -166,5 +233,13 @@ describe("certifications schema", () => {
     expect(
       schemaOf("certifications").safeParse({ ...valid, year: "2024" }).success,
     ).toBe(false);
+  });
+
+  it("defaults kind to certificate and validates kind and url", () => {
+    const valid = { title: localized, issuer: "Issuer", year: 2024 };
+    const schema = schemaOf("certifications");
+    expect(schema.parse(valid)).toMatchObject({ kind: "certificate" });
+    expect(schema.safeParse({ ...valid, kind: "other" }).success).toBe(false);
+    expect(schema.safeParse({ ...valid, url: "nope" }).success).toBe(false);
   });
 });

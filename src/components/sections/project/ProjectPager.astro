@@ -1,0 +1,55 @@
+---
+import Arrow from "../../ui/Arrow.astro";
+import {
+  getLangFromUrl,
+  getProjectsPath,
+  useTranslations,
+} from "../../../i18n/utils";
+import {
+  getAdjacentProjects,
+  getProjects,
+  getProjectSlug,
+} from "../../../lib/projects";
+
+interface Props {
+  slug: string;
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const { previous, next } = getAdjacentProjects(
+  await getProjects(lang),
+  Astro.props.slug,
+);
+
+const links = [
+  { project: previous, label: t("project.previous"), alignEnd: false },
+  { project: next, label: t("project.next"), alignEnd: true },
+].flatMap(({ project, ...link }) => (project ? [{ project, ...link }] : []));
+---
+
+{links.length > 0 && (
+  <nav aria-label={t("project.more")} class="mt-20 flex flex-wrap gap-4">
+    {links.map(({ project, label, alignEnd }) => (
+      <a
+        href={getProjectsPath(lang, getProjectSlug(project))}
+        class:list={[
+          "min-w-0 flex-[1_1_18.75rem] rounded-[14px] border border-border bg-surface px-6 py-5 text-text hover:border-interactive hover:text-text",
+          alignEnd && "text-right",
+        ]}
+      >
+        <span
+          class:list={[
+            "flex items-center gap-1.5 font-mono text-mono-sm text-text-muted",
+            alignEnd && "justify-end",
+          ]}
+        >
+          {!alignEnd && <Arrow direction="left" />}
+          {label}
+          {alignEnd && <Arrow />}
+        </span>
+        <strong class="text-lg font-semibold">{project.data.title}</strong>
+      </a>
+    ))}
+  </nav>
+)}

@@ -8,8 +8,8 @@
       "en": "Backend Developer · Java · Spring Boot"
     },
     "tagline": {
-      "es": "Colaborando en un mundo donde la tecnología cada vez es más importante",
-      "en": "[Short sentence about what you do]"
+      "es": "Aportando mi granito de arena donde la tecnología cada vez es más importante",
+      "en": "Contributing my grain of sand where technology is increasingly important"
     },
     "contact": {
       "email": "contact@maur025.dev",
@@ -45,7 +45,7 @@
         },
         {
           "label": {
-            "es": "trabajo en equipo",
+            "es": "Trabajo en equipo",
             "en": "Teamwork"
           },
           "value": 60
@@ -61,13 +61,27 @@
           "en": "Spanish"
         },
         {
-          "es": "Ingles",
+          "es": "Inglés",
           "en": "English"
         }
       ],
       "mode": {
         "es": "Presencial, Híbrido, Remoto",
         "en": "On-site, Hybrid, Remote"
+      }
+    },
+    "about": {
+      "title": {
+        "es": "[Titular de la página]",
+        "en": "[Page headline]"
+      },
+      "intro": {
+        "es": "[Párrafo sobre quién eres y qué construyes]",
+        "en": "[Paragraph about who you are and what you build]"
+      },
+      "goals": {
+        "es": "[Párrafo sobre qué estás aprendiendo y qué buscas]",
+        "en": "[Paragraph about what you are learning and looking for]"
       }
     }
   }

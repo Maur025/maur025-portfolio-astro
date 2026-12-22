@@ -1,0 +1,78 @@
+---
+// Project card shared by the home page and the projects list.
+import { Image } from "astro:assets";
+import { getEntries } from "astro:content";
+import Window from "./Window.astro";
+import {
+  getLangFromUrl,
+  getProjectsPath,
+  useTranslations,
+} from "../../i18n/utils";
+import { getProjectSlug, type Project } from "../../lib/projects";
+
+interface Props {
+  project: Project;
+  /** Depends on the headings above the card. */
+  headingLevel?: "h2" | "h3";
+  /** Drops the cover below `md`, for a shorter page. */
+  hideCoverOnMobile?: boolean;
+}
+
+const {
+  project,
+  headingLevel: Heading = "h3",
+  hideCoverOnMobile = false,
+} = Astro.props;
+const { title, summary, category, cover, stack } = project.data;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const slug = getProjectSlug(project);
+const skills = await getEntries(stack);
+---
+
+<Window
+  title={`${slug}.app`}
+  tag={t(`projects.category.${category}`)}
+  class="relative w-full transition-colors hover:border-interactive has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-interactive"
+>
+  {cover ? (
+    <Image
+      src={cover}
+      alt=""
+      class:list={[
+        "aspect-video w-full border-b border-border object-cover",
+        hideCoverOnMobile && "max-md:hidden",
+      ]}
+    />
+  ) : (
+    <div
+      class:list={[
+        "flex aspect-video w-full items-center justify-center border-b border-border bg-scene-dark text-sm text-text-muted",
+        hideCoverOnMobile && "max-md:hidden",
+      ]}
+    >
+      {t("projects.screenshot")}
+    </div>
+  )}
+  <div class="flex grow flex-col gap-3 px-5.5 pt-5 pb-6">
+    <Heading class="font-display text-h3 leading-tight">
+      <!-- The only link of the card: stretched so the whole card is clickable -->
+      <a
+        href={getProjectsPath(lang, slug)}
+        class="text-text after:absolute after:inset-0 hover:text-text focus-visible:outline-none"
+      >
+        {title}
+      </a>
+    </Heading>
+    <p class="text-text-muted">{summary}</p>
+    {skills.length > 0 && (
+      <ul class="mt-auto flex flex-wrap gap-1.5 pt-2">
+        {skills.map((skill) => (
+          <li class="rounded-md border border-border bg-bg px-2 py-1 font-mono text-mono-sm text-text">
+            {skill.data.name}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</Window>

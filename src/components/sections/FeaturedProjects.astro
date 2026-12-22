@@ -1,9 +1,12 @@
 ---
-import { Image } from "astro:assets";
-import { getEntries } from "astro:content";
-import Window from "../ui/Window.astro";
-import { getLangFromUrl, useTranslations } from "../../i18n/utils";
-import { getFeaturedProjects, getProjectSlug } from "../../lib/projects";
+import Arrow from "../ui/Arrow.astro";
+import ProjectCard from "../ui/ProjectCard.astro";
+import {
+  getLangFromUrl,
+  getProjectsPath,
+  useTranslations,
+} from "../../i18n/utils";
+import { getFeaturedProjects } from "../../lib/projects";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -13,47 +16,28 @@ const featuredProjects = (await getFeaturedProjects(lang)).slice(
   0,
   MAX_FEATURED,
 );
-const projectCards = await Promise.all(
-  featuredProjects.map(async (project) => ({
-    slug: getProjectSlug(project),
-    ...project.data,
-    skills: await getEntries(project.data.stack),
-  })),
-);
 ---
 
-<section id="proyectos" class="mx-auto max-w-300 scroll-mt-4 px-8 pb-24">
-  <div class="mb-8">
-    <p class="mb-2 font-mono text-mono-sm text-warm">{t("projects.label")}</p>
-    <h2 class="font-display text-h2 leading-[1.1]">{t("projects.title")}</h2>
+<section
+  id="proyectos"
+  class="mx-auto max-w-300 scroll-mt-4 px-5 pb-10 md:px-8 md:pb-24"
+>
+  <div class="mb-4.5 flex flex-wrap items-end justify-between gap-x-4 gap-y-1 md:mb-8 md:gap-y-4">
+    <h2 class="font-display text-[1.75rem] leading-[1.1] md:text-h2 font-medium">
+      {t("projects.title")}
+    </h2>
+    <a
+      href={getProjectsPath(lang)}
+      class="inline-flex min-h-11 items-center gap-1.5 font-semibold"
+    >
+      {t("projects.viewAll")}
+      <Arrow />
+    </a>
   </div>
-  <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
-    {projectCards.map((project) => (
+  <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4 md:gap-6">
+    {featuredProjects.map((project) => (
       <li class="flex">
-        <Window
-          title={`${project.slug}.app`}
-          tag={
-            project.caseStudy ? t("projects.caseStudy") : t("projects.project")
-          }
-          class="w-full"
-        >
-          <Image
-            src={project.cover}
-            alt=""
-            class="aspect-video w-full border-b border-border object-cover"
-          />
-          <div class="flex grow flex-col gap-3 px-5.5 pt-5 pb-6">
-            <h3 class="font-display text-h3 leading-tight">{project.title}</h3>
-            <p class="text-text-muted">{project.summary}</p>
-            <ul class="mt-auto flex flex-wrap gap-1.5 pt-2">
-              {project.skills.map((skill) => (
-                <li class="rounded-md border border-border bg-bg px-2 py-1 font-mono text-mono-sm text-text">
-                  {skill.data.name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Window>
+        <ProjectCard project={project} hideCoverOnMobile />
       </li>
     ))}
   </ul>

@@ -1,0 +1,42 @@
+---
+import { getEntry } from "astro:content";
+import Footer from "./sections/Footer.astro";
+import Nav from "./sections/Nav.astro";
+import Certifications from "./sections/about/Certifications.astro";
+import ExperienceTimeline from "./sections/about/ExperienceTimeline.astro";
+import Button from "./ui/Button.astro";
+import CharacterSheet from "./ui/CharacterSheet.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const profile = await getEntry("profile", "profile");
+const { about } = profile!.data;
+---
+
+<!-- Shared by /sobre-mi and /en/about: the language comes from the URL -->
+<BaseLayout
+  title={t("about.page.metaTitle")}
+  description={t("about.page.description")}
+>
+  <Nav />
+  <main id="contenido" tabindex="-1" class="mx-auto max-w-300 px-8 pt-12 pb-24">
+    <div class="flex flex-wrap items-center gap-14">
+      <CharacterSheet variant="full" class="min-w-0 flex-[1_1_460px]" />
+      <div class="min-w-0 flex-[1_1_400px]">
+        <h2 class="mb-4 font-display text-h2 leading-[1.1] font-medium">
+          {about.title[lang]}
+        </h2>
+        <p class="mb-4 text-text-muted">{about.intro[lang]}</p>
+        <p class="mb-8 text-text-muted">{about.goals[lang]}</p>
+        <Button variant="secondary" disabled>
+          {t("footer.cv")}
+        </Button>
+      </div>
+    </div>
+    <ExperienceTimeline />
+    <Certifications />
+  </main>
+  <Footer />
+</BaseLayout>

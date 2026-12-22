@@ -8,9 +8,25 @@
     },
     "period": "[2023 – 2026]",
     "summary": {
-      "es": "Desarrollador Backend con Spring Boot y Node,js, trabajando en el desarrollo de aplicaciones web y APIs RESTful durante mi permanencia en la empresa. Frontend con React y Angular en colaboración con otros equipos de trabajo.",
+      "es": "Desarrollador Backend con Spring Boot y Node.js, trabajando en el desarrollo de aplicaciones web y APIs RESTful durante mi permanencia en la empresa. Frontend con React y Angular en colaboración con otros equipos de trabajo.",
       "en": "Backend Developer with Spring Boot and Node.js, working on the development of web applications and various RESTful APIs during my time at the company. Frontend with React and Angular in collaboration with other work teams."
-    }
+    },
+    "location": {
+      "es": "[Ciudad o remoto]",
+      "en": "[City or remote]"
+    },
+    "current": true,
+    "highlights": [
+      {
+        "es": "[Logro 1]",
+        "en": "[Achievement 1]"
+      },
+      {
+        "es": "[Logro 2]",
+        "en": "[Achievement 2]"
+      }
+    ],
+    "stack": ["skill-03", "skill-15", "skill-16"]
   },
   {
     "id": "experience-2",
@@ -23,6 +39,13 @@
     "summary": {
       "es": "Desarrollador Frontend con React, React Native y Next.js, trabajando en el desarrollo de aplicaciones web y móviles durante mi permanencia en la empresa.",
       "en": "Frontend Developer with React, React Native and Next.js, working on the development of web and mobile applications during my time at the company."
-    }
+    },
+    "location": {
+      "es": "[Ciudad o remoto]",
+      "en": "[City or remote]"
+    },
+    "current": false,
+    "highlights": [],
+    "stack": ["skill-15", "skill-17"]
   }
 ]

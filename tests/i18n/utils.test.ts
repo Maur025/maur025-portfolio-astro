@@ -12,8 +12,11 @@ vi.mock("astro:i18n", () => ({
 
 import { ui } from "../../src/i18n/ui";
 import {
+  getAboutPath,
   getLangFromUrl,
   getPathInLang,
+  getProjectsPath,
+  getSkillsPath,
   supportedLangs,
   useTranslations,
 } from "../../src/i18n/utils";
@@ -55,23 +58,93 @@ describe("useTranslations", () => {
 
 describe("getPathInLang", () => {
   it("adds the prefix when going from the default language", () => {
-    expect(getPathInLang(url("/projects"), "en")).toBe("/en/projects");
+    expect(getPathInLang(url("/blog"), "en")).toBe("/en/blog");
     expect(getPathInLang(url("/"), "en")).toBe("/en/");
   });
 
   it("strips the current prefix when going to the default language", () => {
-    expect(getPathInLang(url("/en/projects"), "es")).toBe("/projects");
+    expect(getPathInLang(url("/en/blog"), "es")).toBe("/blog");
     expect(getPathInLang(url("/en/"), "es")).toBe("/");
+  });
+
+  it("translates the projects segment from es to en", () => {
+    expect(getPathInLang(url("/proyectos"), "en")).toBe("/en/projects");
+    expect(getPathInLang(url("/proyectos/"), "en")).toBe("/en/projects/");
+    expect(getPathInLang(url("/proyectos/my-app/"), "en")).toBe(
+      "/en/projects/my-app/",
+    );
+  });
+
+  it("translates the projects segment from en to es", () => {
+    expect(getPathInLang(url("/en/projects"), "es")).toBe("/proyectos");
+    expect(getPathInLang(url("/en/projects/my-app/"), "es")).toBe(
+      "/proyectos/my-app/",
+    );
+  });
+
+  it("translates the about segment from es to en", () => {
+    expect(getPathInLang(url("/sobre-mi"), "en")).toBe("/en/about");
+    expect(getPathInLang(url("/sobre-mi/"), "en")).toBe("/en/about/");
+  });
+
+  it("translates the about segment from en to es", () => {
+    expect(getPathInLang(url("/en/about"), "es")).toBe("/sobre-mi");
+    expect(getPathInLang(url("/en/about/"), "es")).toBe("/sobre-mi/");
+  });
+
+  it("translates the skills segment from es to en", () => {
+    expect(getPathInLang(url("/habilidades"), "en")).toBe("/en/skills");
+    expect(getPathInLang(url("/habilidades/"), "en")).toBe("/en/skills/");
+  });
+
+  it("translates the skills segment from en to es", () => {
+    expect(getPathInLang(url("/en/skills"), "es")).toBe("/habilidades");
+    expect(getPathInLang(url("/en/skills/"), "es")).toBe("/habilidades/");
+  });
+
+  it("only translates the first segment", () => {
+    expect(getPathInLang(url("/proyectos/proyectos"), "en")).toBe(
+      "/en/projects/proyectos",
+    );
+    expect(getPathInLang(url("/blog/proyectos"), "en")).toBe(
+      "/en/blog/proyectos",
+    );
   });
 
   it("keeps the route when the language does not change", () => {
     expect(getPathInLang(url("/en/projects"), "en")).toBe("/en/projects");
-    expect(getPathInLang(url("/projects"), "es")).toBe("/projects");
+    expect(getPathInLang(url("/proyectos"), "es")).toBe("/proyectos");
   });
 
   it("delegates the final URL to Astro with the unprefixed route", () => {
     getRelativeLocaleUrlMock.mockClear();
-    getPathInLang(url("/en/about"), "es");
-    expect(getRelativeLocaleUrlMock).toHaveBeenCalledWith("es", "/about");
+    getPathInLang(url("/en/blog"), "es");
+    expect(getRelativeLocaleUrlMock).toHaveBeenCalledWith("es", "/blog");
+  });
+});
+
+describe("getProjectsPath", () => {
+  it("builds the list path of each language", () => {
+    expect(getProjectsPath("es")).toBe("/proyectos");
+    expect(getProjectsPath("en")).toBe("/en/projects");
+  });
+
+  it("builds the detail path of each language", () => {
+    expect(getProjectsPath("es", "my-app")).toBe("/proyectos/my-app");
+    expect(getProjectsPath("en", "my-app")).toBe("/en/projects/my-app");
+  });
+});
+
+describe("getAboutPath", () => {
+  it("builds the about path of each language", () => {
+    expect(getAboutPath("es")).toBe("/sobre-mi");
+    expect(getAboutPath("en")).toBe("/en/about");
+  });
+});
+
+describe("getSkillsPath", () => {
+  it("builds the skills path of each language", () => {
+    expect(getSkillsPath("es")).toBe("/habilidades");
+    expect(getSkillsPath("en")).toBe("/en/skills");
   });
 });

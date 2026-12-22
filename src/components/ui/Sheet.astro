@@ -23,6 +23,10 @@ const tiltClasses = {
     extraClasses,
   ]}
 >
-  {label && <p class="font-mono text-mono-sm text-paper-accent">{label}</p>}
+  {label && (
+    <h2 class="border-b-2 border-paper-text pb-2 font-mono text-mono-sm font-semibold">
+      {label}
+    </h2>
+  )}
   <slot />
 </div>

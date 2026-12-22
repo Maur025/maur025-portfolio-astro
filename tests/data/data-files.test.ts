@@ -10,7 +10,7 @@ vi.mock("astro:content", async () => {
 });
 vi.mock("astro/loaders", () => ({ file: () => ({}), glob: () => ({}) }));
 
-import type { z } from "astro/zod";
+import { z } from "astro/zod";
 import { collections } from "../../src/content.config";
 
 function readJson(name: string): Record<string, unknown>[] {
@@ -26,7 +26,13 @@ const dataFiles = [
 
 describe.each(dataFiles)("src/data/%s.json", (name) => {
   const entries = readJson(name);
-  const schema = collections[name].schema as z.ZodType;
+  // Schemas that use image() are functions: call them with a string stub.
+  const definition = collections[name].schema as unknown;
+  const schema = (
+    typeof definition === "function"
+      ? definition({ image: () => z.string() })
+      : definition
+  ) as z.ZodType;
 
   it("has at least one entry", () => {
     expect(entries.length).toBeGreaterThan(0);
@@ -47,7 +53,30 @@ describe.each(dataFiles)("src/data/%s.json", (name) => {
   );
 });
 
+describe("database skills", () => {
+  it("lists PostgreSQL, MongoDB and Redis, off the home shelf", () => {
+    const databases = readJson("skills").filter(
+      (skill) => skill.category === "database",
+    );
+    expect(databases.map((skill) => skill.name)).toEqual([
+      "PostgreSQL",
+      "MongoDB",
+      "Redis",
+    ]);
+    expect(databases.every((skill) => skill.onShelf === false)).toBe(true);
+  });
+});
+
 describe("skills references", () => {
+  it("every experience stack entry points to an existing skill", () => {
+    const skillIds = new Set(readJson("skills").map((skill) => skill.id));
+    for (const entry of readJson("experience")) {
+      for (const skillId of (entry.stack ?? []) as string[]) {
+        expect(skillIds.has(skillId), `${entry.id}: ${skillId}`).toBe(true);
+      }
+    }
+  });
+
   it("every project stack entry points to an existing skill", () => {
     const skillIds = new Set(readJson("skills").map((skill) => skill.id));
     for (const lang of ["es", "en"]) {

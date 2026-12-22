@@ -6,36 +6,81 @@ interface Props {
   monogram: string;
   /** Spine height in px (books have different heights). */
   height?: number;
+  /** When set, the spine is smaller below `md` and takes this height in px. */
+  compactHeight?: number;
   /** Selected spine rises and gets a cyan outline. */
   selected?: boolean;
-  /** Renders a link when set; a static (non-interactive) spine otherwise. */
+  /** Cover shade, so a shelf does not read as one flat block. */
+  shade?: "primary" | "muted";
+  /** Renders a link when set. */
   href?: string;
+  /**
+   * Renders a toggle button when set (and `href` is not). A script selects it
+   * by changing `aria-pressed`. Without `href` or `skillId` the spine is static.
+   */
+  skillId?: string;
 }
 
-const { name, monogram, height = 200, selected = false, href } = Astro.props;
+const {
+  name,
+  monogram,
+  height = 200,
+  compactHeight,
+  selected = false,
+  href,
+  skillId,
+  shade = "primary",
+} = Astro.props;
 
-const Tag = href ? "a" : "div";
+const isButton = !href && skillId !== undefined;
+const Tag = href ? "a" : isButton ? "button" : "div";
+
+const compact = compactHeight !== undefined;
 
 const classes = [
-  "flex w-15.5 shrink-0 flex-col items-center gap-3 rounded-t-md rounded-b-xs bg-primary pt-3 text-text shadow-[inset_-6px_0_0_rgba(0,0,0,0.18)] transition-transform",
-  selected
-    ? "-translate-y-2.5 outline-2 outline-offset-3 outline-interactive"
-    : href && "hover:-translate-y-1",
+  "flex w-15.5 shrink-0 flex-col items-center gap-3 rounded-t-md rounded-b-xs pt-3 text-text shadow-[inset_-6px_0_0_rgba(0,0,0,0.18)] transition-transform",
+  "h-(--spine-height)",
+  shade === "primary" ? "bg-primary" : "bg-paper-accent",
+  compact &&
+    "max-md:h-(--spine-compact-height) max-md:w-11.5 max-md:gap-2 max-md:pt-2",
+  // Buttons are styled by attribute, so a script only has to toggle it
+  isButton &&
+    "cursor-pointer aria-pressed:-translate-y-2.5 aria-pressed:outline-2 aria-pressed:outline-offset-3 aria-pressed:outline-interactive aria-[pressed=false]:hover:-translate-y-1",
+  !isButton &&
+    (selected
+      ? "-translate-y-2.5 outline-2 outline-offset-3 outline-interactive"
+      : href && "hover:-translate-y-1"),
 ];
 ---
 
 <Tag
   href={href}
-  role={href ? undefined : "img"}
+  type={isButton ? "button" : undefined}
+  role={href || isButton ? undefined : "img"}
   class:list={classes}
-  style={`height: ${height}px`}
+  style={{
+    "--spine-height": `${height}px`,
+    "--spine-compact-height": compact ? `${compactHeight}px` : undefined,
+  }}
   aria-label={name}
   aria-current={href && selected ? "true" : undefined}
+  aria-pressed={isButton ? (selected ? "true" : "false") : undefined}
+  data-skill-id={isButton ? skillId : undefined}
 >
-  <span class="flex size-9.5 items-center justify-center rounded-full bg-bg font-mono text-mono font-semibold text-interactive">
+  <span
+    class:list={[
+      "flex size-9.5 items-center justify-center rounded-full bg-bg font-mono text-mono font-semibold text-interactive",
+      compact && "max-md:size-7.5 max-md:text-[0.6875rem]",
+    ]}
+  >
     {monogram}
   </span>
-  <span class="rotate-180 font-display text-body font-bold [writing-mode:vertical-rl]">
+  <span
+    class:list={[
+      "rotate-180 font-display text-body font-bold [writing-mode:vertical-rl]",
+      compact && "max-md:text-[0.8125rem]",
+    ]}
+  >
     {name}
   </span>
 </Tag>

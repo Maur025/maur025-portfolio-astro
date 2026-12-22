@@ -1,0 +1,54 @@
+---
+// Detail sheet of one skill, looking like an open book.
+import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
+import type { Skill } from "../../../lib/skills";
+
+interface Props {
+  skill: Skill;
+  hidden?: boolean;
+}
+
+const { skill, hidden = false } = Astro.props;
+const { name, logo, category, summary, level, since } = skill.data;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<article
+  class="flex overflow-hidden rounded-md bg-paper text-paper-text shadow-[0_22px_48px_rgba(0,0,0,0.4)]"
+  data-skill-card={skill.id}
+  hidden={hidden}
+>
+  <div class="w-4.5 shrink-0 bg-primary"></div>
+  <div class="min-w-0 flex-1 px-7 pt-7 pb-8">
+    <div class="mb-4 flex items-center gap-3.5 max-lg:pr-8">
+      <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-paper-text font-mono font-semibold text-interactive">
+        {logo}
+      </span>
+      <div class="min-w-0">
+        <h2 class="font-display text-[1.75rem] leading-[1.1] font-bold">
+          {name}
+        </h2>
+        <p class="font-mono text-mono-sm text-paper-accent">
+          {t(`skills.category.${category}`)}
+        </p>
+      </div>
+    </div>
+    <p class="mb-5">{summary[lang]}</p>
+    {(level || since) && (
+      <ul class="flex flex-wrap gap-2 font-mono text-mono-sm">
+        {level && (
+          <li class="rounded-full border border-paper-accent px-3 py-1">
+            {t(`skills.level.${level}`)}
+          </li>
+        )}
+        {since && (
+          <li class="rounded-full border border-paper-accent px-3 py-1">
+            {t("skills.card.since")} {since}
+          </li>
+        )}
+      </ul>
+    )}
+  </div>
+</article>

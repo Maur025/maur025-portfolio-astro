@@ -1,109 +1,78 @@
 ---
-import { getCollection, getEntry } from "astro:content";
+import Arrow from "../ui/Arrow.astro";
+import CharacterSheet from "../ui/CharacterSheet.astro";
 import Sheet from "../ui/Sheet.astro";
-import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import {
+  getAboutPath,
+  getLangFromUrl,
+  useTranslations,
+} from "../../i18n/utils";
+import { getCertifications, getExperience } from "../../lib/about";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const profile = await getEntry("profile", "profile");
-const { name, sheet } = profile!.data;
-const experience = await getCollection("experience");
-const certifications = await getCollection("certifications");
+const SUMMARY_LIMIT = 2;
 
-const sheetFields = [
-  { label: t("about.class"), value: sheet.class[lang] },
-  { label: t("about.base"), value: sheet.base[lang] },
-  {
-    label: t("about.languages"),
-    value: sheet.languages.map((language) => language[lang]).join(" · "),
-  },
-  { label: t("about.mode"), value: sheet.mode[lang] },
-];
+const experience = await getExperience(SUMMARY_LIMIT);
+const certifications = await getCertifications(SUMMARY_LIMIT);
 ---
 
 <section
   id="sobre-mi"
-  class="mx-auto flex max-w-300 scroll-mt-4 flex-col gap-16 px-8 py-24"
+  class="mx-auto flex max-w-300 scroll-mt-4 flex-col gap-16 px-5 py-10 md:px-8 md:py-24"
 >
-  <div class="flex flex-wrap items-center gap-12">
-    <Sheet class="flex min-w-0 flex-[1_1_420px] flex-wrap gap-6">
-      <div class="flex h-42 w-35 items-center justify-center rounded-sm border-2 border-paper-text bg-paper-text/10 text-mono-sm text-paper-accent">
-        {t("about.photo")}
-      </div>
-      <div class="min-w-0 flex-[1_1_200px]">
-        <p class="mb-1 font-mono text-mono-sm text-paper-accent">
-          {t("about.sheet")}
-        </p>
-        <p class="mb-3 font-display text-[1.625rem] leading-[1.1] font-bold">
-          {name}
-        </p>
-        <dl class="grid grid-cols-2 gap-x-4 gap-y-1.5 font-mono text-mono">
-          {sheetFields.map((field) => (
-            <>
-              <dt>{field.label}</dt>
-              <dd class="font-bold">{field.value}</dd>
-            </>
-          ))}
-        </dl>
-        <ul class="mt-4 flex flex-col gap-2">
-          {sheet.stats.map((stat) => (
-            <li>
-              <div class="flex justify-between font-mono text-mono-sm">
-                <span>{stat.label[lang]}</span>
-                <span>{stat.value}</span>
-              </div>
-              <div
-                class="h-2 rounded-full bg-paper-text/15"
-                role="presentation"
-              >
-                <div
-                  class="h-full rounded-full bg-paper-accent"
-                  style={`width: ${stat.value}%`}
-                />
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Sheet>
+  <div class="flex flex-wrap items-center gap-6 md:gap-12">
+    <CharacterSheet variant="summary" class="min-w-0 flex-[1_1_420px]" />
     <div class="min-w-0 flex-[1_1_380px]">
-      <p class="mb-2 font-mono text-mono-sm text-warm">{t("about.label")}</p>
-      <h2 class="mb-4 font-display text-h2 leading-[1.1]">
+      <h2 class="mb-4 hidden font-display text-h2 leading-[1.1] font-medium md:block">
         {t("about.title")}
       </h2>
-      <p class="text-text-muted">{t("about.intro")}</p>
+      <p class="mb-4 hidden text-text-muted md:block">{t("about.intro")}</p>
+      <a
+        href={getAboutPath(lang)}
+        class="inline-flex min-h-11 items-center gap-1.5 font-semibold"
+      >
+        {t("about.viewMore")}
+        <Arrow />
+      </a>
     </div>
   </div>
-  <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-10">
-    <Sheet label={t("about.experience")} tilt="right">
-      <ul class="mt-3 flex flex-col gap-4">
-        {experience.map(({ data }) => (
-          <li>
-            <p class="font-display text-h3 leading-tight font-bold">
-              {data.company}
-            </p>
-            <p class="font-mono text-mono-sm text-paper-accent">
-              {data.role[lang]} · {data.period}
-            </p>
-            <p>{data.summary[lang]}</p>
-          </li>
-        ))}
-      </ul>
-    </Sheet>
-    <Sheet label={t("about.certifications")} tilt="left">
-      <ul class="mt-3 flex flex-col gap-4">
-        {certifications.map(({ data }) => (
-          <li>
-            <p class="font-display text-h3 leading-tight font-bold">
-              {data.title[lang]}
-            </p>
-            <p class="font-mono text-mono-sm text-paper-accent">
-              {data.issuer} · {data.year}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </Sheet>
-  </div>
+  {(experience.length > 0 || certifications.length > 0) && (
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-start gap-10 max-md:hidden">
+      {experience.length > 0 && (
+        <Sheet label={t("about.experience")} tilt="right">
+          <ul class="mt-3 flex flex-col gap-4">
+            {experience.map(({ data }) => (
+              <li>
+                <p class="font-display text-h3 leading-tight font-bold">
+                  {data.company}
+                </p>
+                <p class="font-mono text-mono-sm text-paper-accent">
+                  {data.role[lang]} · {data.period}
+                </p>
+                <p>{data.summary[lang]}</p>
+              </li>
+            ))}
+          </ul>
+        </Sheet>
+      )}
+      {certifications.length > 0 && (
+        <Sheet label={t("about.certifications")} tilt="left">
+          <ul class="mt-3 flex flex-col gap-4">
+            {certifications.map(({ data }) => (
+              <li>
+                <p class="font-display text-h3 leading-tight font-bold">
+                  {data.title[lang]}
+                </p>
+                <p class="font-mono text-mono-sm text-paper-accent">
+                  {data.issuer} · {data.year}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Sheet>
+      )}
+    </div>
+  )}
 </section>
