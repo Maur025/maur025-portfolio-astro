@@ -17,8 +17,8 @@ const pageCategories: SkillCategory[] = [
   "database",
 ];
 
-/** Shelves of the compact version on the home page. */
-const homeCategories: SkillCategory[] = ["language", "framework", "tool"];
+/** The home page keeps a single shelf, to be read at a glance. */
+const homeCategories: SkillCategory[] = ["language"];
 
 /**
  * One shelf per category, skipping the empty ones. Skills keep the order of
@@ -41,7 +41,7 @@ export async function getSkillShelves(): Promise<SkillShelf[]> {
   return groupByCategory(await getCollection("skills"), pageCategories);
 }
 
-/** Only `onShelf` skills of the home categories. */
+/** Only `onShelf` skills of the home category. */
 export async function getHomeShelves(): Promise<SkillShelf[]> {
   const skills = await getCollection("skills");
   return groupByCategory(
