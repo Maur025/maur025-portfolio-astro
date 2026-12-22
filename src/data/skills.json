@@ -17,7 +17,7 @@
     "category": "language",
     "onShelf": true,
     "summary": {
-      "es": "Superconjunto de JavaScript que añade tipado estático opcional y objetos basados en clases. Javascript es el segundo lenguaje de programación que aprendí.",
+      "es": "Superconjunto de JavaScript que añade tipado estático opcional y objetos basados en clases. JavaScript es el segundo lenguaje de programación que aprendí.",
       "en": "Superset of JavaScript that adds optional static typing and class-based objects. JavaScript is the second programming language I learned."
     }
   },
@@ -191,7 +191,7 @@
 
   {
     "id": "skill-07",
-    "name": "Junit",
+    "name": "JUnit",
     "logo": "J",
     "category": "test",
     "onShelf": true,

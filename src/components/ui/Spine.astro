@@ -10,6 +10,8 @@ interface Props {
   compactHeight?: number;
   /** Selected spine rises and gets a cyan outline. */
   selected?: boolean;
+  /** Cover shade, so a shelf does not read as one flat block. */
+  shade?: "primary" | "muted";
   /** Renders a link when set. */
   href?: string;
   /**
@@ -27,6 +29,7 @@ const {
   selected = false,
   href,
   skillId,
+  shade = "primary",
 } = Astro.props;
 
 const isButton = !href && skillId !== undefined;
@@ -35,8 +38,9 @@ const Tag = href ? "a" : isButton ? "button" : "div";
 const compact = compactHeight !== undefined;
 
 const classes = [
-  "flex w-15.5 shrink-0 flex-col items-center gap-3 rounded-t-md rounded-b-xs bg-primary pt-3 text-text shadow-[inset_-6px_0_0_rgba(0,0,0,0.18)] transition-transform",
+  "flex w-15.5 shrink-0 flex-col items-center gap-3 rounded-t-md rounded-b-xs pt-3 text-text shadow-[inset_-6px_0_0_rgba(0,0,0,0.18)] transition-transform",
   "h-(--spine-height)",
+  shade === "primary" ? "bg-primary" : "bg-paper-accent",
   compact &&
     "max-md:h-(--spine-compact-height) max-md:w-11.5 max-md:gap-2 max-md:pt-2",
   // Buttons are styled by attribute, so a script only has to toggle it

@@ -30,6 +30,13 @@ const {
 
 // Books of different heights, repeated in order
 const spineHeights = [200, 180, 220, 190];
+const spineShades = [
+  "primary",
+  "muted",
+  "primary",
+  "primary",
+  "muted",
+] as const;
 const compactSpineHeights = [160, 172, 150, 165, 158, 148];
 ---
 
@@ -52,6 +59,7 @@ const compactSpineHeights = [160, 172, 150, 165, 158, 148];
         <Spine
           name={skill.data.name}
           monogram={skill.data.logo}
+          shade={spineShades[index % spineShades.length]}
           height={spineHeights[index % spineHeights.length]}
           compactHeight={
             compact

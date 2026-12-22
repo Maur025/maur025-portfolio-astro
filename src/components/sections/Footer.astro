@@ -18,9 +18,7 @@ const currentYear = new Date().getFullYear();
       </p>
       <a
         href={`mailto:${contact.email}`}
-        class="inline-flex min-h-11 items-center text-text-muted hover:text-text"
-        target="_blank"
-        rel="noopener"
+        class="inline-flex min-h-11 items-center underline underline-offset-4"
       >
         {contact.email}
       </a>
@@ -32,7 +30,7 @@ const currentYear = new Date().getFullYear();
       <Button variant="secondary" href={contact.linkedin} class="max-md:flex-1">
         LinkedIn
       </Button>
-      <Button disabled class="max-md:hidden">
+      <Button variant="secondary" disabled class="max-md:hidden">
         {t("footer.cv")}
       </Button>
     </div>

@@ -37,7 +37,7 @@ const t = useTranslations(lang);
     </div>
     <p class="mb-5">{summary[lang]}</p>
     {(level || since) && (
-      <ul class="mb-5 flex flex-wrap gap-2 font-mono text-mono-sm">
+      <ul class="flex flex-wrap gap-2 font-mono text-mono-sm">
         {level && (
           <li class="rounded-full border border-paper-accent px-3 py-1">
             {t(`skills.level.${level}`)}
@@ -50,8 +50,5 @@ const t = useTranslations(lang);
         )}
       </ul>
     )}
-    <p class="border-t-[1.5px] border-dashed border-text-muted pt-3 font-mono text-mono-sm text-paper-accent">
-      {t("skills.card.page")}
-    </p>
   </div>
 </article>

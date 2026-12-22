@@ -8,8 +8,9 @@ colors:
   surface: "#2a2150"
   surface-bar: "#221a44"
   border: "#3d3270"
+  border-control: "#7063b0"
   wood: "#4a3d85"
-  primary: "#7c5cff"
+  primary: "#6c4ae6"
   warm: "#ffb547"
   interactive: "#3dd9c5"
   interactive-hover: "#8ef0e3"
@@ -144,7 +145,7 @@ Una noche índigo en capas, con una luz cálida y un único color de interacció
 
 ### Primary
 
-- **Lomo violeta** (`primary`): los libros del estante, el lomo del libro abierto, nodos destacados de arquitectura y puntos de la línea de tiempo. Sobre `bg` da cerca de 4,1:1, así que sirve para superficies y UI, no para texto pequeño.
+- **Lomo violeta** (`primary`): los libros del estante, el lomo del libro abierto, nodos destacados de arquitectura y puntos de la línea de tiempo. Sobre `bg` da cerca de 3,2:1, así que sirve para superficies y UI, no para texto pequeño; el texto claro sobre él supera 4,5:1.
 
 ### Secondary
 
@@ -152,14 +153,15 @@ Una noche índigo en capas, con una luz cálida y un único color de interacció
 
 ### Tertiary
 
-- **Ámbar de lámpara** (`warm`): etiquetas de sección, el rol en el hero, categoría en la barra de la ventana, periodos, numeración de decisiones y borde superior de métricas.
+- **Ámbar de lámpara** (`warm`): el rol en el hero, categoría en la barra de la ventana, periodos y valores de métricas.
 
 ### Neutral
 
 - **Noche índigo** (`bg`): fondo de la página, chips y círculos de monograma.
 - **Noche de estante** (`bg-alt`) y **Noche profunda** (`bg-deep`): sección alterna del estante; marco del póster y del diagrama.
 - **Pared** (`surface`) y **Barra de ventana** (`surface-bar`): paneles, tarjetas y barra de título.
-- **Canto** (`border`): todos los bordes y divisores.
+- **Canto** (`border`): bordes de contenedores y divisores.
+- **Canto de control** (`border-control`): bordes de botones y controles (3:1).
 - **Madera** (`wood`): la tabla del estante.
 - **Luz de luna** (`text`) y **Penumbra** (`text-muted`): texto principal y secundario.
 - **Papel de escritorio** (`paper`), **Tinta** (`paper-text`) y **Tinta violeta** (`paper-accent`): las hojas y el libro abierto.
@@ -191,6 +193,8 @@ Los colores `scene-*` y `plant*` son solo de la ilustración de la habitación.
 - **Label** (400, 0.875rem y 0.75rem, 1.5): etiquetas, chips, barras de ventana, migas y pie.
 
 ### Named Rules
+
+**The Sin Antetítulo Rule.** Ningún título lleva encima una etiqueta, número de sección ni categoría; los datos van debajo.
 
 **The Mono Etiqueta Rule.** La monoespaciada es para etiquetas y datos cortos. Nunca para párrafos.
 
@@ -232,7 +236,7 @@ Sólidos, amables y fáciles de tocar.
 
 - **Shape:** esquinas de 12px, altura mínima de 48px, padding 14px 22px, Inter 600 a 1rem. Iconos SVG de trazo de 2px.
 - **Primary:** fondo `interactive`, texto `bg`; al pasar el cursor, `interactive-hover`.
-- **Secondary:** borde `border` de 1.5px, texto `text`; el borde pasa a `interactive`.
+- **Secondary:** borde `border-control` de 1.5px, texto `text`; el borde pasa a `interactive`.
 - **Outline:** borde y texto `interactive`; el texto pasa a `interactive-hover`.
 - **Focus:** anillo de 2px `interactive` con separación de 3px, común a todo lo clicable.
 - **Disabled:** opacidad 50% y cursor `not-allowed`, sin hover.
@@ -254,7 +258,7 @@ Barra sin fondo propio con borde inferior. Usuario en mono 600, enlaces en `text
 
 ### Spine (libro del estante)
 
-Lomo violeta de 62px de ancho (46px compacto) y altura variable, con monograma en círculo y nombre vertical. Al pasar el cursor sube 4px; seleccionado sube 10px y lleva contorno cian. Los monogramas son provisionales hasta tener los SVG.
+Lomo violeta (alterna `primary` y `paper-accent`) de 62px de ancho (46px compacto) y altura variable, con monograma en círculo y nombre vertical. Al pasar el cursor sube 4px; seleccionado sube 10px y lleva contorno cian. Los monogramas son provisionales hasta tener los SVG.
 
 ### Ficha de personaje (signature)
 

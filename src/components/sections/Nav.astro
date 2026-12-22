@@ -45,7 +45,7 @@ const languageOptions = supportedLangs.map((optionLang) => ({
 const otherLanguages = languageOptions.filter((option) => !option.isCurrent);
 
 const mobileControl =
-  "inline-flex h-11 min-w-11 items-center justify-center rounded-[10px] border border-border text-text";
+  "inline-flex h-11 min-w-11 items-center justify-center rounded-[10px] border border-border-control text-text";
 ---
 
 <header class="border-b border-border">
@@ -123,7 +123,7 @@ const mobileControl =
       <div
         role="group"
         aria-label={t("nav.language")}
-        class="flex overflow-hidden rounded-lg border border-border font-mono text-mono-sm"
+        class="flex overflow-hidden rounded-lg border border-border-control font-mono text-mono-sm"
       >
         {languageOptions.map((option) => (
           <a
@@ -179,6 +179,13 @@ const mobileControl =
     };
 
     toggle.addEventListener("click", () => setOpen(!isOpen()));
+
+    document.addEventListener("click", (event) => {
+      const target = event.target as Node;
+      if (isOpen() && !menu.contains(target) && !toggle.contains(target)) {
+        setOpen(false);
+      }
+    });
 
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape" || !isOpen()) return;

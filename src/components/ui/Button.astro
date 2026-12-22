@@ -8,14 +8,19 @@ interface Props {
   class?: string;
 }
 
-const { variant = "primary", href, disabled = false, class: extraClasses } = Astro.props;
+const {
+  variant = "primary",
+  href,
+  disabled = false,
+  class: extraClasses,
+} = Astro.props;
 
 const baseClasses =
   "inline-flex min-h-12 items-center justify-center rounded-xl px-5.5 py-3.5 font-body text-body font-semibold transition-colors";
 
 const variantClasses = {
   primary: "bg-interactive text-bg",
-  secondary: "border-[1.5px] border-border bg-transparent text-text",
+  secondary: "border-[1.5px] border-border-control bg-transparent text-text",
   outline: "border-[1.5px] border-interactive bg-transparent text-interactive",
 };
 
@@ -24,6 +29,8 @@ const enabledClasses = {
   secondary: "hover:border-interactive",
   outline: "hover:text-interactive-hover",
 };
+
+const isExternal = href?.startsWith("http");
 
 const classes = [
   baseClasses,
@@ -34,7 +41,12 @@ const classes = [
 ---
 
 {href && !disabled ? (
-  <a href={href} class:list={classes} target="_blank" rel="noopener">
+  <a
+    href={href}
+    class:list={classes}
+    target={isExternal ? "_blank" : undefined}
+    rel={isExternal ? "noopener" : undefined}
+  >
     <slot />
   </a>
 ) : (

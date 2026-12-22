@@ -21,12 +21,9 @@ const firstSkillId = skills[0]?.id;
   description={t("skills.page.description")}
 >
   <Nav />
-  <main class="mx-auto max-w-300 px-8 pt-12 pb-24">
+  <main id="contenido" tabindex="-1" class="mx-auto max-w-300 px-8 pt-12 pb-24">
     <div class="mb-12">
-      <p class="mb-2 font-mono text-mono-sm text-warm">
-        {t("skills.page.label")}
-      </p>
-      <h1 class="mb-3 font-display text-h2 leading-[1.1]">
+      <h1 class="mb-3 font-display text-h2 leading-[1.1] font-medium">
         {t("skills.page.title")}
       </h1>
       <p class="max-w-155 text-text-muted">{t("skills.page.intro")}</p>
@@ -61,7 +58,18 @@ const firstSkillId = skills[0]?.id;
           aria-label={t("skills.card.close")}
           data-skill-close
         >
-          <span aria-hidden="true">×</span>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
         </button>
       </aside>
     </div>

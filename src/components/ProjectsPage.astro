@@ -17,9 +17,9 @@ const projects = await getProjects(lang);
   description={t("projects.list.description")}
 >
   <Nav />
-  <main class="mx-auto max-w-300 px-8 pt-12 pb-24">
+  <main id="contenido" tabindex="-1" class="mx-auto max-w-300 px-8 pt-12 pb-24">
     <div class="mb-8">
-      <h1 class="mb-3 font-display text-h2 leading-[1.1]">
+      <h1 class="mb-3 font-display text-h2 leading-[1.1] font-medium">
         {t("projects.list.title")}
       </h1>
       <p class="max-w-170 text-text-muted">{t("projects.list.description")}</p>

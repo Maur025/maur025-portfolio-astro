@@ -1,4 +1,5 @@
 ---
+import Arrow from "../ui/Arrow.astro";
 import ProjectCard from "../ui/ProjectCard.astro";
 import {
   getLangFromUrl,
@@ -22,16 +23,15 @@ const featuredProjects = (await getFeaturedProjects(lang)).slice(
   class="mx-auto max-w-300 scroll-mt-4 px-5 pb-10 md:px-8 md:pb-24"
 >
   <div class="mb-4.5 flex flex-wrap items-end justify-between gap-x-4 gap-y-1 md:mb-8 md:gap-y-4">
-    <div>
-      <p class="mb-1.5 font-mono text-mono-sm text-warm md:mb-2">
-        {t("projects.label")}
-      </p>
-      <h2 class="font-display text-[1.75rem] leading-[1.1] md:text-h2">
-        {t("projects.title")}
-      </h2>
-    </div>
-    <a href={getProjectsPath(lang)} class="py-2.5 font-semibold">
-      {t("projects.viewAll")} →
+    <h2 class="font-display text-[1.75rem] leading-[1.1] md:text-h2 font-medium">
+      {t("projects.title")}
+    </h2>
+    <a
+      href={getProjectsPath(lang)}
+      class="inline-flex min-h-11 items-center gap-1.5 font-semibold"
+    >
+      {t("projects.viewAll")}
+      <Arrow />
     </a>
   </div>
   <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4 md:gap-6">

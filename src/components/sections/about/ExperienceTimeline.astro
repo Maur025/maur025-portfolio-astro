@@ -17,7 +17,7 @@ const jobs = await Promise.all(
 
 {jobs.length > 0 && (
   <section class="mt-24">
-    <h2 class="mb-8 font-display text-h2 leading-[1.1]">
+    <h2 class="mb-8 font-display text-h2 leading-[1.1] font-medium">
       {t("about.page.experience")}
     </h2>
     <ol class="flex flex-col gap-6 border-l-2 border-border pl-7">
@@ -32,8 +32,7 @@ const jobs = await Promise.all(
           />
           <div class="flex flex-wrap gap-x-8 gap-y-3 rounded-[14px] border border-border bg-surface px-6 py-5.5">
             <div class="min-w-0 flex-[1_1_200px]">
-              <p class="font-mono text-mono-sm text-warm">{job.period}</p>
-              <h3 class="mt-1 font-display text-h3 leading-tight font-bold">
+              <h3 class="font-display text-h3 leading-tight font-bold">
                 {job.role[lang]}
               </h3>
               <p class="text-text-muted">
@@ -41,6 +40,7 @@ const jobs = await Promise.all(
                   .filter(Boolean)
                   .join(" · ")}
               </p>
+              <p class="mt-1 font-mono text-mono-sm text-warm">{job.period}</p>
             </div>
             <div class="min-w-0 flex-[2_1_360px]">
               {job.highlights.length > 0 ? (

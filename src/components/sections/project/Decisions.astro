@@ -12,24 +12,14 @@ const { id, title, decisions } = Astro.props;
 
 <section id={id} class="scroll-mt-4">
   <h2 class="mb-5 font-display text-[2rem] leading-tight font-bold">{title}</h2>
-  <ol class="flex flex-col gap-4">
-    {decisions.map((decision, index) => (
-      <li class="flex gap-4.5 rounded-[14px] border border-border bg-surface px-5.5 py-5">
-        <span
-          aria-hidden="true"
-          class="flex size-9 flex-none items-center justify-center rounded-[10px] bg-bg font-mono font-semibold text-warm"
-        >
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        <div class="min-w-0">
-          <h3 class="text-lg font-semibold">{decision.title}</h3>
-          {decision.description && (
-            <p class="mt-1.5 text-[0.9375rem] text-text-muted">
-              {decision.description}
-            </p>
-          )}
-        </div>
+  <ul class="divide-y divide-border border-y border-border">
+    {decisions.map((decision) => (
+      <li class="py-5">
+        <h3 class="text-lg font-semibold">{decision.title}</h3>
+        {decision.description && (
+          <p class="mt-1.5 text-text-muted">{decision.description}</p>
+        )}
       </li>
     ))}
-  </ol>
+  </ul>
 </section>

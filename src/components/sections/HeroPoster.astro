@@ -13,6 +13,20 @@ const { label } = Astro.props;
   aria-label={label}
   class="block h-auto w-full"
 >
+  <defs>
+    <radialGradient id="lamp-light">
+      <stop
+        offset="0"
+        style="stop-color: var(--color-warm)"
+        stop-opacity="0.45"
+      ></stop>
+      <stop
+        offset="1"
+        style="stop-color: var(--color-warm)"
+        stop-opacity="0"
+      ></stop>
+    </radialGradient>
+  </defs>
   <polygon
     class="fill-bg-deep stroke-border"
     points="40,380 300,470 300,492 40,402"
@@ -111,7 +125,7 @@ const { label } = Astro.props;
     class="fill-interactive opacity-85"
     points="393.6,242.4 424.8,258 424.8,226 393.6,210.4"
   />
-  <circle class="fill-warm opacity-25" cx="440" cy="236" r="70" />
+  <circle fill="url(#lamp-light)" cx="440" cy="240" r="105"></circle>
   <line
     class="stroke-text"
     x1="440.4"
