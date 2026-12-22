@@ -1,53 +1,22 @@
 ---
-title: "[Proyecto 1]"
-summary: "[Resumen breve del proyecto]"
-category: case-study
+title: "Inbus App"
+summary: "Aplicación web para administrar los recursos de una empresa (ERP), incluye las funcionalidades de compras, ventas, inventarios, proveedores, etc."
+category: work
 stack:
-  - skill-01
-  - skill-03
-cover: ../../../assets/placeholder-cover.svg
-repo: https://example.com/repo
-demo: https://example.com/demo
+  - skill-15
+  - skill-26
+cover: ../../../assets/images/projects/inbus-app/banner.webp
 featured: true
 order: 1
-year: 2026
-role: "[Rol en el proyecto]"
-duration: "[X meses]"
-team: "[Solo / N personas]"
-decisions:
-  - title: "[Decisión de arquitectura]"
-    description: "[Qué opciones había, cuál elegiste y qué sacrificaste.]"
-  - title: "[Decisión de datos o persistencia]"
-    description: "[Qué opciones había, cuál elegiste y qué sacrificaste.]"
-  - title: "[Decisión de pruebas o despliegue]"
-    description: "[Qué opciones había, cuál elegiste y qué sacrificaste.]"
-architecture:
-  nodes:
-    - name: "[Cliente]"
-      tech: "[web]"
-    - name: "[API]"
-      tech: "[framework]"
-      highlight: true
-    - name: "[Servicio]"
-      tech: "[dom]"
-      highlight: true
-    - name: "[Base de datos]"
-      tech: "[db]"
-  caption: "[Diagrama provisional: reemplazar por la arquitectura real.]"
-metrics:
-  - value: "[métrica]"
-    label: "[qué mide]"
-  - value: "[métrica]"
-    label: "[qué mide]"
-  - value: "[métrica]"
-    label: "[qué mide]"
-learnings: "[Qué aprendiste y qué harías distinto la próxima vez.]"
+year: 2021
+role: "Frontend developer"
+team: "3 personas"
 ---
 
 ## El problema
 
-[Contexto: qué pasaba antes, quién tenía el problema y por qué importaba.]
+Aplicación de propósito general para administrar los recursos de una empresa, para simplificar problemas como la gestión de inventarios, compras y ventas, donde los problemas mas comunes son la falta de control, perdida de información, duplicación de datos y la falta de reportes que permitan tomar decisiones.
 
 ## Alcance
 
-[Qué incluye el proyecto y qué quedó fuera.]
+El proyecto incluye autenticación de usuarios, gestión de inventarios, compras y ventas, reportes. También incluye interacción en tiempo real. No incluye notificaciones, integración con otros sistemas, ni soporte para múltiples idiomas.
