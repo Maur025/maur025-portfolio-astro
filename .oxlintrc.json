@@ -4,5 +4,5 @@
   "categories": {
     "correctness": "error"
   },
-  "ignorePatterns": ["dist", ".astro", "references", "node_modules"]
+  "ignorePatterns": ["dist", ".astro", "references", "node_modules", ".claude"]
 }

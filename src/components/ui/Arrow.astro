@@ -1,0 +1,23 @@
+---
+// Inline arrow for text links, so no link depends on a Unicode glyph.
+interface Props {
+  direction?: "left" | "right";
+}
+
+const { direction = "right" } = Astro.props;
+---
+
+<svg
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  class:list={["inline-block shrink-0", direction === "left" && "rotate-180"]}
+>
+  <path d="M5 12h14m-6-6l6 6-6 6"></path>
+</svg>

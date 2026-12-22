@@ -4,7 +4,7 @@
   /* Colors: named by function, not by hue */
   --color-bg: #1a1430;
   --color-surface: #2a2150;
-  --color-primary: #7c5cff;
+  --color-primary: #6c4ae6;
   --color-warm: #ffb547;
   --color-interactive: #3dd9c5;
   --color-text: #ede9fe;
@@ -12,6 +12,8 @@
 
   /* Supporting colors used by the design */
   --color-border: #3d3270;
+  /* Borders of controls: 3:1 against the page, unlike decorative ones */
+  --color-border-control: #7063b0;
   --color-surface-bar: #221a44;
   --color-bg-alt: #150f29;
   --color-bg-deep: #120e22;
@@ -51,6 +53,28 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: dark;
+    scrollbar-color: var(--color-wood) transparent;
+  }
+
+  ::selection {
+    background: var(--color-warm);
+    color: var(--color-bg);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
   a {
     color: var(--color-interactive);
   }

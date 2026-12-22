@@ -21,19 +21,18 @@ const { about } = profile!.data;
   description={t("about.page.description")}
 >
   <Nav />
-  <main class="mx-auto max-w-300 px-8 pt-12 pb-24">
+  <main id="contenido" tabindex="-1" class="mx-auto max-w-300 px-8 pt-12 pb-24">
     <div class="flex flex-wrap items-center gap-14">
       <CharacterSheet variant="full" class="min-w-0 flex-[1_1_460px]" />
       <div class="min-w-0 flex-[1_1_400px]">
-        <p class="mb-2 font-mono text-mono-sm text-warm">
-          {t("about.page.label")}
-        </p>
-        <h2 class="mb-4 font-display text-h2 leading-[1.1]">
+        <h2 class="mb-4 font-display text-h2 leading-[1.1] font-medium">
           {about.title[lang]}
         </h2>
         <p class="mb-4 text-text-muted">{about.intro[lang]}</p>
         <p class="mb-8 text-text-muted">{about.goals[lang]}</p>
-        <Button disabled>{t("footer.cv")}</Button>
+        <Button variant="secondary" disabled>
+          {t("footer.cv")}
+        </Button>
       </div>
     </div>
     <ExperienceTimeline />

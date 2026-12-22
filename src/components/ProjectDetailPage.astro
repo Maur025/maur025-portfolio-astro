@@ -90,7 +90,7 @@ const hasSidebar = hasFacts || showToc;
 <!-- Shared by /proyectos/[slug] and /en/projects/[slug] -->
 <BaseLayout title={`${title} · Mauro Moya`} description={summary}>
   <Nav />
-  <main>
+  <main id="contenido" tabindex="-1">
     <article class="mx-auto max-w-300 px-8 pt-12 pb-24 wrap-break-word">
       <nav aria-label={t("project.breadcrumb")}>
         <ol class="mb-6 flex flex-wrap gap-x-2 font-mono text-mono text-text-muted">
@@ -108,14 +108,14 @@ const hasSidebar = hasFacts || showToc;
 
       <header class="mb-10 flex flex-wrap items-end gap-10">
         <div class="min-w-0 flex-[999_1_35rem]">
+          <h1 class="mb-3 font-display text-h2 font-bold md:text-[3.5rem] md:leading-[1.05] md:tracking-[-0.02em]">
+            {title}
+          </h1>
           <p class="mb-3 font-mono text-mono text-warm">
             {[t(`projects.category.${category}`), year]
               .filter(Boolean)
               .join(" · ")}
           </p>
-          <h1 class="mb-4 font-display text-h2 md:text-[3.5rem] md:leading-[1.05] md:tracking-[-0.02em]">
-            {title}
-          </h1>
           <p class="max-w-170 text-xl text-text-muted">{summary}</p>
         </div>
         {(demo || repo) && (

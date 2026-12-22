@@ -21,16 +21,13 @@ export const ui = {
     "nav.openMenu": "Abrir menú",
     "nav.closeMenu": "Cerrar menú",
     "nav.cv": "CV",
+    "nav.skip": "Saltar al contenido",
 
-    "hero.explore3d": "Explorar en 3D",
+    "hero.contact": "Escríbeme",
     "hero.downloadCv": "Descargar CV",
-    "hero.roomTitle": "Hay una habitación en 3D",
-    "hero.roomNotice":
-      "Funciona mejor en computadora. En el celular puede ir lenta y gastar batería.",
     "hero.posterLabel":
       "Ilustración de la habitación: escritorio con laptop y lámpara, ventana con luna, estante con libros",
 
-    "projects.label": "01 / proyectos",
     "projects.title": "Proyectos destacados",
     "projects.screenshot": "Captura del proyecto",
     "projects.viewAll": "Ver todos los proyectos",
@@ -62,7 +59,6 @@ export const ui = {
     "projects.category.case-study": "Caso de estudio",
     "projects.category.course": "Curso",
 
-    "skills.label": "02 / habilidades",
     "skills.title": "Biblioteca de tecnologías",
     "skills.description":
       "Tecnologías que he aprendido y utilizado en proyectos. Cada libro representa una tecnología.",
@@ -74,8 +70,7 @@ export const ui = {
     "skills.level.basic": "Básico",
     "skills.level.intermediate": "Medio",
     "skills.level.advanced": "Avanzado",
-    "skills.viewMore": "Ver más →",
-    "skills.page.label": "habilidades",
+    "skills.viewMore": "Ver todas las habilidades",
     "skills.page.title": "Biblioteca de tecnologías",
     "skills.page.metaTitle": "Habilidades · Mauro Moya",
     "skills.page.description":
@@ -83,15 +78,12 @@ export const ui = {
     "skills.page.intro":
       "Elige un libro para abrirlo. Cada libro representa una tecnología que he aprendido o utilizado.",
     "skills.card.since": "Desde",
-    "skills.card.page": "pág. 1",
     "skills.card.close": "Cerrar",
 
-    "about.label": "03 / sobre mí",
     "about.title": "Información general",
     "about.intro":
       "Soy un profesional al que le apasiona el desarrollo de software, me gusta participar en proyectos poco convencionales, en un entorno donde se pueda aprender y desarrollarse profesionalmente. Estoy interesado en aprender sobre nuevas tecnologías y metodologías de desarrollo.",
     "about.photo": "[Foto]",
-    "about.page.label": "sobre mí",
     "about.page.metaTitle": "Sobre mí · Mauro Moya",
     "about.page.description":
       "Ficha, experiencia, certificados y menciones de Mauro Moya, desarrollador de software.",
@@ -99,11 +91,8 @@ export const ui = {
     "about.page.certifications": "Certificados y menciones",
     "about.kind.certificate": "certificado",
     "about.kind.award": "mención",
-    "about.credential": "Ver credencial →",
+    "about.credential": "Ver credencial",
     "about.viewMore": "Ver más sobre mí",
-    "about.sheet": "PERFIL",
-    "about.sheetHeader": "PERFIL",
-    "about.sheetNumber": "N.º 001",
     "about.class": "Clase",
     "about.base": "Base",
     "about.languages": "Idiomas",
@@ -111,7 +100,7 @@ export const ui = {
     "about.experience": "EXPERIENCIA",
     "about.certifications": "CERTIFICADOS",
 
-    "footer.title": "¿Te gustaría conversar? contáctame",
+    "footer.title": "¿Te gustaría conversar? Contáctame",
     "footer.cv": "Descargar CV (PDF)",
     "footer.madeWith": "hecho con Astro",
   },
@@ -128,16 +117,13 @@ export const ui = {
     "nav.openMenu": "Open menu",
     "nav.closeMenu": "Close menu",
     "nav.cv": "CV",
+    "nav.skip": "Skip to content",
 
-    "hero.explore3d": "Explore in 3D",
+    "hero.contact": "Email me",
     "hero.downloadCv": "Download CV",
-    "hero.roomTitle": "There is a 3D room",
-    "hero.roomNotice":
-      "It works best on a computer. On a phone it may be slow and drain the battery.",
     "hero.posterLabel":
       "Illustration of the room: desk with laptop and lamp, window with moon, shelf with books",
 
-    "projects.label": "01 / projects",
     "projects.title": "Featured projects",
     "projects.screenshot": "Project screenshot",
     "projects.viewAll": "View all projects",
@@ -169,7 +155,6 @@ export const ui = {
     "projects.category.case-study": "Case study",
     "projects.category.course": "Course",
 
-    "skills.label": "02 / skills",
     "skills.title": "Technology library",
     "skills.description":
       "Technologies I've learned and used in projects. Each book represents a technology.",
@@ -181,8 +166,7 @@ export const ui = {
     "skills.level.basic": "Basic",
     "skills.level.intermediate": "Intermediate",
     "skills.level.advanced": "Advanced",
-    "skills.viewMore": "View more →",
-    "skills.page.label": "skills",
+    "skills.viewMore": "View all skills",
     "skills.page.title": "Technology library",
     "skills.page.metaTitle": "Skills · Mauro Moya",
     "skills.page.description":
@@ -190,15 +174,12 @@ export const ui = {
     "skills.page.intro":
       "Pick a book to open it. Each book represents a technology I've learned or used.",
     "skills.card.since": "Since",
-    "skills.card.page": "p. 1",
     "skills.card.close": "Close",
 
-    "about.label": "03 / about me",
     "about.title": "General information",
     "about.intro":
       "I'm a professional passionate about software development. I enjoy taking part in unconventional projects, in an environment where I can learn and grow professionally. I'm interested in learning about new technologies and development methodologies.",
     "about.photo": "[Photo]",
-    "about.page.label": "about me",
     "about.page.metaTitle": "About me · Mauro Moya",
     "about.page.description":
       "Character sheet, experience, certificates and awards of Mauro Moya, software developer.",
@@ -206,11 +187,8 @@ export const ui = {
     "about.page.certifications": "Certificates and awards",
     "about.kind.certificate": "certificate",
     "about.kind.award": "award",
-    "about.credential": "View credential →",
+    "about.credential": "View credential",
     "about.viewMore": "More about me",
-    "about.sheet": "PROFILE",
-    "about.sheetHeader": "PROFILE",
-    "about.sheetNumber": "No. 001",
     "about.class": "Class",
     "about.base": "Base",
     "about.languages": "Languages",
