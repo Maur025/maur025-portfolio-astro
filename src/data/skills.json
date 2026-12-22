@@ -22,40 +22,6 @@
     }
   },
   {
-    "id": "skill-11",
-    "name": "Python",
-    "logo": "PY",
-    "category": "language",
-    "onShelf": true,
-    "summary": {
-      "es": "Lenguaje de programación de alto nivel, interpretado y de propósito general.",
-      "en": "High-level, interpreted, general-purpose programming language."
-    }
-  },
-  {
-    "id": "skill-12",
-    "name": "Rust",
-    "logo": "R",
-    "category": "language",
-    "onShelf": true,
-    "summary": {
-      "es": "Lenguaje de programación de sistemas con un enfoque en la seguridad, el rendimiento y la concurrencia.",
-      "en": "Systems programming language with a focus on safety, performance, and concurrency."
-    }
-  },
-  {
-    "id": "skill-14",
-    "name": "SQL",
-    "logo": "SQ",
-    "category": "language",
-    "onShelf": true,
-    "summary": {
-      "es": "Lenguaje de consulta estructurado utilizado para gestionar y manipular bases de datos relacionales.",
-      "en": "Structured Query Language used to manage and manipulate relational databases."
-    }
-  },
-
-  {
     "id": "skill-03",
     "name": "Spring Boot",
     "logo": "SB",
@@ -78,6 +44,94 @@
     }
   },
   {
+    "id": "skill-05",
+    "name": "Docker",
+    "logo": "D",
+    "category": "tool",
+    "onShelf": true,
+    "summary": {
+      "es": "Herramienta de software que permite crear, probar y desplegar aplicaciones rápidamente mediante contenedores.",
+      "en": "Software tool that allows you to create, test, and deploy applications quickly using containers."
+    }
+  },
+  {
+    "id": "skill-06",
+    "name": "Git",
+    "logo": "G",
+    "category": "tool",
+    "onShelf": true,
+    "summary": {
+      "es": "Sistema de control de versiones distribuido que permite rastrear cambios en el código y colaborar en proyectos de desarrollo.",
+      "en": "Distributed version control system that allows you to track changes in the code and collaborate on development projects."
+    }
+  },
+  {
+    "id": "skill-07",
+    "name": "JUnit",
+    "logo": "J",
+    "category": "test",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de pruebas unitarias para el lenguaje de programación Java, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
+      "en": "Unit testing framework for the Java programming language, which allows you to write and run automated tests to ensure the quality of the code."
+    }
+  },
+  {
+    "id": "skill-08",
+    "name": "Vitest",
+    "logo": "Vi",
+    "category": "test",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de pruebas unitarias para JavaScript y TypeScript, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
+      "en": "Unit testing framework for JavaScript and TypeScript, which allows you to write and run automated tests to ensure the quality of the code."
+    }
+  },
+  {
+    "id": "skill-09",
+    "name": "Jest",
+    "logo": "J",
+    "category": "test",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de pruebas unitarias para JavaScript y TypeScript, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
+      "en": "Unit testing framework for JavaScript and TypeScript, which allows you to write and run automated tests to ensure the quality of the code."
+    }
+  },
+  {
+    "id": "skill-10",
+    "name": "Playwright",
+    "logo": "P",
+    "category": "test",
+    "onShelf": true,
+    "summary": {
+      "es": "Framework de pruebas end-to-end para JavaScript y TypeScript, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
+      "en": "End-to-end testing framework for JavaScript and TypeScript, which allows you to write and run automated tests to ensure the quality of the code."
+    }
+  },
+  {
+    "id": "skill-11",
+    "name": "Python",
+    "logo": "PY",
+    "category": "language",
+    "onShelf": true,
+    "summary": {
+      "es": "Lenguaje de programación de alto nivel, interpretado y de propósito general.",
+      "en": "High-level, interpreted, general-purpose programming language."
+    }
+  },
+  {
+    "id": "skill-12",
+    "name": "Rust",
+    "logo": "R",
+    "category": "language",
+    "onShelf": true,
+    "summary": {
+      "es": "Lenguaje de programación de sistemas con un enfoque en la seguridad, el rendimiento y la concurrencia.",
+      "en": "Systems programming language with a focus on safety, performance, and concurrency."
+    }
+  },
+  {
     "id": "skill-13",
     "name": "NestJS",
     "logo": "NE",
@@ -86,6 +140,17 @@
     "summary": {
       "es": "Framework de desarrollo de aplicaciones Node.js basado en TypeScript, que permite crear aplicaciones escalables y mantenibles con facilidad.",
       "en": "Node.js application development framework based on TypeScript, which allows you to create scalable and maintainable applications easily."
+    }
+  },
+  {
+    "id": "skill-14",
+    "name": "SQL",
+    "logo": "SQ",
+    "category": "language",
+    "onShelf": true,
+    "summary": {
+      "es": "Lenguaje de consulta estructurado utilizado para gestionar y manipular bases de datos relacionales.",
+      "en": "Structured Query Language used to manage and manipulate relational databases."
     }
   },
   {
@@ -132,29 +197,6 @@
       "en": "Web application development framework that allows you to create static and dynamic websites with a modern user experience."
     }
   },
-
-  {
-    "id": "skill-05",
-    "name": "Docker",
-    "logo": "D",
-    "category": "tool",
-    "onShelf": true,
-    "summary": {
-      "es": "Herramienta de software que permite crear, probar y desplegar aplicaciones rápidamente mediante contenedores.",
-      "en": "Software tool that allows you to create, test, and deploy applications quickly using containers."
-    }
-  },
-  {
-    "id": "skill-06",
-    "name": "Git",
-    "logo": "G",
-    "category": "tool",
-    "onShelf": true,
-    "summary": {
-      "es": "Sistema de control de versiones distribuido que permite rastrear cambios en el código y colaborar en proyectos de desarrollo.",
-      "en": "Distributed version control system that allows you to track changes in the code and collaborate on development projects."
-    }
-  },
   {
     "id": "skill-19",
     "name": "GitHub Actions",
@@ -188,52 +230,6 @@
       "en": "API testing tool that allows you to create and run tests in a simple and efficient way."
     }
   },
-
-  {
-    "id": "skill-07",
-    "name": "JUnit",
-    "logo": "J",
-    "category": "test",
-    "onShelf": true,
-    "summary": {
-      "es": "Framework de pruebas unitarias para el lenguaje de programación Java, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
-      "en": "Unit testing framework for the Java programming language, which allows you to write and run automated tests to ensure the quality of the code."
-    }
-  },
-  {
-    "id": "skill-08",
-    "name": "Vitest",
-    "logo": "Vi",
-    "category": "test",
-    "onShelf": true,
-    "summary": {
-      "es": "Framework de pruebas unitarias para JavaScript y TypeScript, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
-      "en": "Unit testing framework for JavaScript and TypeScript, which allows you to write and run automated tests to ensure the quality of the code."
-    }
-  },
-  {
-    "id": "skill-09",
-    "name": "Jest",
-    "logo": "J",
-    "category": "test",
-    "onShelf": true,
-    "summary": {
-      "es": "Framework de pruebas unitarias para JavaScript y TypeScript, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
-      "en": "Unit testing framework for JavaScript and TypeScript, which allows you to write and run automated tests to ensure the quality of the code."
-    }
-  },
-  {
-    "id": "skill-10",
-    "name": "Playwright",
-    "logo": "P",
-    "category": "test",
-    "onShelf": true,
-    "summary": {
-      "es": "Framework de pruebas end-to-end para JavaScript y TypeScript, que permite escribir y ejecutar pruebas automatizadas para asegurar la calidad del código.",
-      "en": "End-to-end testing framework for JavaScript and TypeScript, which allows you to write and run automated tests to ensure the quality of the code."
-    }
-  },
-
   {
     "id": "skill-22",
     "name": "PostgreSQL",
@@ -265,6 +261,61 @@
     "summary": {
       "es": "Almacén de datos en memoria de tipo clave-valor, usado como base de datos, caché y broker de mensajes.",
       "en": "In-memory key-value data store used as a database, cache and message broker."
+    }
+  },
+  {
+    "id": "skill-25",
+    "name": "Django",
+    "logo": "D",
+    "category": "framework",
+    "onShelf": false,
+    "summary": {
+      "es": "Framework de desarrollo web de alto nivel para Python, que permite crear aplicaciones web de forma rápida y eficiente.",
+      "en": "High-level web development framework for Python, which allows you to create web applications quickly and efficiently."
+    }
+  },
+  {
+    "id": "skill-26",
+    "name": "JavaScript",
+    "logo": "JS",
+    "category": "language",
+    "onShelf": false,
+    "summary": {
+      "es": "Lenguaje de programación interpretado, dialecto del estándar ECMAScript, que se utiliza principalmente para crear contenido dinámico en páginas web.",
+      "en": "Interpreted programming language, a dialect of the ECMAScript standard, primarily used to create dynamic content in web pages."
+    }
+  },
+  {
+    "id": "skill-27",
+    "name": "React Native",
+    "logo": "RN",
+    "category": "framework",
+    "onShelf": false,
+    "summary": {
+      "es": "Framework de desarrollo de aplicaciones móviles usando React, que permite crear aplicaciones nativas para iOS y Android con una sola base de código.",
+      "en": "Mobile application development framework using React, which allows you to create native applications for iOS and Android with a single codebase."
+    }
+  },
+  {
+    "id": "skill-28",
+    "name": "Kotlin",
+    "logo": "KT",
+    "category": "language",
+    "onShelf": true,
+    "summary": {
+      "es": "Lenguaje de programación moderno y seguro, desarrollado por JetBrains, que se puede usar para desarrollar aplicaciones Android y también para el desarrollo web y de servidores.",
+      "en": "Modern and safe programming language developed by JetBrains, which can be used to develop Android applications and also for web and server development."
+    }
+  },
+  {
+    "id": "skill-29",
+    "name": "Jira",
+    "logo": "J",
+    "category": "tool",
+    "onShelf": true,
+    "summary": {
+      "es": "Herramienta de gestión de proyectos y seguimiento de tareas, utilizada para planificar, organizar y gestionar el trabajo en equipo.",
+      "en": "Project management and task tracking tool, used to plan, organize and manage work in a team."
     }
   }
 ]
