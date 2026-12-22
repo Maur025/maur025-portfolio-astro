@@ -1,22 +1,72 @@
-## Development
+# AGENTS.md
 
-When starting the dev server, use background mode:
+This file provides guidance to AI agents on how to interact with this repository. It is not a specification for humans.
 
+## Commands
+
+The package manager is pnpm. `astro ...` means `pnpm astro ...`.
+
+```sh
+pnpm dev            # localhost:4321 (agents use --background, see below)
+pnpm build          # static output in dist/
+pnpm preview
+pnpm lint           # oxlint (lint:fix to apply)
+pnpm check          # astro check (types)
+pnpm test           # vitest run (test:watch for watch mode)
+pnpm format         # prettier --write . (format:check is not part of CI)
 ```
-astro dev --background
+
+Agents start the dev server in background mode (`pnpm dev --background`) and manage it with `astro dev stop`, `astro dev status` and `astro dev logs`.
+
+Single test file or single case:
+
+```sh
+pnpm test tests/lib/projects.test.ts
+pnpm test -t "rejects an unknown category"
 ```
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+CI (`.github/workflows/ci.yml`, Node 26) runs lint → check → test → build. Work goes to `develop`; a push to `main` deploys `dist/` to Cloudflare (`wrangler.jsonc`).
 
-## Documentation
+## Architecture
 
-Full documentation: https://docs.astro.build
+Static Astro 7 site, Tailwind v4, no UI framework and no CMS. Client JS is limited to small inline `<script>`s (mobile menu in `Nav.astro`, skill card in `SkillsPage.astro`). The 3D room described in the README is planned, not implemented; neither are the CV PDFs nor the 404 page.
 
-Consult these guides before working on related tasks:
+### One component per page, two thin routes
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+Spanish is the default (no prefix), English lives under `/en/`. Each file in `src/pages/` only renders a shared component from `src/components/` (`HomePage`, `ProjectsPage`, ...); `[slug].astro` also does `getStaticPaths` for its language. Components receive no `lang` prop: they derive it with `getLangFromUrl(Astro.url)`.
+
+URL segments are translated (`/sobre-mi` ↔ `/en/about`, `/proyectos` ↔ `/en/projects`, `/habilidades` ↔ `/en/skills`). The mapping lives in `src/i18n/utils.ts`, which drives the language switcher and `hreflang` links. A new section needs its segment there, a path helper, and a page file in both `pages/` and `pages/en/`. Never hardcode internal paths; use those helpers.
+
+### Three places for text
+
+- UI strings: `src/i18n/ui.ts`, same keys in `es` and `en`.
+- Short data strings: `{ es, en }` objects inside `src/data/*.json`, read with `[lang]`.
+- Long content: `src/content/projects/<lang>/<slug>.md`, one file per language with the same name. `_plantilla.md` documents every field.
+
+### Content collections
+
+Schemas are in `src/content.config.ts`; pages query through `src/lib/` rather than calling `getCollection` with their own ordering.
+
+- The build fails if a project is missing in one language, or if `featured` differs between translations (`src/lib/projects.ts`).
+- Order in the JSON files is meaningful: experience and skills are shown as written.
+- `stack` entries reference ids in `skills.json`; `onShelf` controls what the home shelf shows.
+- Optional fields that are absent must leave no trace in the page.
+
+### Tests
+
+Vitest runs in plain Node, without the Astro runtime: tests mock `astro:content`, `astro/loaders` and `astro:i18n` with `vi.mock`. They cover `lib/`, `i18n/`, the schemas and the integrity of `src/data/`; there are no component tests.
+
+## Conventions
+
+- Code and comments in English; site content in Spanish and English; specs and docs in Spanish.
+- Colors and fonts only through the `@theme` tokens in `src/styles/global.css`; no raw hex in components. Component `<style>` only when Tailwind cannot express it, with a comment saying why.
+- Do not invent facts about the owner (metrics, achievements, clients, certificates). Missing data stays as a visible placeholder.
+- Accessibility floor: 4.5:1 text contrast, controls at least 44px, visible focus, `prefers-reduced-motion`, content usable without JavaScript.
+- Folders are created when needed; no empty scaffolding.
+
+## Reference documents
+
+- `PRODUCT.md`: audience, positioning (backend first) and constraints.
+- `DESIGN.md`: design system and named rules; read it before UI work.
+- `specs/NN-*.md`: one spec per feature, implemented on a `spec-NN-slug` branch (`specs/.spec-config.yml`).
+- `references/`: planning notes and the approved design mockups. Read only; excluded from type check, lint and build.
