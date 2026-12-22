@@ -48,20 +48,18 @@ describe("getSkillShelves", () => {
 });
 
 describe("getHomeShelves", () => {
-  it("returns only onShelf skills of the three home categories", async () => {
+  it("returns only the onShelf languages", async () => {
     expect(summaryOf(await getHomeShelves())).toEqual([
       ["language", ["lang-b"]],
-      ["framework", ["framework"]],
-      ["tool", ["tool"]],
     ]);
   });
 
-  it("skips a home category with no onShelf skills", async () => {
+  it("returns no shelf without onShelf languages", async () => {
     getCollectionMock.mockResolvedValue([
       fakeSkill("lang", "language", false),
       fakeSkill("tool", "tool"),
     ]);
 
-    expect(summaryOf(await getHomeShelves())).toEqual([["tool", ["tool"]]]);
+    expect(await getHomeShelves()).toEqual([]);
   });
 });

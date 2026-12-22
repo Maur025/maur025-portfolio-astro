@@ -33,21 +33,14 @@ const skillHref = (skill: Skill) => `${skillsPath}?skill=${skill.id}`;
         <Arrow />
       </a>
     </div>
-    <div class="flex min-w-0 flex-[1_1_560px] flex-col gap-8">
+    <div class="min-w-0 flex-[1_1_560px]">
       {shelves.map((shelf) => (
-        <div
-          class:list={[
-            "min-w-0",
-            shelf.category !== "language" && "max-md:hidden",
-          ]}
-        >
-          <Shelf
-            title={t(`skills.category.${shelf.category}`)}
-            skills={shelf.skills}
-            hrefFor={skillHref}
-            compact
-          />
-        </div>
+        <Shelf
+          title={t(`skills.category.${shelf.category}`)}
+          skills={shelf.skills}
+          hrefFor={skillHref}
+          compact
+        />
       ))}
     </div>
     <a
