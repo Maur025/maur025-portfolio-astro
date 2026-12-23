@@ -264,6 +264,10 @@ Lomo violeta (alterna `primary` y `paper-accent`) de 62px de ancho (46px compact
 
 Una hoja con foto de borde `paper-text`, nombre, campos tipo ficha y barras de stats de 8px en `paper-accent`. Tiene versión resumida (home) y completa (sobre mí). Es la pieza más «de juego» de la web.
 
+### Hoja de certificado que se abre
+
+En "Sobre mí", una hoja con el título cortado lleva una flecha `paper-accent` en la esquina inferior derecha; toda la hoja es clicable. Al abrirse crece hacia abajo por encima de las vecinas, sin mover la rejilla, y la flecha gira hacia arriba (sin animación con `prefers-reduced-motion`). Solo hay una abierta; se cierra al tocarla otra vez, al tocar fuera, con Esc o al cambiar el ancho. El anillo de foco rodea la hoja completa. Las hojas cuyo título cabe no tienen flecha ni responden. Sin JavaScript los títulos se muestran completos.
+
 ### Libro abierto (signature)
 
 Panel de papel con lomo violeta de 18px. En escritorio queda fijo junto a los estantes; en móvil entra como panel inferior de hasta 55dvh con botón de cierre.

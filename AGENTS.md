@@ -29,7 +29,7 @@ CI (`.github/workflows/ci.yml`, Node 26) runs lint → check → test → build.
 
 ## Architecture
 
-Static Astro 7 site, Tailwind v4, no UI framework and no CMS. Client JS is limited to small inline `<script>`s (mobile menu in `Nav.astro`, skill card in `SkillsPage.astro`). The 3D room described in the README is planned, not implemented; neither are the CV PDFs nor the 404 page.
+Static Astro 7 site, Tailwind v4, no UI framework and no CMS. Client JS is limited to small inline `<script>`s (mobile menu in `Nav.astro`, skill card in `SkillsPage.astro`, certificate sheets in `sections/about/Certifications.astro`). The 3D room described in the README is planned, not implemented; neither are the CV PDFs nor the 404 page.
 
 ### One component per page, two thin routes
 
