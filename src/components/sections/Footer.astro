@@ -1,6 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import BrandIcon from "../ui/BrandIcon.astro";
 import Button from "../ui/Button.astro";
 
 const lang = getLangFromUrl(Astro.url);
@@ -25,9 +26,11 @@ const currentYear = new Date().getFullYear();
     </div>
     <div class="flex w-full gap-2.5 md:w-auto md:flex-wrap md:gap-3">
       <Button variant="secondary" href={contact.github} class="max-md:flex-1">
+        <BrandIcon name="github" class="mr-2" />
         GitHub
       </Button>
       <Button variant="secondary" href={contact.linkedin} class="max-md:flex-1">
+        <BrandIcon name="linkedin" class="mr-2" />
         LinkedIn
       </Button>
       <Button variant="secondary" disabled class="max-md:hidden">

@@ -3,6 +3,7 @@
     "id": "skill-01",
     "name": "Java",
     "logo": "J",
+    "icon": "openjdk",
     "category": "language",
     "onShelf": true,
     "summary": {
@@ -14,6 +15,7 @@
     "id": "skill-02",
     "name": "TypeScript",
     "logo": "TS",
+    "icon": "typescript",
     "category": "language",
     "onShelf": true,
     "summary": {
@@ -25,6 +27,7 @@
     "id": "skill-03",
     "name": "Spring Boot",
     "logo": "SB",
+    "icon": "springboot",
     "category": "framework",
     "onShelf": true,
     "summary": {
@@ -36,6 +39,7 @@
     "id": "skill-04",
     "name": "Express.js",
     "logo": "EX",
+    "icon": "express",
     "category": "framework",
     "onShelf": true,
     "summary": {
@@ -47,6 +51,7 @@
     "id": "skill-05",
     "name": "Docker",
     "logo": "D",
+    "icon": "docker",
     "category": "tool",
     "onShelf": true,
     "summary": {
@@ -58,6 +63,7 @@
     "id": "skill-06",
     "name": "Git",
     "logo": "G",
+    "icon": "git",
     "category": "tool",
     "onShelf": true,
     "summary": {
@@ -69,6 +75,7 @@
     "id": "skill-07",
     "name": "JUnit",
     "logo": "J",
+    "icon": "junit5",
     "category": "test",
     "onShelf": true,
     "summary": {
@@ -80,6 +87,7 @@
     "id": "skill-08",
     "name": "Vitest",
     "logo": "Vi",
+    "icon": "vitest",
     "category": "test",
     "onShelf": true,
     "summary": {
@@ -91,6 +99,7 @@
     "id": "skill-09",
     "name": "Jest",
     "logo": "J",
+    "icon": "jest",
     "category": "test",
     "onShelf": true,
     "summary": {
@@ -102,6 +111,7 @@
     "id": "skill-10",
     "name": "Playwright",
     "logo": "P",
+    "icon": "playwright",
     "category": "test",
     "onShelf": true,
     "summary": {
@@ -113,6 +123,7 @@
     "id": "skill-11",
     "name": "Python",
     "logo": "PY",
+    "icon": "python",
     "category": "language",
     "onShelf": true,
     "summary": {
@@ -124,6 +135,7 @@
     "id": "skill-12",
     "name": "Rust",
     "logo": "R",
+    "icon": "rust",
     "category": "language",
     "onShelf": true,
     "summary": {
@@ -135,6 +147,7 @@
     "id": "skill-13",
     "name": "NestJS",
     "logo": "NE",
+    "icon": "nestjs",
     "category": "framework",
     "onShelf": true,
     "summary": {
@@ -157,6 +170,7 @@
     "id": "skill-15",
     "name": "React",
     "logo": "RE",
+    "icon": "react",
     "category": "framework",
     "onShelf": true,
     "summary": {
@@ -168,6 +182,7 @@
     "id": "skill-16",
     "name": "Angular",
     "logo": "AN",
+    "icon": "angular",
     "category": "framework",
     "onShelf": true,
     "summary": {
@@ -179,6 +194,7 @@
     "id": "skill-17",
     "name": "Next.js",
     "logo": "N",
+    "icon": "nextdotjs",
     "category": "framework",
     "onShelf": true,
     "summary": {
@@ -190,6 +206,7 @@
     "id": "skill-18",
     "name": "Astro",
     "logo": "A",
+    "icon": "astro",
     "category": "framework",
     "onShelf": true,
     "summary": {
@@ -201,6 +218,7 @@
     "id": "skill-19",
     "name": "GitHub Actions",
     "logo": "G",
+    "icon": "githubactions",
     "category": "tool",
     "onShelf": true,
     "summary": {
@@ -212,6 +230,7 @@
     "id": "skill-20",
     "name": "Claude Code",
     "logo": "C",
+    "icon": "claudecode",
     "category": "tool",
     "onShelf": true,
     "summary": {
@@ -223,6 +242,7 @@
     "id": "skill-21",
     "name": "Postman",
     "logo": "P",
+    "icon": "postman",
     "category": "tool",
     "onShelf": true,
     "summary": {
@@ -234,6 +254,7 @@
     "id": "skill-22",
     "name": "PostgreSQL",
     "logo": "PG",
+    "icon": "postgresql",
     "category": "database",
     "onShelf": false,
     "summary": {
@@ -245,6 +266,7 @@
     "id": "skill-23",
     "name": "MongoDB",
     "logo": "MG",
+    "icon": "mongodb",
     "category": "database",
     "onShelf": false,
     "summary": {
@@ -256,6 +278,7 @@
     "id": "skill-24",
     "name": "Redis",
     "logo": "RD",
+    "icon": "redis",
     "category": "database",
     "onShelf": false,
     "summary": {
@@ -267,6 +290,7 @@
     "id": "skill-25",
     "name": "Django",
     "logo": "D",
+    "icon": "django",
     "category": "framework",
     "onShelf": false,
     "summary": {
@@ -278,6 +302,7 @@
     "id": "skill-26",
     "name": "JavaScript",
     "logo": "JS",
+    "icon": "javascript",
     "category": "language",
     "onShelf": false,
     "summary": {
@@ -289,6 +314,7 @@
     "id": "skill-27",
     "name": "React Native",
     "logo": "RN",
+    "icon": "react",
     "category": "framework",
     "onShelf": false,
     "summary": {
@@ -300,6 +326,7 @@
     "id": "skill-28",
     "name": "Kotlin",
     "logo": "KT",
+    "icon": "kotlin",
     "category": "language",
     "onShelf": true,
     "summary": {
@@ -311,6 +338,7 @@
     "id": "skill-29",
     "name": "Jira",
     "logo": "J",
+    "icon": "jira",
     "category": "tool",
     "onShelf": true,
     "summary": {

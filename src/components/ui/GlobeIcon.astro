@@ -1,0 +1,24 @@
+---
+// Marks the language switcher. A globe, not flags: flags stand for countries.
+interface Props {
+  class?: string;
+}
+
+const { class: extraClasses } = Astro.props;
+---
+
+<svg
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  class:list={["shrink-0", extraClasses]}
+>
+  <circle cx="12" cy="12" r="9"></circle>
+  <path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"></path>
+</svg>

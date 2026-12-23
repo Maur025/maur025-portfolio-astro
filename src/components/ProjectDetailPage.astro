@@ -8,6 +8,7 @@ import Architecture from "./sections/project/Architecture.astro";
 import Decisions from "./sections/project/Decisions.astro";
 import Outcome from "./sections/project/Outcome.astro";
 import ProjectPager from "./sections/project/ProjectPager.astro";
+import BrandIcon from "./ui/BrandIcon.astro";
 import Button from "./ui/Button.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
@@ -123,6 +124,9 @@ const hasSidebar = hasFacts || showToc;
             {demo && <Button href={demo}>{t("project.demo")}</Button>}
             {repo && (
               <Button href={repo} variant="secondary">
+                {new URL(repo).hostname === "github.com" && (
+                  <BrandIcon name="github" class="mr-2" />
+                )}
                 {t("project.repo")}
               </Button>
             )}

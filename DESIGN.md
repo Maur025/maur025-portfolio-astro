@@ -234,7 +234,7 @@ Objetos del cuarto con comportamiento de interfaz convencional.
 
 Sólidos, amables y fáciles de tocar.
 
-- **Shape:** esquinas de 12px, altura mínima de 48px, padding 14px 22px, Inter 600 a 1rem. Iconos SVG de trazo de 2px.
+- **Shape:** esquinas de 12px, altura mínima de 48px, padding 14px 22px, Inter 600 a 1rem. Iconos SVG de trazo de 2px; las marcas (GitHub, LinkedIn) usan su icono relleno de Simple Icons, en el color del texto.
 - **Primary:** fondo `interactive`, texto `bg`; al pasar el cursor, `interactive-hover`.
 - **Secondary:** borde `border-control` de 1.5px, texto `text`; el borde pasa a `interactive`.
 - **Outline:** borde y texto `interactive`; el texto pasa a `interactive-hover`.
@@ -258,7 +258,7 @@ Barra sin fondo propio con borde inferior. Usuario en mono 600, enlaces en `text
 
 ### Spine (libro del estante)
 
-Lomo violeta (alterna `primary` y `paper-accent`) de 62px de ancho (46px compacto) y altura variable, con monograma en círculo y nombre vertical. Al pasar el cursor sube 4px; seleccionado sube 10px y lleva contorno cian. Los monogramas son provisionales hasta tener los SVG.
+Lomo violeta (alterna `primary` y `paper-accent`) de 62px de ancho (46px compacto) y altura variable, con logo en círculo y nombre vertical. Al pasar el cursor sube 4px; seleccionado sube 10px y lleva contorno cian. El logo es de Simple Icons, monocromo en el color del texto del círculo; si la skill no tiene icono, se muestra su monograma.
 
 ### Ficha de personaje (signature)
 
