@@ -17,7 +17,10 @@ const tilts = ["left", "right", "none"] as const;
     <h2 class="mb-4.5 md:mb-8 font-display text-[1.75rem] leading-[1.1] md:text-h2 font-medium">
       {t("about.page.certifications")}
     </h2>
-    <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-3.5 md:auto-rows-fr md:gap-5">
+    <ul
+      data-cert-list
+      class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-3.5 md:auto-rows-fr md:gap-5"
+    >
       {certifications.map(({ id, data }, index) => (
         <li class="flex">
           <Sheet
@@ -26,6 +29,7 @@ const tilts = ["left", "right", "none"] as const;
           >
             <!-- Clamped to even out the sheets; without scripting the title can't be opened, so it shows whole -->
             <h3
+              data-cert-title
               id={`cert-${id}`}
               class="mb-1.5 font-display text-h3 leading-tight font-bold [@media(scripting:enabled)]:line-clamp-2 max-md:text-lg text-wrap"
             >
@@ -46,6 +50,7 @@ const tilts = ["left", "right", "none"] as const;
             )}
             <!-- Not positioned on purpose: its ::after must stretch over the whole sheet -->
             <button
+              data-cert-toggle
               type="button"
               aria-expanded="false"
               aria-labelledby={`cert-${id}`}
@@ -62,3 +67,31 @@ const tilts = ["left", "right", "none"] as const;
     </ul>
   </section>
 )}
+
+<script>
+  const list = document.querySelector<HTMLUListElement>("[data-cert-list]");
+
+  if (list) {
+    // Only the sheets whose clamped title hides text get a button
+    const markClamped = () => {
+      for (const sheet of list.children) {
+        const title = sheet.querySelector<HTMLElement>("[data-cert-title]")!;
+        const toggle =
+          sheet.querySelector<HTMLButtonElement>("[data-cert-toggle]")!;
+        // 1px of slack: some fonts overflow the line box by a rounding error
+        toggle.hidden = title.scrollHeight <= title.clientHeight + 1;
+      }
+    };
+
+    // Height changes are ignored: mobile browsers resize while scrolling
+    let width = 0;
+    new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width === width) return;
+      width = entry.contentRect.width;
+      markClamped();
+    }).observe(list);
+
+    // The web font is wider or narrower than the fallback used on first paint
+    document.fonts.ready.then(markClamped);
+  }
+</script>
