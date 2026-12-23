@@ -17,15 +17,19 @@ const projects = await getProjects(lang);
   description={t("projects.list.description")}
 >
   <Nav />
-  <main id="contenido" tabindex="-1" class="mx-auto max-w-300 px-8 pt-12 pb-24">
-    <div class="mb-8">
-      <h1 class="mb-3 font-display text-h2 leading-[1.1] font-medium">
+  <main
+    id="contenido"
+    tabindex="-1"
+    class="mx-auto max-w-300 px-5 pt-8 pb-10 md:px-8 md:pt-12 md:pb-24"
+  >
+    <div class="mb-4.5 md:mb-8">
+      <h1 class="mb-3 font-display text-[1.75rem] leading-[1.1] md:text-h2 font-medium">
         {t("projects.list.title")}
       </h1>
       <p class="max-w-170 text-text-muted">{t("projects.list.description")}</p>
     </div>
     {projects.length > 0 ? (
-      <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-6">
+      <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-4 md:gap-6">
         {projects.map((project) => (
           <li class="flex">
             <ProjectCard project={project} headingLevel="h2" />

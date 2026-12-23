@@ -187,7 +187,7 @@ Los colores `scene-*` y `plant*` son solo de la ilustración de la habitación.
 ### Hierarchy
 
 - **Display** (700, 3rem, 1.05, -0.02em; 2.5rem en móvil): nombre en el hero. El título de un proyecto llega a 3.5rem desde `md`.
-- **Headline** (500, 2.5rem, 1.1; 1.75rem en el home móvil): títulos de sección y de página. Dentro de un proyecto baja a 2rem en 700.
+- **Headline** (500, 2.5rem, 1.1; 1.75rem en móvil, salvo en el detalle de proyecto): títulos de sección y de página. Dentro de un proyecto baja a 2rem en 700.
 - **Title** (700, 1.375rem, 1.3): empresas, certificados y puestos. En las tarjetas de proyecto se ve en 500.
 - **Body** (400, 1rem, 1.6): texto de lectura; 1.125rem en la frase del hero. La medida se limita a unos 620 a 760px.
 - **Label** (400, 0.875rem y 0.75rem, 1.5): etiquetas, chips, barras de ventana, migas y pie.
@@ -202,9 +202,9 @@ Los colores `scene-*` y `plant*` son solo de la ilustración de la habitación.
 
 Contenedor centrado de 1200px con margen lateral de 20px en móvil y 32px desde `md`. Las composiciones de dos columnas usan `flex-wrap` con bases en `flex` (300 y 600px en el hero), de modo que se apilan solas sin puntos de corte. Las rejillas usan `auto-fit` o `auto-fill` con mínimos de 200 a 320px.
 
-Los puntos de corte son los de Tailwind: `md` (48rem) cambia el home y la navegación; `lg` (64rem) convierte el panel de skills en columna fija de 340px. Las secciones respiran con 96px en escritorio y 40px en móvil; las páginas interiores abren con 48px y cierran con 96px.
+Los puntos de corte son los de Tailwind: `md` (48rem) cambia el home y la navegación; `lg` (64rem) convierte el panel de skills en columna fija de 340px. Las secciones respiran con 96px en escritorio y 40px en móvil; las páginas interiores abren con 48px y cierran con 96px (32px y 40px en móvil; el detalle de proyecto aún no).
 
-En móvil el contenido se recorta, no se encoge: se ocultan portadas de las tarjetas del home, hojas de experiencia y certificados, y parte de la ficha.
+En el home móvil el contenido se recorta, no se encoge: se ocultan portadas de las tarjetas, hojas de experiencia y certificados, y parte de la ficha. Las páginas interiores conservan todo el contenido y lo compactan: libros pequeños, hojas con menos padding, títulos de certificado a dos líneas y la ficha completa con las barras bajo la foto.
 
 ## Elevation & Depth
 

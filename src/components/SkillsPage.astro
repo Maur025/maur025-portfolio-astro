@@ -21,21 +21,26 @@ const firstSkillId = skills[0]?.id;
   description={t("skills.page.description")}
 >
   <Nav />
-  <main id="contenido" tabindex="-1" class="mx-auto max-w-300 px-8 pt-12 pb-24">
-    <div class="mb-12">
-      <h1 class="mb-3 font-display text-h2 leading-[1.1] font-medium">
+  <main
+    id="contenido"
+    tabindex="-1"
+    class="mx-auto max-w-300 px-5 pt-8 pb-10 md:px-8 md:pt-12 md:pb-24"
+  >
+    <div class="mb-7 md:mb-12">
+      <h1 class="mb-3 font-display text-[1.75rem] leading-[1.1] md:text-h2 font-medium">
         {t("skills.page.title")}
       </h1>
       <p class="max-w-155 text-text-muted">{t("skills.page.intro")}</p>
     </div>
     <div class="flex flex-col gap-12 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
-      <div class="flex min-w-0 flex-col gap-10">
+      <div class="flex min-w-0 flex-col gap-7 md:gap-10">
         {shelves.map((shelf) => (
           <Shelf
             title={t(`skills.category.${shelf.category}`)}
             skills={shelf.skills}
             headingTag="h2"
             selectable
+            compact
             selectedId={firstSkillId}
           />
         ))}
