@@ -3,18 +3,19 @@
     "id": "profile",
     "name": "Mauro Eduardo Moya Palli",
     "username": "Maur025",
+    "photo": "../assets/images/profile/profile.webp",
     "role": {
       "es": "Backend Developer · Java · Spring Boot",
       "en": "Backend Developer · Java · Spring Boot"
     },
     "tagline": {
-      "es": "Aportando mi granito de arena donde la tecnología cada vez es más importante",
-      "en": "Contributing my grain of sand where technology is increasingly important"
+      "es": "Soy un desarrollador de software con experiencia en la web, he trabajado en diversos equipos y proyectos.",
+      "en": "I am a software developer with experience in web development, having worked on various teams and projects."
     },
     "contact": {
       "email": "contact@maur025.dev",
       "github": "https://github.com/maur025",
-      "linkedin": "https://linkedin.com/in/mauro-eduardo-moya-palli-10520b188"
+      "linkedin": "https://www.linkedin.com/in/maur025/"
     },
     "sheet": {
       "class": {
@@ -72,16 +73,16 @@
     },
     "about": {
       "title": {
-        "es": "[Titular de la página]",
-        "en": "[Page headline]"
+        "es": "Sobre mí",
+        "en": "About me"
       },
       "intro": {
-        "es": "[Párrafo sobre quién eres y qué construyes]",
-        "en": "[Paragraph about who you are and what you build]"
+        "es": "Soy un profesional con experiencia en desarrollo de software, actualmente enfocado en el desarrollo backend con Java y Spring Boot. Trabajé en diversos proyectos y con diversos equipos, contribuyendo en el frontend y backend, lo que me permitió adquirir habilidades en diferentes áreas del desarrollo web.",
+        "en": "I am a professional with experience in software development, currently focused on backend development with Java and Spring Boot. I have worked on various projects and with different teams, contributing to both frontend and backend, which allowed me to acquire skills in different areas of web development."
       },
       "goals": {
-        "es": "[Párrafo sobre qué estás aprendiendo y qué buscas]",
-        "en": "[Paragraph about what you are learning and looking for]"
+        "es": "Buscó entornos donde pueda seguir creciendo profesionalmente, siempre estoy dispuesto a asumir nuevos desafíos.",
+        "en": "I am looking for environments where I can continue to grow professionally, always willing to take on new challenges."
       }
     }
   }

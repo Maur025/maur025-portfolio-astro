@@ -2,21 +2,151 @@
   {
     "id": "certification-1",
     "title": {
-      "es": "[Título del certificado]",
-      "en": "[Certificate title]"
+      "es": "Microsoft Student Partner",
+      "en": "Microsoft Student Partner"
     },
-    "issuer": "[Emisor]",
-    "year": 2000,
+    "issuer": "Microsoft",
+    "year": 2020,
     "kind": "certificate"
   },
   {
     "id": "certification-2",
     "title": {
-      "es": "[Título del certificado]",
-      "en": "[Certificate title]"
+      "es": "Representante de Instituto Tecnológico Ayacucho en el 1er Encuentro de Investigación de Institutos Tecnológicos del departamento de La Paz",
+      "en": "Representative of Ayacucho Technological Institute at the 1st Research Meeting of Technological Institutes of the La Paz Department"
     },
-    "issuer": "[Emisor]",
-    "year": 2000,
+    "issuer": "Ministerio de Educación",
+    "year": 2019,
     "kind": "award"
+  },
+  {
+    "id": "certification-3",
+    "title": {
+      "es": "Participación en proyecto de e-learning para el Instituto Tecnológico Ayacucho",
+      "en": "Participation in an e-learning project for Ayacucho Technological Institute"
+    },
+    "issuer": "Instituto Tecnológico Ayacucho (ITA) y KOICA",
+    "year": 2019,
+    "kind": "certificate"
+  },
+  {
+    "id": "certification-4",
+    "title": {
+      "es": "Ordenamiento cronológico de documentos - Depuración de copias - Descripción de tramites y su nomenclatura - proceso digitalización",
+      "en": "Chronological organization of documents - Purging of copies - Description of procedures and their nomenclature - digitalization process"
+    },
+    "issuer": "COTEL",
+    "year": 2019,
+    "kind": "certificate"
+  },
+  {
+    "id": "certification-5",
+    "title": {
+      "es": "Aimara Básico",
+      "en": "Basic Aimara"
+    },
+    "issuer": "Escuela de Gestión Pública Plurinacional (EGPP)",
+    "year": 2019,
+    "kind": "certificate"
+  },
+  {
+    "id": "certification-6",
+    "title": {
+      "es": "Redes Virtuales de Área Local VLAN's",
+      "en": "Local Area Network Virtualization VLAN's"
+    },
+    "issuer": "Centro de Transferencia de Tecnología (CTT)",
+    "year": 2019,
+    "kind": "certificate"
+  },
+  {
+    "id": "certification-7",
+    "title": {
+      "es": "Certificado de Pasantía",
+      "en": "Internship Certificate"
+    },
+    "issuer": "Comrade of technology (ComTech)",
+    "year": 2021,
+    "kind": "certificate"
+  },
+  {
+    "id": "certification-8",
+    "title": {
+      "es": "Certificado de Trabajo",
+      "en": "Work Certificate"
+    },
+    "issuer": "Comrade of technology (ComTech)",
+    "year": 2023,
+    "kind": "certificate"
+  },
+  {
+    "id": "certification-9",
+    "title": {
+      "es": "Frameworks y arquitecturas frontend: Casos de estudio",
+      "en": "Frontend Frameworks and Architectures: Case Studies"
+    },
+    "issuer": "Platzi",
+    "year": 2024,
+    "kind": "certificate"
+  },
+  {
+    "id": "certification-10",
+    "title": {
+      "es": "Curso de TailwindCss",
+      "en": "TailwindCss Course"
+    },
+    "issuer": "Platzi",
+    "year": 2025,
+    "kind": "certificate"
+  },
+  {
+    "id": "certification-11",
+    "title": {
+      "es": "Curso de Github Copilot",
+      "en": "Github Copilot Course"
+    },
+    "issuer": "Platzi",
+    "year": 2025,
+    "kind": "certificate"
+  },
+  {
+    "id": "certification-12",
+    "title": {
+      "es": "Patrones de Diseño: Soluciones prácticas y eficientes",
+      "en": "Design Patterns: Practical and Efficient Solutions"
+    },
+    "issuer": "Udemy",
+    "year": 2026,
+    "kind": "certificate"
+  },
+  {
+    "id": "certification-13",
+    "title": {
+      "es": "Certificado de trabajo",
+      "en": "Work Certificate"
+    },
+    "issuer": "KernoTec",
+    "year": 2026,
+    "kind": "certificate"
+  },
+  {
+    "id": "certification-14",
+    "title": {
+      "es": "Certificado de trabajo",
+      "en": "Work Certificate"
+    },
+    "issuer": "KernoTec",
+    "year": 2025,
+    "kind": "certificate"
+  },
+  {
+    "id": "certification-15",
+    "title": {
+      "es": "Certificado de trabajo",
+      "en": "Work Certificate"
+    },
+    "issuer": "KernoTec",
+    "year": 2024,
+    "kind": "certificate"
   }
 ]

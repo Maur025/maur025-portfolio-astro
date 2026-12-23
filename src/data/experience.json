@@ -1,7 +1,7 @@
 [
   {
     "id": "experience-1",
-    "company": "Kernotec S.A.",
+    "company": "KernoTec S.A.",
     "role": {
       "es": "Desarrollador Full Stack",
       "en": "Full Stack Developer"
@@ -12,25 +12,16 @@
       "en": "Backend Developer with Spring Boot and Node.js, working on the development of web applications and various RESTful APIs during my time at the company. Frontend with React and Angular in collaboration with other work teams."
     },
     "location": {
-      "es": "[Ciudad o remoto]",
-      "en": "[City or remote]"
+      "es": "La Paz, Bolivia",
+      "en": "La Paz, Bolivia"
     },
     "current": true,
-    "highlights": [
-      {
-        "es": "[Logro 1]",
-        "en": "[Achievement 1]"
-      },
-      {
-        "es": "[Logro 2]",
-        "en": "[Achievement 2]"
-      }
-    ],
-    "stack": ["skill-03", "skill-15", "skill-16"]
+    "highlights": [],
+    "stack": ["skill-03", "skill-15", "skill-16", "skill-13", "skill-04"]
   },
   {
     "id": "experience-2",
-    "company": "Comtech",
+    "company": "ComTech",
     "role": {
       "es": "Desarrollador Frontend",
       "en": "Frontend Developer"
@@ -41,11 +32,31 @@
       "en": "Frontend Developer with React, React Native and Next.js, working on the development of web and mobile applications during my time at the company."
     },
     "location": {
-      "es": "[Ciudad o remoto]",
-      "en": "[City or remote]"
+      "es": "La Paz, Bolivia",
+      "en": "La Paz, Bolivia"
     },
     "current": false,
     "highlights": [],
-    "stack": ["skill-15", "skill-17"]
+    "stack": ["skill-15", "skill-17", "skill-27"]
+  },
+  {
+    "id": "experience-3",
+    "company": "Mitrhyls",
+    "role": {
+      "es": "Desarrollador Full Stack",
+      "en": "Full Stack Developer"
+    },
+    "period": "[2020 – 2021]",
+    "summary": {
+      "es": "Aplicación web para administrar clínicas y agendar citas médicas, colaboré en el backend desarrollado con Django y el frontend con Vanilla JS, adquirí habilidades en el desarrollo web.",
+      "en": "Web application for managing clinics and scheduling medical appointments, I collaborated on the backend developed with Django and the frontend with Vanilla JS, acquiring skills in web development."
+    },
+    "location": {
+      "es": "Remoto",
+      "en": "Remote"
+    },
+    "current": false,
+    "highlights": [],
+    "stack": ["skill-26", "skill-25"]
   }
 ]

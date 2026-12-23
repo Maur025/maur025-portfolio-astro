@@ -1,19 +1,17 @@
 ---
-title: "[Project 2]"
-summary: "[Short project summary]"
+title: "BAP"
+summary: "Billing application project, I was responsible for adapting the template and giving functionality to the application."
 category: work
 stack:
-  - skill-02
-  - skill-05
-  - skill-07
-cover: ../../../assets/placeholder-cover.svg
-repo: https://example.com/repo
+  - skill-26
+  - skill-15
+cover: ../../../assets/images/projects/bill-app-comtech/banner.webp
 featured: true
 order: 2
-year: 2025
-role: "[Role in the project]"
+year: 2023
+role: "Frontend Developer"
 ---
 
 ## The problem
 
-[Context: what happened before, who had the problem and why it mattered.]
+Required a billing mechanism that adapts to the Inbus system and is of general purpose.
