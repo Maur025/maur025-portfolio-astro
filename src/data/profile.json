@@ -32,10 +32,10 @@
         },
         {
           "label": {
-            "es": "Agilidad",
-            "en": "Agility"
+            "es": "Inglés",
+            "en": "English"
           },
-          "value": 60
+          "value": 46
         },
         {
           "label": {
@@ -60,10 +60,6 @@
         {
           "es": "Español",
           "en": "Spanish"
-        },
-        {
-          "es": "Inglés",
-          "en": "English"
         }
       ],
       "mode": {
