@@ -13,15 +13,16 @@ const tilts = ["left", "right", "none"] as const;
 ---
 
 {certifications.length > 0 && (
-  <section class="mt-24">
-    <h2 class="mb-8 font-display text-h2 leading-[1.1] font-medium">
+  <section class="mt-10 md:mt-24">
+    <h2 class="mb-4.5 md:mb-8 font-display text-[1.75rem] leading-[1.1] md:text-h2 font-medium">
       {t("about.page.certifications")}
     </h2>
-    <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-5">
+    <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-3.5 md:auto-rows-fr md:gap-5">
       {certifications.map(({ data }, index) => (
         <li class="flex">
-          <Sheet tilt={tilts[index % tilts.length]} class="grow">
-            <h3 class="mb-1.5 font-display text-h3 leading-tight font-bold">
+          <Sheet tilt={tilts[index % tilts.length]} class="grow max-md:p-5">
+            <!-- Clamped to even out the sheets; the full title stays in the HTML -->
+            <h3 class="mb-1.5 font-display text-h3 leading-tight font-bold line-clamp-2 max-md:text-lg text-wrap">
               {data.title[lang]}
             </h3>
             <p>{data.issuer}</p>
