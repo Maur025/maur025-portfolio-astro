@@ -1,7 +1,7 @@
 [
   {
     "id": "experience-1",
-    "company": "Kernotec S.A.",
+    "company": "KernoTec S.A.",
     "role": {
       "es": "Desarrollador Full Stack",
       "en": "Full Stack Developer"
@@ -21,7 +21,7 @@
   },
   {
     "id": "experience-2",
-    "company": "Comtech",
+    "company": "ComTech",
     "role": {
       "es": "Desarrollador Frontend",
       "en": "Frontend Developer"
