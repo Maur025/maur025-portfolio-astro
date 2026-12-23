@@ -18,11 +18,17 @@ const tilts = ["left", "right", "none"] as const;
       {t("about.page.certifications")}
     </h2>
     <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-3.5 md:auto-rows-fr md:gap-5">
-      {certifications.map(({ data }, index) => (
+      {certifications.map(({ id, data }, index) => (
         <li class="flex">
-          <Sheet tilt={tilts[index % tilts.length]} class="grow max-md:p-5">
+          <Sheet
+            tilt={tilts[index % tilts.length]}
+            class="relative flex grow flex-col max-md:p-5"
+          >
             <!-- Clamped to even out the sheets; without scripting the title can't be opened, so it shows whole -->
-            <h3 class="mb-1.5 font-display text-h3 leading-tight font-bold [@media(scripting:enabled)]:line-clamp-2 max-md:text-lg text-wrap">
+            <h3
+              id={`cert-${id}`}
+              class="mb-1.5 font-display text-h3 leading-tight font-bold [@media(scripting:enabled)]:line-clamp-2 max-md:text-lg text-wrap"
+            >
               {data.title[lang]}
             </h3>
             <p>{data.issuer}</p>
@@ -32,12 +38,24 @@ const tilts = ["left", "right", "none"] as const;
             {data.url && (
               <a
                 href={data.url}
-                class="mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold text-paper-accent hover:text-paper-text"
+                class="relative z-10 mt-3 inline-flex min-h-11 self-start items-center gap-1.5 font-semibold text-paper-accent hover:text-paper-text"
               >
                 {t("about.credential")}
                 <Arrow />
               </a>
             )}
+            <!-- Not positioned on purpose: its ::after must stretch over the whole sheet -->
+            <button
+              type="button"
+              aria-expanded="false"
+              aria-labelledby={`cert-${id}`}
+              class="-mr-3 -mb-3 mt-auto flex size-11 shrink-0 cursor-pointer items-center justify-center self-end text-paper-accent after:absolute after:inset-0"
+              hidden
+            >
+              <span class="inline-flex rotate-90">
+                <Arrow />
+              </span>
+            </button>
           </Sheet>
         </li>
       ))}
