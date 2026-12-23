@@ -3,6 +3,7 @@
     "id": "profile",
     "name": "Mauro Eduardo Moya Palli",
     "username": "Maur025",
+    "photo": "../assets/images/profile/profile.webp",
     "role": {
       "es": "Backend Developer · Java · Spring Boot",
       "en": "Backend Developer · Java · Spring Boot"
