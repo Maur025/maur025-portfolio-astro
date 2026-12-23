@@ -25,7 +25,7 @@ const tilts = ["left", "right", "none"] as const;
         <li class="flex data-open:relative data-open:z-20">
           <Sheet
             tilt={tilts[index % tilts.length]}
-            class="relative flex grow flex-col max-md:p-5 in-data-open:absolute in-data-open:inset-x-0 in-data-open:top-0 in-data-open:min-h-full"
+            class="relative flex grow flex-col max-md:p-5 in-data-open:absolute in-data-open:inset-x-0 in-data-open:top-0 in-data-open:min-h-full has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-3 has-[button:focus-visible]:outline-interactive"
           >
             <!-- Clamped to even out the sheets; without scripting the title can't be opened, so it shows whole -->
             <h3
@@ -54,10 +54,10 @@ const tilts = ["left", "right", "none"] as const;
               type="button"
               aria-expanded="false"
               aria-labelledby={`cert-${id}`}
-              class="-mr-3 -mb-3 mt-auto flex size-11 shrink-0 cursor-pointer items-center justify-center self-end text-paper-accent after:absolute after:inset-0"
+              class="group -mr-3 -mb-3 mt-auto flex size-11 shrink-0 cursor-pointer items-center justify-center self-end text-paper-accent after:absolute after:inset-0 focus-visible:outline-none"
               hidden
             >
-              <span class="inline-flex rotate-90">
+              <span class="inline-flex rotate-90 transition-transform group-aria-expanded:-rotate-90 motion-reduce:transition-none">
                 <Arrow />
               </span>
             </button>
