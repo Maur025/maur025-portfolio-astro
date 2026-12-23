@@ -22,16 +22,16 @@ const tilts = ["left", "right", "none"] as const;
       class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-3.5 md:auto-rows-fr md:gap-5"
     >
       {certifications.map(({ id, data }, index) => (
-        <li class="flex">
+        <li class="flex data-open:relative data-open:z-20">
           <Sheet
             tilt={tilts[index % tilts.length]}
-            class="relative flex grow flex-col max-md:p-5"
+            class="relative flex grow flex-col max-md:p-5 in-data-open:absolute in-data-open:inset-x-0 in-data-open:top-0 in-data-open:min-h-full"
           >
             <!-- Clamped to even out the sheets; without scripting the title can't be opened, so it shows whole -->
             <h3
               data-cert-title
               id={`cert-${id}`}
-              class="mb-1.5 font-display text-h3 leading-tight font-bold [@media(scripting:enabled)]:line-clamp-2 max-md:text-lg text-wrap"
+              class="mb-1.5 font-display text-h3 leading-tight font-bold [@media(scripting:enabled)]:not-in-data-open:line-clamp-2 max-md:text-lg text-wrap"
             >
               {data.title[lang]}
             </h3>
@@ -72,6 +72,25 @@ const tilts = ["left", "right", "none"] as const;
   const list = document.querySelector<HTMLUListElement>("[data-cert-list]");
 
   if (list) {
+    // The open sheet leaves the flow; its cell keeps the height so nothing moves
+    const setOpen = (cell: HTMLLIElement, open: boolean) => {
+      cell.style.height = open
+        ? `${cell.getBoundingClientRect().height}px`
+        : "";
+      cell.toggleAttribute("data-open", open);
+      cell
+        .querySelector("[data-cert-toggle]")!
+        .setAttribute("aria-expanded", String(open));
+    };
+
+    list.addEventListener("click", (event) => {
+      // The button's ::after covers the sheet, so any click on it lands here
+      const toggle = (event.target as Element).closest("[data-cert-toggle]");
+      if (!toggle) return;
+      const cell = toggle.closest("li")!;
+      setOpen(cell, !cell.hasAttribute("data-open"));
+    });
+
     // Only the sheets whose clamped title hides text get a button
     const markClamped = () => {
       for (const sheet of list.children) {
