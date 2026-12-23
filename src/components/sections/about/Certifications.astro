@@ -17,12 +17,12 @@ const tilts = ["left", "right", "none"] as const;
     <h2 class="mb-4.5 md:mb-8 font-display text-[1.75rem] leading-[1.1] md:text-h2 font-medium">
       {t("about.page.certifications")}
     </h2>
-    <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-3.5 md:gap-5">
+    <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-3.5 md:auto-rows-fr md:gap-5">
       {certifications.map(({ data }, index) => (
         <li class="flex">
           <Sheet tilt={tilts[index % tilts.length]} class="grow max-md:p-5">
-            <!-- Clamped on mobile to even out the sheets; the full title stays in the HTML -->
-            <h3 class="mb-1.5 font-display text-h3 leading-tight font-bold max-md:line-clamp-2 max-md:text-lg max-md:text-wrap">
+            <!-- Clamped to even out the sheets; the full title stays in the HTML -->
+            <h3 class="mb-1.5 font-display text-h3 leading-tight font-bold line-clamp-2 max-md:text-lg text-wrap">
               {data.title[lang]}
             </h3>
             <p>{data.issuer}</p>

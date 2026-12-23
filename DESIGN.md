@@ -204,7 +204,7 @@ Contenedor centrado de 1200px con margen lateral de 20px en móvil y 32px desde 
 
 Los puntos de corte son los de Tailwind: `md` (48rem) cambia el home y la navegación; `lg` (64rem) convierte el panel de skills en columna fija de 340px. Las secciones respiran con 96px en escritorio y 40px en móvil; las páginas interiores abren con 48px y cierran con 96px (32px y 40px en móvil; el detalle de proyecto aún no).
 
-En el home móvil el contenido se recorta, no se encoge: se ocultan portadas de las tarjetas, hojas de experiencia y certificados, y parte de la ficha. Las páginas interiores conservan todo el contenido y lo compactan: libros pequeños, hojas con menos padding, títulos de certificado a dos líneas y la ficha completa con las barras bajo la foto.
+En el home móvil el contenido se recorta, no se encoge: se ocultan portadas de las tarjetas, hojas de experiencia y certificados, y parte de la ficha. Las páginas interiores conservan todo el contenido y lo compactan: libros pequeños, hojas con menos padding, títulos de certificado a dos líneas (también en escritorio, con todas las hojas del mismo alto) y la ficha completa con las barras bajo la foto.
 
 ## Elevation & Depth
 
