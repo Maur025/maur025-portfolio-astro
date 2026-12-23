@@ -1,5 +1,6 @@
 ---
 // Detail sheet of one skill, looking like an open book.
+import BrandIcon from "../../ui/BrandIcon.astro";
 import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
 import type { Skill } from "../../../lib/skills";
 
@@ -9,7 +10,7 @@ interface Props {
 }
 
 const { skill, hidden = false } = Astro.props;
-const { name, logo, category, summary, level, since } = skill.data;
+const { name, logo, icon, category, summary, level, since } = skill.data;
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -24,7 +25,7 @@ const t = useTranslations(lang);
   <div class="min-w-0 flex-1 px-7 pt-7 pb-8 max-md:px-5 max-md:pt-5 max-md:pb-6">
     <div class="mb-4 flex items-center gap-3.5 max-lg:pr-8">
       <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-paper-text font-mono font-semibold text-interactive">
-        {logo}
+        {icon ? <BrandIcon name={icon} size={26} /> : logo}
       </span>
       <div class="min-w-0">
         <h2 class="font-display text-[1.75rem] leading-[1.1] font-bold max-md:text-2xl">

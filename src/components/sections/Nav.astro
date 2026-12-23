@@ -13,6 +13,7 @@ import {
   useTranslations,
 } from "../../i18n/utils";
 import Button from "../ui/Button.astro";
+import GlobeIcon from "../ui/GlobeIcon.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -67,9 +68,10 @@ const mobileControl =
           aria-label={option.name}
           class:list={[
             mobileControl,
-            "font-mono text-mono font-semibold hover:text-text",
+            "gap-1.5 px-2.5 font-mono text-mono font-semibold hover:text-text",
           ]}
         >
+          <GlobeIcon />
           {option.label}
         </a>
       ))}
@@ -119,6 +121,7 @@ const mobileControl =
       ))}
     </ul>
     <div class="hidden items-center gap-3 md:flex">
+      <GlobeIcon class="text-text-muted" />
       <div
         role="group"
         aria-label={t("nav.language")}

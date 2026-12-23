@@ -1,9 +1,13 @@
 ---
 // Book spine from the shelf: one skill.
+import BrandIcon from "./BrandIcon.astro";
+
 interface Props {
   name: string;
-  /** Short text inside the circle, until real logos exist. */
+  /** Short text inside the circle when there is no `icon`. */
   monogram: string;
+  /** Simple Icons id of the logo inside the circle. */
+  icon?: string;
   /** Spine height in px (books have different heights). */
   height?: number;
   /** When set, the spine is smaller below `md` and takes this height in px. */
@@ -24,6 +28,7 @@ interface Props {
 const {
   name,
   monogram,
+  icon,
   height = 200,
   compactHeight,
   selected = false,
@@ -73,7 +78,15 @@ const classes = [
       compact && "max-md:size-7.5 max-md:text-[0.6875rem]",
     ]}
   >
-    {monogram}
+    {icon ? (
+      <BrandIcon
+        name={icon}
+        size={20}
+        class={compact ? "max-md:size-4" : undefined}
+      />
+    ) : (
+      monogram
+    )}
   </span>
   <span
     class:list={[

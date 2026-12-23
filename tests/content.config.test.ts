@@ -45,6 +45,12 @@ describe("skills schema", () => {
     expect(schemaOf("skills").parse(valid)).toMatchObject({ onShelf: false });
   });
 
+  it("accepts an optional icon", () => {
+    expect(
+      schemaOf("skills").parse({ ...valid, icon: "openjdk" }),
+    ).toMatchObject({ icon: "openjdk" });
+  });
+
   it("rejects an unknown category", () => {
     expect(
       schemaOf("skills").safeParse({ ...valid, category: "other" }).success,

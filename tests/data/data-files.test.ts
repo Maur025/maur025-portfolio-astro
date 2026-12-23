@@ -10,6 +10,7 @@ vi.mock("astro:content", async () => {
 });
 vi.mock("astro/loaders", () => ({ file: () => ({}), glob: () => ({}) }));
 
+import { icons } from "@iconify-json/simple-icons";
 import { z } from "astro/zod";
 import { collections } from "../../src/content.config";
 
@@ -51,6 +52,25 @@ describe.each(dataFiles)("src/data/%s.json", (name) => {
       expect(result.error?.issues ?? []).toEqual([]);
     },
   );
+});
+
+describe("skill logos", () => {
+  const skills = readJson("skills");
+
+  it("every icon exists in Simple Icons", () => {
+    for (const skill of skills) {
+      if (skill.icon === undefined) continue;
+      expect(icons.icons, `${skill.id}: ${skill.icon}`).toHaveProperty(
+        String(skill.icon),
+      );
+    }
+  });
+
+  it("every skill keeps a monogram as fallback", () => {
+    for (const skill of skills) {
+      expect(skill.logo, String(skill.id)).toBeTruthy();
+    }
+  });
 });
 
 describe("database skills", () => {
