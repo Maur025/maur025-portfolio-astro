@@ -1,6 +1,6 @@
 # SPEC 07 — Título completo de los certificados
 
-> **Status:** Borrador
+> **Status:** Aprobado
 > **Depends on:** SPEC 03, SPEC 06
 > **Date:** 2026-12-23
 > **Objective:** Permitir leer el título completo de un certificado cortado, con clic o toque, sin mover las demás hojas.
