@@ -72,28 +72,42 @@ const tilts = ["left", "right", "none"] as const;
   const list = document.querySelector<HTMLUListElement>("[data-cert-list]");
 
   if (list) {
+    const getOpen = () => list.querySelector<HTMLLIElement>("li[data-open]");
+    const getToggle = (cell: Element) =>
+      cell.querySelector<HTMLButtonElement>("[data-cert-toggle]")!;
+
     // The open sheet leaves the flow; its cell keeps the height so nothing moves
     const setOpen = (cell: HTMLLIElement, open: boolean) => {
       cell.style.height = open
         ? `${cell.getBoundingClientRect().height}px`
         : "";
       cell.toggleAttribute("data-open", open);
-      cell
-        .querySelector("[data-cert-toggle]")!
-        .setAttribute("aria-expanded", String(open));
+      getToggle(cell).setAttribute("aria-expanded", String(open));
     };
 
-    list.addEventListener("click", (event) => {
+    // On the document, to also catch the clicks that close the open sheet
+    document.addEventListener("click", (event) => {
+      const target = event.target as Element;
+      const opened = getOpen();
+      if (opened && !opened.contains(target)) setOpen(opened, false);
+
       // The button's ::after covers the sheet, so any click on it lands here
-      const toggle = (event.target as Element).closest("[data-cert-toggle]");
-      if (!toggle) return;
-      const cell = toggle.closest("li")!;
-      setOpen(cell, !cell.hasAttribute("data-open"));
+      const cell = target.closest("[data-cert-toggle]")?.closest("li");
+      if (cell) setOpen(cell, !cell.hasAttribute("data-open"));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const opened = getOpen();
+      if (event.key !== "Escape" || !opened) return;
+      setOpen(opened, false);
+      getToggle(opened).focus();
     });
 
     // Only the sheets whose clamped title hides text get a button
     const markClamped = () => {
       for (const sheet of list.children) {
+        // Unclamped while open: measuring it would hide its button
+        if (sheet.hasAttribute("data-open")) continue;
         const title = sheet.querySelector<HTMLElement>("[data-cert-title]")!;
         const toggle =
           sheet.querySelector<HTMLButtonElement>("[data-cert-toggle]")!;
@@ -107,6 +121,9 @@ const tilts = ["left", "right", "none"] as const;
     new ResizeObserver(([entry]) => {
       if (entry.contentRect.width === width) return;
       width = entry.contentRect.width;
+      // Its frozen height belongs to the old width
+      const opened = getOpen();
+      if (opened) setOpen(opened, false);
       markClamped();
     }).observe(list);
 
