@@ -1,6 +1,6 @@
 # SPEC 07 — Título completo de los certificados
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 03, SPEC 06
 > **Date:** 2026-12-23
 > **Objective:** Permitir leer el título completo de un certificado cortado, con clic o toque, sin mover las demás hojas.
@@ -56,21 +56,21 @@ Todo ocurre en `src/components/sections/about/Certifications.astro`, salvo el ú
 
 ## Criterios de aceptación
 
-- [ ] `pnpm lint`, `pnpm check`, `pnpm test` y `pnpm build` pasan.
-- [ ] A 360, 390, 768 y 1280 px, en es y en, abrir una hoja muestra su título completo.
-- [ ] Al abrir y cerrar, la posición y el tamaño de las demás hojas y la altura de la rejilla no cambian.
-- [ ] La hoja abierta se ve por encima de sus vecinas, también en la última fila.
-- [ ] Solo las hojas con título cortado muestran flecha y responden al clic.
-- [ ] Nunca hay más de una hoja abierta.
-- [ ] La hoja se cierra al tocarla otra vez, al tocar fuera y con Esc.
-- [ ] El botón se alcanza con Tab, se activa con Enter y Espacio, y muestra foco visible.
-- [ ] `aria-expanded` refleja el estado y el nombre accesible del botón es el título.
-- [ ] El botón mide al menos 44 × 44 px.
-- [ ] Con una `url` de prueba, "Ver credencial" navega sin abrir la hoja. La `url` de prueba no se guarda.
-- [ ] Al pasar de 1280 a 390 px con una hoja abierta, se cierra y las flechas se recalculan.
-- [ ] Sin JavaScript, los títulos se ven completos y no hay flechas.
-- [ ] Con `prefers-reduced-motion`, la flecha cambia sin animación.
-- [ ] A 360 y 390 px no hay scroll horizontal, tampoco con una hoja abierta.
+- [x] `pnpm lint`, `pnpm check`, `pnpm test` y `pnpm build` pasan.
+- [x] A 360, 390, 768 y 1280 px, en es y en, abrir una hoja muestra su título completo.
+- [x] Al abrir y cerrar, la posición y el tamaño de las demás hojas y la altura de la rejilla no cambian.
+- [x] La hoja abierta se ve por encima de sus vecinas, también en la última fila.
+- [x] Solo las hojas con título cortado muestran flecha y responden al clic.
+- [x] Nunca hay más de una hoja abierta.
+- [x] La hoja se cierra al tocarla otra vez, al tocar fuera y con Esc.
+- [x] El botón se alcanza con Tab, se activa con Enter y Espacio, y muestra foco visible.
+- [x] `aria-expanded` refleja el estado y el nombre accesible del botón es el título.
+- [x] El botón mide al menos 44 × 44 px.
+- [x] Con una `url` de prueba, "Ver credencial" navega sin abrir la hoja. La `url` de prueba no se guarda.
+- [x] Al pasar de 1280 a 390 px con una hoja abierta, se cierra y las flechas se recalculan.
+- [x] Sin JavaScript, los títulos se ven completos y no hay flechas.
+- [x] Con `prefers-reduced-motion`, la flecha cambia sin animación.
+- [x] A 360 y 390 px no hay scroll horizontal, tampoco con una hoja abierta.
 
 ## Decisiones
 
