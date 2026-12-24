@@ -9,7 +9,8 @@ const skills = defineCollection({
   loader: file("src/data/skills.json"),
   schema: z.object({
     name: z.string(),
-    logo: z.string(), // monogram id for now; SVG id later
+    logo: z.string(), // monogram, shown when there is no `icon`
+    icon: z.string().optional(), // id in the Simple Icons set
     category: z.enum(["language", "framework", "tool", "test", "database"]),
     level: z.enum(["basic", "intermediate", "advanced"]).optional(),
     since: z.number().int().optional(), // year the author started using it

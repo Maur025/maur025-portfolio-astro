@@ -29,7 +29,7 @@ CI (`.github/workflows/ci.yml`, Node 26) runs lint → check → test → build.
 
 ## Architecture
 
-Static Astro 7 site, Tailwind v4, no UI framework and no CMS. Client JS is limited to small inline `<script>`s (mobile menu in `Nav.astro`, skill card in `SkillsPage.astro`). The 3D room described in the README is planned, not implemented; neither are the CV PDFs nor the 404 page.
+Static Astro 7 site, Tailwind v4, no UI framework and no CMS. Client JS is limited to small inline `<script>`s (mobile menu in `Nav.astro`, skill card in `SkillsPage.astro`, certificate sheets in `sections/about/Certifications.astro`). The 3D room described in the README is planned, not implemented; neither are the CV PDFs nor the 404 page.
 
 ### One component per page, two thin routes
 
@@ -50,6 +50,7 @@ Schemas are in `src/content.config.ts`; pages query through `src/lib/` rather th
 - The build fails if a project is missing in one language, or if `featured` differs between translations (`src/lib/projects.ts`).
 - Order in the JSON files is meaningful: experience and skills are shown as written.
 - `stack` entries reference ids in `skills.json`; `onShelf` controls what the home shelf shows.
+- A skill `icon` is a Simple Icons id, drawn by `ui/BrandIcon.astro`; without it, the `logo` monogram shows. An unknown id breaks the build.
 - Optional fields that are absent must leave no trace in the page.
 
 ### Tests

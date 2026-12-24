@@ -47,7 +47,7 @@ Portafolio personal de Mauro Eduardo Moya Palli: presenta su perfil, proyectos, 
 
 - **En el repositorio:** nombre, rol, ubicación, enlaces de contacto, experiencia en Kernotec S.A. y Comtech (`src/data/profile.json`, `src/data/experience.json`) y lista de tecnologías (`src/data/skills.json`).
 - **Disponible pero todavía sin cargar:** proyectos personales, descripciones de trabajo en empresas, certificados y menciones reales.
-- **Placeholders actuales:** proyectos (`src/content/projects/`), certificados (`src/data/certifications.json`), logros y ciudad de cada experiencia, textos de «sobre mí», foto, portadas y logos (monogramas).
+- **Placeholders actuales:** proyectos (`src/content/projects/`), certificados (`src/data/certifications.json`), logros y ciudad de cada experiencia, textos de «sobre mí», foto, portadas.
 - **No inventar:** métricas, logros, testimonios, clientes ni certificados. Los periodos de experiencia están entre corchetes y conviene confirmarlos.
 
 ## Product Principles
