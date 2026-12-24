@@ -49,17 +49,18 @@ const firstSkillId = skills[0]?.id;
            Without JavaScript it stays in the page flow. -->
       <aside
         aria-live="polite"
-        class="group min-w-0 max-lg:data-[state=closed]:hidden max-lg:data-[state=open]:fixed max-lg:data-[state=open]:inset-x-0 max-lg:data-[state=open]:bottom-0 max-lg:data-[state=open]:z-10 lg:sticky lg:top-6"
+        class="group min-w-0 max-lg:data-state:fixed max-lg:data-state:inset-x-0 max-lg:data-state:bottom-0 max-lg:data-state:z-10 max-lg:data-[state=closed]:hidden max-lg:data-[state=closed]:translate-y-full max-lg:data-animated:transition-[translate,display] max-lg:data-animated:duration-250 max-lg:data-animated:transition-discrete max-lg:data-[state=open]:starting:translate-y-full lg:sticky lg:top-6"
         data-skill-panel
       >
-        <div class="max-lg:group-data-[state=open]:max-h-[55dvh] max-lg:group-data-[state=open]:overflow-y-auto max-lg:group-data-[state=open]:rounded-t-md max-lg:group-data-[state=open]:bg-paper">
+        <!-- Styled by any `data-state`, so the panel keeps its shape while it slides out -->
+        <div class="max-lg:group-data-state:max-h-[55dvh] max-lg:group-data-state:overflow-y-auto max-lg:group-data-state:rounded-t-md max-lg:group-data-state:bg-paper">
           {skills.map((skill) => (
             <SkillCard skill={skill} hidden={skill.id !== firstSkillId} />
           ))}
         </div>
         <button
           type="button"
-          class="absolute top-2 right-2 hidden size-11 cursor-pointer items-center justify-center rounded-md text-h3 text-paper-text max-lg:group-data-[state=open]:flex"
+          class="absolute top-2 right-2 hidden size-11 cursor-pointer items-center justify-center rounded-md text-h3 text-paper-text max-lg:group-data-state:flex"
           aria-label={t("skills.card.close")}
           data-skill-close
         >
@@ -129,10 +130,16 @@ const firstSkillId = skills[0]?.id;
   }
 
   /** Scrolls the chosen book out from behind the panel. */
-  function revealChosenBook() {
+  function revealChosenBook(behavior: ScrollBehavior = "auto") {
     if (desktop.matches) return;
-    findBook(chosenId)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    findBook(chosenId)?.scrollIntoView({
+      behavior,
+      block: "nearest",
+      inline: "nearest",
+    });
   }
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function choose(skillId: string | null) {
     chosenId = skillId;
@@ -154,7 +161,7 @@ const firstSkillId = skills[0]?.id;
   for (const book of books) {
     book.addEventListener("click", () => {
       choose(book.dataset.skillId!);
-      revealChosenBook();
+      revealChosenBook(reducedMotion.matches ? "auto" : "smooth");
     });
   }
 
@@ -166,4 +173,8 @@ const firstSkillId = skills[0]?.id;
 
   render();
   revealChosenBook();
+  // Transitions start after the first paint, so nothing moves on load
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => panel.setAttribute("data-animated", "")),
+  );
 </script>
