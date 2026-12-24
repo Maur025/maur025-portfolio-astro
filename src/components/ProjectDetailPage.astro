@@ -6,6 +6,7 @@ import Footer from "./sections/Footer.astro";
 import Nav from "./sections/Nav.astro";
 import Architecture from "./sections/project/Architecture.astro";
 import Decisions from "./sections/project/Decisions.astro";
+import Gallery from "./sections/project/Gallery.astro";
 import Outcome from "./sections/project/Outcome.astro";
 import ProjectPager from "./sections/project/ProjectPager.astro";
 import BrandIcon from "./ui/BrandIcon.astro";
@@ -29,6 +30,7 @@ const {
   category,
   year,
   cover,
+  gallery,
   demo,
   repo,
   role,
@@ -47,6 +49,14 @@ const slug = getProjectSlug(project);
 const skills = await getEntries(stack);
 const { Content, headings } = await render(project);
 const hasBody = Boolean(project.body?.trim());
+
+// The cover opens the carousel, so `gallery` does not repeat it
+const galleryImages = [
+  ...(cover
+    ? [{ src: cover, alt: `${t("project.gallery.cover")}: ${title}` }]
+    : []),
+  ...gallery,
+];
 
 // Every optional field that is missing leaves no trace in the page
 const facts = [
@@ -134,7 +144,9 @@ const hasSidebar = hasFacts || showToc;
         )}
       </header>
 
-      {cover ? (
+      {gallery.length > 0 ? (
+        <Gallery images={galleryImages} class="mb-12" />
+      ) : cover ? (
         <Image
           src={cover}
           alt=""
