@@ -2,7 +2,13 @@
 import { Font, getImage } from "astro:assets";
 import defaultImage from "../assets/images/og/default.png";
 import { defaultLang, type Lang } from "../i18n/ui";
-import { getLangFromUrl, getPathInLang, supportedLangs, useTranslations } from "../i18n/utils";
+import {
+  getLangFromUrl,
+  getPathInLang,
+  supportedLangs,
+  useTranslations,
+} from "../i18n/utils";
+import { serializeJsonLd, SITE_NAME } from "../lib/seo";
 import "../styles/global.css";
 
 interface Props {
@@ -10,11 +16,18 @@ interface Props {
   description?: string;
   /** Card shown when the page is shared; the general one if absent or too small */
   image?: ImageMetadata;
+  /** Structured data, one `<script>` per item */
+  jsonLd?: object[];
 }
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const { title = t("site.title"), description = t("site.description"), image } = Astro.props;
+const {
+  title = t("site.title"),
+  description = t("site.description"),
+  image,
+  jsonLd = [],
+} = Astro.props;
 
 // Built from the path alone, so query strings such as ?skill= are left out
 const absoluteUrlInLang = (targetLang: Lang) =>
@@ -31,10 +44,12 @@ const ogLocales: Record<Lang, string> = { es: "es_BO", en: "en_US" };
 
 // Astro never enlarges an image, so a smaller one would not reach this size
 const cardSize = { width: 1200, height: 630 };
-const fitsCard = image && image.width >= cardSize.width && image.height >= cardSize.height;
+const fitsCard =
+  image && image.width >= cardSize.width && image.height >= cardSize.height;
 // JPG because not every platform shows WebP
 const cardSrc = fitsCard
-  ? (await getImage({ src: image, ...cardSize, fit: "cover", format: "jpg" })).src
+  ? (await getImage({ src: image, ...cardSize, fit: "cover", format: "jpg" }))
+      .src
   : defaultImage.src;
 const cardHref = new URL(cardSrc, Astro.site).href;
 ---
@@ -58,7 +73,7 @@ const cardHref = new URL(cardSrc, Astro.site).href;
     <link rel="alternate" hreflang="x-default" href={defaultAlternateHref} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Mauro Moya" />
+    <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalHref} />
@@ -73,6 +88,14 @@ const cardHref = new URL(cardSrc, Astro.site).href;
     <meta property="og:image:height" content={String(cardSize.height)} />
 
     <meta name="twitter:card" content="summary_large_image" />
+
+    {jsonLd.map((item) => (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={serializeJsonLd(item)}
+      />
+    ))}
 
     <Font cssVariable="--font-space-grotesk" />
     <Font cssVariable="--font-inter" preload />

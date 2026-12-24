@@ -18,6 +18,7 @@ import {
   useTranslations,
 } from "../i18n/utils";
 import { getProjectSlug, type Project } from "../lib/projects";
+import { buildBreadcrumbList } from "../lib/seo";
 
 interface Props {
   project: Project;
@@ -96,10 +97,25 @@ const tocEntries = [
 const showToc = tocEntries.length > 1;
 const hasFacts = facts.length > 0 || skills.length > 0;
 const hasSidebar = hasFacts || showToc;
+
+const jsonLd = [
+  buildBreadcrumbList(
+    [
+      { name: t("project.home"), path: getRelativeLocaleUrl(lang, "/") },
+      { name: t("project.projects"), path: getProjectsPath(lang) },
+      { name: title, path: getProjectsPath(lang, slug) },
+    ].map(({ name, path }) => ({ name, url: new URL(path, Astro.site) })),
+  ),
+];
 ---
 
 <!-- Shared by /proyectos/[slug] and /en/projects/[slug] -->
-<BaseLayout title={`${title} · Mauro Moya`} description={summary} image={cover}>
+<BaseLayout
+  title={`${title} · Mauro Moya`}
+  description={summary}
+  image={cover}
+  jsonLd={jsonLd}
+>
   <Nav />
   <main id="contenido" tabindex="-1">
     <article class="mx-auto max-w-300 px-8 pt-12 pb-24 wrap-break-word">
