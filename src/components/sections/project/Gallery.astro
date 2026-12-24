@@ -19,8 +19,9 @@ const buttonClasses =
 ---
 
 <!-- Native horizontal scroll with snap, so it works without JavaScript -->
-<div class={className}>
+<div class={className} data-gallery>
   <ul
+    data-gallery-list
     tabindex="0"
     aria-label={t("project.gallery.label")}
     class="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl border border-border bg-surface"
@@ -64,3 +65,66 @@ const buttonClasses =
     </div>
   )}
 </div>
+
+<script>
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const gallery of document.querySelectorAll("[data-gallery]")) {
+    const list = gallery.querySelector<HTMLElement>("[data-gallery-list]");
+    const counter = gallery.querySelector("[data-gallery-current]");
+    const previous = gallery.querySelector("[data-gallery-previous]");
+    const next = gallery.querySelector("[data-gallery-next]");
+    // A single image has no controls
+    if (!list || !counter || !previous || !next) continue;
+
+    const last = list.children.length - 1;
+    let current = 0;
+    let width = list.clientWidth;
+    // Image a button is scrolling to; the ones passed on the way do not count
+    let target: number | null = null;
+
+    const show = (index: number) => {
+      current = index;
+      counter.textContent = String(index + 1);
+      previous.setAttribute("aria-disabled", String(index === 0));
+      next.setAttribute("aria-disabled", String(index === last));
+    };
+
+    const read = () => {
+      // While resizing, the offset still belongs to the previous width
+      if (list.clientWidth !== width) return;
+      const index = Math.round(list.scrollLeft / width);
+      if (target !== null && index !== target) return;
+      target = null;
+      show(index);
+    };
+
+    const move = (step: number) => {
+      const index = Math.min(Math.max(current + step, 0), last);
+      if (index === current) return;
+      target = index;
+      show(index);
+      list.scrollTo({
+        left: index * width,
+        behavior: reducedMotion.matches ? "instant" : "smooth",
+      });
+    };
+
+    previous.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    list.addEventListener("scroll", read, { passive: true });
+
+    // Scrolling by hand takes over from a button
+    for (const type of ["pointerdown", "wheel", "keydown"]) {
+      list.addEventListener(type, () => (target = null), { passive: true });
+    }
+
+    new ResizeObserver(() => {
+      width = list.clientWidth;
+      list.scrollTo({ left: current * width, behavior: "instant" });
+    }).observe(list);
+
+    // The browser may restore the scroll position on reload or back
+    read();
+  }
+</script>
