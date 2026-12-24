@@ -6,6 +6,17 @@ stack:
   - skill-15
   - skill-26
 cover: ../../../assets/images/projects/inbus-app/banner.webp
+gallery:
+  - src: ../../../assets/images/projects/inbus-app/login.webp
+    alt: "Sign-in screen with email, password and reCAPTCHA"
+  - src: ../../../assets/images/projects/inbus-app/list-hide.webp
+    alt: "Paginated customer list, with some data blurred"
+  - src: ../../../assets/images/projects/inbus-app/form-purchase.webp
+    alt: "Purchase form with supplier, payment type, currency and items"
+  - src: ../../../assets/images/projects/inbus-app/form-item.webp
+    alt: "Item creation form, on the advanced data tab"
+  - src: ../../../assets/images/projects/inbus-app/form-user.webp
+    alt: "User creation form with branch and role"
 featured: true
 order: 1
 year: 2021

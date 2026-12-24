@@ -7,6 +7,17 @@ stack:
   - skill-15
   - skill-17
 cover: ../../../assets/images/projects/modern-vision/banner.webp
+gallery:
+  - src: ../../../assets/images/projects/modern-vision/index.webp
+    alt: "Site landing screen with the Visión Moderna name over triangles"
+  - src: ../../../assets/images/projects/modern-vision/building.webp
+    alt: "Paginated list of construction works with photographs"
+  - src: ../../../assets/images/projects/modern-vision/carousel.webp
+    alt: "Building page with a photo gallery and technical data"
+  - src: ../../../assets/images/projects/modern-vision/contact.webp
+    alt: "Dialog with the contact form"
+  - src: ../../../assets/images/projects/modern-vision/team-hide.webp
+    alt: "Team page with portraits, with names blurred"
 featured: false
 year: 2023
 role: "Frontend Developer"

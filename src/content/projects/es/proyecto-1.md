@@ -6,6 +6,17 @@ stack:
   - skill-15
   - skill-26
 cover: ../../../assets/images/projects/inbus-app/banner.webp
+gallery:
+  - src: ../../../assets/images/projects/inbus-app/login.webp
+    alt: "Pantalla de inicio de sesión con correo, contraseña y reCAPTCHA"
+  - src: ../../../assets/images/projects/inbus-app/list-hide.webp
+    alt: "Listado paginado de clientes, con algunos datos difuminados"
+  - src: ../../../assets/images/projects/inbus-app/form-purchase.webp
+    alt: "Formulario de compra con proveedor, tipo de pago, moneda e ítems"
+  - src: ../../../assets/images/projects/inbus-app/form-item.webp
+    alt: "Formulario de creación de ítem, en la pestaña de datos avanzados"
+  - src: ../../../assets/images/projects/inbus-app/form-user.webp
+    alt: "Formulario de creación de usuario con sucursal y rol"
 featured: true
 order: 1
 year: 2021
