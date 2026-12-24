@@ -1,6 +1,6 @@
 # SPEC 08 — Carrusel de capturas en el detalle de proyecto
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 02
 > **Date:** 2026-12-24
 > **Objective:** Mostrar en el detalle de un proyecto un carrusel opcional con varias capturas, sin cambiar nada en los proyectos que no lo declaren.
@@ -109,20 +109,20 @@ Cada paso deja el sitio compilando.
 
 ## Criterios de aceptación
 
-- [ ] `pnpm lint`, `pnpm check`, `pnpm test` y `pnpm build` pasan.
-- [ ] Un proyecto sin `gallery` genera el mismo detalle que antes.
-- [ ] Una entrada sin `src` o sin `alt` hace fallar el build.
-- [ ] Los 7 proyectos muestran el carrusel en es y en, con la portada primero y el número de imágenes de la tabla más una.
-- [ ] Los botones avanzan y retroceden, y se desactivan en los extremos.
-- [ ] El contador coincide con la imagen visible, también al deslizar.
-- [ ] La altura de la página no cambia al pasar de imagen.
-- [ ] Las capturas verticales de `proyecto-5` se ven completas y centradas.
-- [ ] Los botones se alcanzan con Tab, se activan con Enter y Espacio, muestran foco visible y tienen nombre accesible en el idioma de la página.
-- [ ] A 360, 390, 768 y 1280 px no hay scroll horizontal en la página.
-- [ ] Sin JavaScript se pueden ver todas las imágenes y no aparecen botones ni contador.
-- [ ] Con `prefers-reduced-motion`, el cambio de imagen no se anima.
-- [ ] Las tarjetas del Home y del listado no cambian.
-- [ ] Ningún componente contiene colores hexadecimales.
+- [x] `pnpm lint`, `pnpm check`, `pnpm test` y `pnpm build` pasan.
+- [x] Un proyecto sin `gallery` genera el mismo detalle que antes.
+- [x] Una entrada sin `src` o sin `alt` hace fallar el build.
+- [x] Los 7 proyectos muestran el carrusel en es y en, con la portada primero y el número de imágenes de la tabla más una.
+- [x] Los botones avanzan y retroceden, y se desactivan en los extremos.
+- [x] El contador coincide con la imagen visible, también al deslizar.
+- [x] La altura de la página no cambia al pasar de imagen.
+- [x] Las capturas verticales de `proyecto-5` se ven completas y centradas.
+- [x] Los botones se alcanzan con Tab, se activan con Enter y Espacio, muestran foco visible y tienen nombre accesible en el idioma de la página.
+- [x] A 360, 390, 768 y 1280 px no hay scroll horizontal en la página.
+- [x] Sin JavaScript se pueden ver todas las imágenes y no aparecen botones ni contador.
+- [x] Con `prefers-reduced-motion`, el cambio de imagen no se anima.
+- [x] Las tarjetas del Home y del listado no cambian.
+- [x] Ningún componente contiene colores hexadecimales.
 
 ## Decisiones
 
