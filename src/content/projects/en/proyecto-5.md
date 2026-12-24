@@ -30,6 +30,6 @@ year: 2022
 role: "Frontend Developer"
 ---
 
-# The problem
+## The problem
 
 A mobile application was required for managing orders and sales for a company, with an intuitive user interface and complete functionality.

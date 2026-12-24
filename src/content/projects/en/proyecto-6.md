@@ -23,6 +23,6 @@ year: 2023
 role: "Frontend Developer"
 ---
 
-# The problem
+## The problem
 
 Showing the work of architecture professionals in an attractive and functional way for users, allowing for an intuitive and pleasant browsing experience.
