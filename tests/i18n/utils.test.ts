@@ -57,6 +57,12 @@ describe("useTranslations", () => {
 });
 
 describe("getPathInLang", () => {
+  it("goes from the 404 page to the other language's home", () => {
+    expect(getPathInLang(url("/404/"), "en")).toBe("/en/");
+    expect(getPathInLang(url("/404.html"), "en")).toBe("/en/");
+    expect(getPathInLang(url("/en/404/"), "es")).toBe("/");
+  });
+
   it("adds the prefix when going from the default language", () => {
     expect(getPathInLang(url("/blog"), "en")).toBe("/en/blog");
     expect(getPathInLang(url("/"), "en")).toBe("/en/");

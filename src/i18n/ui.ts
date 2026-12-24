@@ -39,6 +39,11 @@ export const ui = {
       "Proyectos de Mauro Moya, desarrollador de software en La Paz, Bolivia: ERP, facturación, gestión de clínicas, sitios web y una app móvil.",
     "projects.list.empty": "Todavía no hay proyectos publicados.",
 
+    "notFound.metaTitle": "Página no encontrada · Mauro Moya",
+    "notFound.title": "Página no encontrada",
+    "notFound.text": "La página que buscas no existe o cambió de dirección.",
+    "notFound.home": "Volver al inicio",
+
     "project.breadcrumb": "Migas de pan",
     "project.home": "inicio",
     "project.projects": "proyectos",
@@ -141,6 +146,12 @@ export const ui = {
     "projects.list.metaDescription":
       "Projects by Mauro Moya, a software developer in La Paz, Bolivia: ERP, billing, clinic management, websites and a mobile app.",
     "projects.list.empty": "There are no published projects yet.",
+
+    "notFound.metaTitle": "Page not found · Mauro Moya",
+    "notFound.title": "Page not found",
+    "notFound.text":
+      "The page you are looking for does not exist or has moved.",
+    "notFound.home": "Back to home",
 
     "project.breadcrumb": "Breadcrumb",
     "project.home": "home",

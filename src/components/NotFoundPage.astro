@@ -1,0 +1,53 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Footer from "./sections/Footer.astro";
+import HeroPoster from "./sections/HeroPoster.astro";
+import Nav from "./sections/Nav.astro";
+import Button from "./ui/Button.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  getLangFromUrl,
+  getProjectsPath,
+  useTranslations,
+} from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<!-- Shared by /404 and /en/404: same layout as the home hero -->
+<BaseLayout title={t("notFound.metaTitle")} noindex>
+  <Nav />
+  <main id="contenido" tabindex="-1">
+    <section class="mx-auto flex max-w-300 flex-wrap items-center gap-6 px-5 pt-8 pb-10 md:gap-14 md:px-8 md:pt-9 md:pb-22">
+      <div class="min-w-0 flex-[1_1_300px]">
+        <h1 class="mb-3.5 font-display text-[2.5rem] leading-[1.05] font-bold tracking-[-0.02em] md:text-5xl">
+          {t("notFound.title")}
+        </h1>
+        <p class="mb-6 max-w-100 text-body text-text-muted md:mb-8 md:text-lg">
+          {t("notFound.text")}
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <Button href={getRelativeLocaleUrl(lang, "/")} class="max-md:w-full">
+            {t("notFound.home")}
+          </Button>
+          <Button
+            variant="secondary"
+            href={getProjectsPath(lang)}
+            class="max-md:w-full"
+          >
+            {t("projects.viewAll")}
+          </Button>
+        </div>
+      </div>
+      <div class="min-w-0 flex-[2_1_600px]">
+        <div class="overflow-hidden rounded-2xl border border-border bg-bg-deep md:rounded-[20px] md:p-4">
+          <div class="max-md:h-47.5 max-md:bg-scene-dark max-md:*:h-full">
+            <HeroPoster label={t("hero.posterLabel")} />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
