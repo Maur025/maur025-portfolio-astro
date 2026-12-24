@@ -1,11 +1,35 @@
 // @ts-check
+import { rename, rmdir } from "node:fs/promises";
 import { defineConfig, fontProviders } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
+
+/**
+ * Cloudflare serves the closest `404.html`, but Astro only writes that name at
+ * the root: the English one comes out as `en/404/index.html`. The build fails if
+ * that file is not there.
+ *
+ * @returns {import("astro").AstroIntegration}
+ */
+function localized404() {
+  return {
+    name: "localized-404",
+    hooks: {
+      "astro:build:done": async ({ dir }) => {
+        await rename(
+          new URL("en/404/index.html", dir),
+          new URL("en/404.html", dir),
+        );
+        await rmdir(new URL("en/404/", dir));
+      },
+    },
+  };
+}
 
 // https://astro.build/config
 export default defineConfig({
   // Used to build absolute URLs: canonical, hreflang, sitemap and social cards
   site: "https://maur025.dev",
+  integrations: [localized404()],
   // Spanish is the default language and has no URL prefix; English lives under /en/
   i18n: {
     locales: ["es", "en"],
