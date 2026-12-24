@@ -106,11 +106,11 @@ El enlace a los proyectos reutiliza `projects.viewAll`.
 
 ### Imagen al compartir
 
-| Página                               | Imagen                                 |
-| ------------------------------------ | -------------------------------------- |
-| Home, listado, sobre mí, habilidades | General                                |
-| Proyecto con `cover`                 | Portada recortada a 1200 × 630, en JPG |
-| Proyecto sin `cover`                 | General, aunque tenga `gallery`        |
+| Página                                   | Imagen                                 |
+| ---------------------------------------- | -------------------------------------- |
+| Home, listado, sobre mí, habilidades     | General                                |
+| Proyecto con `cover` de 1200 × 630 o más | Portada recortada a 1200 × 630, en JPG |
+| Proyecto sin `cover` o con una menor     | General, aunque tenga `gallery`        |
 
 La general es `src/assets/images/og/default.png`, de 1200 × 630: logotipo y «Mauro Moya» centrados sobre el fondo oscuro del sitio. No lleva texto traducible, así que sirve para los dos idiomas.
 
