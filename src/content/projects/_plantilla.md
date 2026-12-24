@@ -22,7 +22,7 @@ category: personal
 
 # ─── OPCIONALES ──────────────────────────────────────────────────
 # Los campos de este bloque que no se traducen (featured, order, stack, cover,
-# repo, demo, year) conviene que sean iguales en es/ y en/.
+# gallery, repo, demo, year) conviene que sean iguales en es/ y en/.
 
 # Muestra el proyecto en el Home (máximo 3). Debe coincidir en es/ y en/.
 # featured: true
@@ -43,8 +43,18 @@ category: personal
 #   - skill-03
 
 # Captura: guarda la imagen en src/assets/ y pon su ruta relativa a es/ o en/.
-# Se recorta a 16:9 en la tarjeta y a 21:9 en el detalle.
+# Se recorta a 16:9 en la tarjeta y a 21:9 en el detalle (con gallery, ver abajo,
+# se muestra completa).
 # cover: ../../../assets/mi-proyecto.png
+
+# Más capturas: el detalle las muestra en un carrusel, después de la portada y en
+# este orden, cada una completa en una caja 2.1:1. No repitas aquí la portada.
+# "src" y "alt" son obligatorios; escribe "alt" en el idioma de la carpeta,
+# describiendo lo que se ve. Antes de publicar, revisa que ninguna captura
+# muestre datos confidenciales.
+# gallery:
+#   - src: ../../../assets/mi-proyecto-login.png
+#     alt: "[Qué se ve en la captura]"
 
 # URLs completas, con https://
 # repo: https://github.com/usuario/repositorio

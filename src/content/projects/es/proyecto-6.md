@@ -7,6 +7,17 @@ stack:
   - skill-15
   - skill-17
 cover: ../../../assets/images/projects/modern-vision/banner.webp
+gallery:
+  - src: ../../../assets/images/projects/modern-vision/index.webp
+    alt: "Portada del sitio con el nombre Visión Moderna sobre triángulos"
+  - src: ../../../assets/images/projects/modern-vision/building.webp
+    alt: "Listado paginado de obras de construcción con fotografías"
+  - src: ../../../assets/images/projects/modern-vision/carousel.webp
+    alt: "Ficha de un edificio con galería de fotos y datos técnicos"
+  - src: ../../../assets/images/projects/modern-vision/contact.webp
+    alt: "Ventana con el formulario de contacto"
+  - src: ../../../assets/images/projects/modern-vision/team-hide.webp
+    alt: "Página del equipo con retratos, con los nombres difuminados"
 featured: false
 year: 2023
 role: "Frontend Developer"

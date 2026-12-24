@@ -43,6 +43,10 @@ const projects = defineCollection({
       // Optional
       stack: z.array(reference("skills")).default([]),
       cover: image().optional(),
+      // Carousel of the detail page, shown after `cover`, in this order
+      gallery: z
+        .array(z.object({ src: image(), alt: z.string().min(1) }))
+        .default([]),
       repo: z.url().optional(),
       demo: z.url().optional(),
       featured: z.boolean().default(false),

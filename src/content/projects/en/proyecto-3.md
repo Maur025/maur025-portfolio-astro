@@ -7,6 +7,15 @@ stack:
   - skill-15
   - skill-17
 cover: ../../../assets/images/projects/epic-travel-web-page/banner.webp
+gallery:
+  - src: ../../../assets/images/projects/epic-travel-web-page/dashboard-down.webp
+    alt: "Destinations section with the Uyuni Salt Flat and the Death Road"
+  - src: ../../../assets/images/projects/epic-travel-web-page/list-tours.webp
+    alt: "Tour list with filters by modality, country, duration and category"
+  - src: ../../../assets/images/projects/epic-travel-web-page/form-tickets.webp
+    alt: "Flight ticket request form"
+  - src: ../../../assets/images/projects/epic-travel-web-page/contact.webp
+    alt: "Contact form and main office address"
 featured: true
 order: 2
 year: 2023

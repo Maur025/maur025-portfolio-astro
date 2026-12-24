@@ -7,6 +7,15 @@ stack:
   - skill-15
   - skill-17
 cover: ../../../assets/images/projects/epic-travel-web-page/banner.webp
+gallery:
+  - src: ../../../assets/images/projects/epic-travel-web-page/dashboard-down.webp
+    alt: "Sección de destinos con el Salar de Uyuni y el Camino de la Muerte"
+  - src: ../../../assets/images/projects/epic-travel-web-page/list-tours.webp
+    alt: "Listado de tours con filtros por modalidad, país, duración y categoría"
+  - src: ../../../assets/images/projects/epic-travel-web-page/form-tickets.webp
+    alt: "Formulario para solicitar pasajes aéreos"
+  - src: ../../../assets/images/projects/epic-travel-web-page/contact.webp
+    alt: "Formulario de contacto y dirección de la oficina principal"
 featured: true
 order: 2
 year: 2023
