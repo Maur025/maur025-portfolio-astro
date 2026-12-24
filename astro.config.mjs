@@ -1,6 +1,7 @@
 // @ts-check
 import { rename, rmdir } from "node:fs/promises";
 import { defineConfig, fontProviders } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
 /**
@@ -29,7 +30,12 @@ function localized404() {
 export default defineConfig({
   // Used to build absolute URLs: canonical, hreflang, sitemap and social cards
   site: "https://maur025.dev",
-  integrations: [localized404()],
+  integrations: [
+    // No `i18n` option: it does not know the translated segments, and the
+    // hreflang links of each page already pair the languages
+    sitemap({ filter: (page) => !/\/404\/?$/.test(page) }),
+    localized404(),
+  ],
   // Spanish is the default language and has no URL prefix; English lives under /en/
   i18n: {
     locales: ["es", "en"],
