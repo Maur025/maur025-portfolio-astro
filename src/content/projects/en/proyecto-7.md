@@ -20,7 +20,7 @@ gallery:
     alt: "Product inventory with stock and turnover"
   - src: ../../../assets/images/projects/mythrils-clinic-project/products.webp
     alt: "Purchase request for supplies"
-  - src: ../../../assets/images/projects/mythrils-clinic-project/Financial.webp
+  - src: ../../../assets/images/projects/mythrils-clinic-project/financial.webp
     alt: "Bar and line chart in the finance module"
   - src: ../../../assets/images/projects/mythrils-clinic-project/extract-list.webp
     alt: "Income statement entries with totals"
@@ -30,7 +30,7 @@ gallery:
     alt: "Monthly expense plan with a form and a list"
   - src: ../../../assets/images/projects/mythrils-clinic-project/payments.webp
     alt: "Pending payment with payee, description and amount"
-  - src: ../../../assets/images/projects/mythrils-clinic-project/Campaign.webp
+  - src: ../../../assets/images/projects/mythrils-clinic-project/campaign.webp
     alt: "Marketing campaigns with audience, date and reach"
   - src: ../../../assets/images/projects/mythrils-clinic-project/new-diffusion.webp
     alt: "New post targeted by interests and ages"

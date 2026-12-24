@@ -19,7 +19,7 @@ gallery:
     alt: "Inventario de productos con existencias y rotación"
   - src: ../../../assets/images/projects/mythrils-clinic-project/products.webp
     alt: "Solicitud de compra de insumos"
-  - src: ../../../assets/images/projects/mythrils-clinic-project/Financial.webp
+  - src: ../../../assets/images/projects/mythrils-clinic-project/financial.webp
     alt: "Gráfico de barras y líneas en el módulo financiero"
   - src: ../../../assets/images/projects/mythrils-clinic-project/extract-list.webp
     alt: "Extracto de ingresos con los totales"
@@ -29,7 +29,7 @@ gallery:
     alt: "Plan de gastos mensual con formulario y lista"
   - src: ../../../assets/images/projects/mythrils-clinic-project/payments.webp
     alt: "Pago pendiente con beneficiario, concepto y monto"
-  - src: ../../../assets/images/projects/mythrils-clinic-project/Campaign.webp
+  - src: ../../../assets/images/projects/mythrils-clinic-project/campaign.webp
     alt: "Campañas de marketing con su público, fecha y alcance"
   - src: ../../../assets/images/projects/mythrils-clinic-project/new-diffusion.webp
     alt: "Nueva publicación segmentada por intereses y edades"
