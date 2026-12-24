@@ -226,6 +226,16 @@ Cada radio corresponde a un objeto. El papel es casi recto (4px), los chips 6px,
 
 Los bordes son de 1px en contenedores y de 1.5px en botones y cajas sobre papel. La inclinación de ±1.2° es exclusiva de las hojas.
 
+## Motion
+
+El movimiento explica un cambio de estado; no decora. Dura entre 150 y 250ms, con salida suave y sin rebotes.
+
+- **Color:** enlaces y bordes cambian en 150ms.
+- **Cambio de página:** fundido de 200ms (View Transitions entre documentos, sin JavaScript). Desde `md`, el subrayado de la navegación se desliza al enlace nuevo. Sin soporte del navegador, el cambio es directo.
+- **Abrir y cerrar:** el menú móvil y las hojas de certificado crecen en altura; el panel de skills entra y sale desde abajo; la ficha nueva aparece con un fundido.
+- Nada se anima al cargar la página.
+- Con `prefers-reduced-motion` no hay transiciones ni fundidos: la regla global de `global.css` las anula, y las animaciones hechas con JavaScript deben comprobarlo por su cuenta.
+
 ## Components
 
 Objetos del cuarto con comportamiento de interfaz convencional.

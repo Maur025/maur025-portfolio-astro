@@ -22,7 +22,7 @@ const tilts = ["left", "right", "none"] as const;
       class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-3.5 md:auto-rows-fr md:gap-5"
     >
       {certifications.map(({ id, data }, index) => (
-        <li class="flex data-open:relative data-open:z-20">
+        <li class="flex data-open:relative data-open:not-data-closing:z-20 data-closing:z-10">
           <Sheet
             tilt={tilts[index % tilts.length]}
             class="relative flex grow flex-col max-md:p-5 in-data-open:absolute in-data-open:inset-x-0 in-data-open:top-0 in-data-open:min-h-full has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-3 has-[button:focus-visible]:outline-interactive"
@@ -72,17 +72,55 @@ const tilts = ["left", "right", "none"] as const;
   const list = document.querySelector<HTMLUListElement>("[data-cert-list]");
 
   if (list) {
-    const getOpen = () => list.querySelector<HTMLLIElement>("li[data-open]");
+    // A sheet that is closing is no longer expanded, but keeps `data-open` until it ends
+    const getOpen = () =>
+      list
+        .querySelector("[data-cert-toggle][aria-expanded='true']")
+        ?.closest("li");
     const getToggle = (cell: Element) =>
       cell.querySelector<HTMLButtonElement>("[data-cert-toggle]")!;
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const animations = new WeakMap<Element, Animation>();
+
     // The open sheet leaves the flow; its cell keeps the height so nothing moves
-    const setOpen = (cell: HTMLLIElement, open: boolean) => {
-      cell.style.height = open
-        ? `${cell.getBoundingClientRect().height}px`
-        : "";
-      cell.toggleAttribute("data-open", open);
+    const setOpen = (cell: HTMLLIElement, open: boolean, animate = true) => {
+      const title = cell.querySelector<HTMLElement>("[data-cert-title]")!;
+      // Read before cancelling, so an interrupted animation resumes from here.
+      // `offset*` ignores the tilt of the sheet.
+      const from = title.offsetHeight;
+      animations.get(title)?.cancel();
+
+      if (open && !cell.hasAttribute("data-open")) {
+        cell.style.height = `${cell.getBoundingClientRect().height}px`;
+        cell.setAttribute("data-open", "");
+      }
+      cell.toggleAttribute("data-closing", !open);
       getToggle(cell).setAttribute("aria-expanded", String(open));
+
+      const settle = () => {
+        title.style.overflow = "";
+        if (open) return;
+        cell.removeAttribute("data-open");
+        cell.removeAttribute("data-closing");
+        cell.style.height = "";
+      };
+      if (!animate || reducedMotion.matches) return settle();
+
+      // Closed, the title takes the two lines of its clamp
+      const to = open
+        ? title.offsetHeight
+        : parseFloat(getComputedStyle(title).lineHeight) * 2;
+      title.style.overflow = "hidden";
+      const animation = title.animate(
+        { height: [`${from}px`, `${to}px`] },
+        { duration: 220, easing: "ease-out", fill: "forwards" },
+      );
+      animation.onfinish = () => {
+        settle();
+        animation.cancel();
+      };
+      animations.set(title, animation);
     };
 
     // On the document, to also catch the clicks that close the open sheet
@@ -93,7 +131,7 @@ const tilts = ["left", "right", "none"] as const;
 
       // The button's ::after covers the sheet, so any click on it lands here
       const cell = target.closest("[data-cert-toggle]")?.closest("li");
-      if (cell) setOpen(cell, !cell.hasAttribute("data-open"));
+      if (cell) setOpen(cell, cell !== opened);
     });
 
     document.addEventListener("keydown", (event) => {
@@ -122,8 +160,11 @@ const tilts = ["left", "right", "none"] as const;
       if (entry.contentRect.width === width) return;
       width = entry.contentRect.width;
       // Its frozen height belongs to the old width
-      const opened = getOpen();
-      if (opened) setOpen(opened, false);
+      for (const cell of list.querySelectorAll<HTMLLIElement>(
+        "li[data-open]",
+      )) {
+        setOpen(cell, false, false);
+      }
       markClamped();
     }).observe(list);
 
