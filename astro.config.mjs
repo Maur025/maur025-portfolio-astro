@@ -4,6 +4,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
+  // Used to build absolute URLs: canonical, hreflang, sitemap and social cards
+  site: "https://maur025.dev",
   // Spanish is the default language and has no URL prefix; English lives under /en/
   i18n: {
     locales: ["es", "en"],

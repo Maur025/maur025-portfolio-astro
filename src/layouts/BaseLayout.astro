@@ -1,7 +1,7 @@
 ---
 import { Font } from "astro:assets";
 import "../styles/global.css";
-import { defaultLang } from "../i18n/ui";
+import { defaultLang, type Lang } from "../i18n/ui";
 import {
   getLangFromUrl,
   getPathInLang,
@@ -19,11 +19,16 @@ const t = useTranslations(lang);
 const { title = t("site.title"), description = t("site.description") } =
   Astro.props;
 
+// Built from the path alone, so query strings such as ?skill= are left out
+const absoluteUrlInLang = (targetLang: Lang) =>
+  new URL(getPathInLang(Astro.url, targetLang), Astro.site).href;
+
+const canonicalHref = absoluteUrlInLang(lang);
 const alternates = supportedLangs.map((alternateLang) => ({
   hreflang: alternateLang,
-  href: getPathInLang(Astro.url, alternateLang),
+  href: absoluteUrlInLang(alternateLang),
 }));
-const defaultAlternateHref = getPathInLang(Astro.url, defaultLang);
+const defaultAlternateHref = absoluteUrlInLang(defaultLang);
 ---
 
 <!doctype html>
@@ -36,6 +41,7 @@ const defaultAlternateHref = getPathInLang(Astro.url, defaultLang);
     <link rel="icon" href="/favicon.ico" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalHref} />
     {alternates.map(({ hreflang, href }) => (
       <link rel="alternate" hreflang={hreflang} href={href} />
     ))}
