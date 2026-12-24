@@ -30,7 +30,8 @@ function projectSchema() {
   const schema = collections.projects.schema as unknown as (ctx: {
     image: () => z.ZodType;
   }) => z.ZodType;
-  return schema({ image: () => z.any() });
+  // A string stands in for the image, so a missing path is rejected
+  return schema({ image: () => z.string() });
 }
 
 describe("skills schema", () => {
@@ -95,6 +96,7 @@ describe("projects schema", () => {
     expect(projectSchema().parse(valid)).toEqual({
       ...valid,
       stack: [],
+      gallery: [],
       featured: false,
       decisions: [],
       metrics: [],
@@ -140,6 +142,26 @@ describe("projects schema", () => {
     expect(projectSchema().safeParse({ ...valid, demo: "nope" }).success).toBe(
       false,
     );
+  });
+
+  it("accepts gallery images in the order they are written", () => {
+    const gallery = [
+      { src: "login.webp", alt: "Login screen" },
+      { src: "home.webp", alt: "Home screen" },
+    ];
+    expect(projectSchema().parse({ ...valid, gallery })).toMatchObject({
+      gallery,
+    });
+  });
+
+  it.each([
+    ["without src", { alt: "Login screen" }],
+    ["without alt", { src: "login.webp" }],
+    ["with an empty alt", { src: "login.webp", alt: "" }],
+  ])("rejects a gallery image %s", (_case, image) => {
+    expect(
+      projectSchema().safeParse({ ...valid, gallery: [image] }).success,
+    ).toBe(false);
   });
 
   it("requires at least one architecture node", () => {
