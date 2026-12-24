@@ -2,6 +2,7 @@
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
+import Arrow from "../../ui/Arrow.astro";
 
 interface Props {
   images: { src: ImageMetadata; alt: string }[];
@@ -10,6 +11,11 @@ interface Props {
 
 const { images, class: className } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
+
+// `aria-disabled` rather than `disabled`: the button keeps the keyboard focus
+// when the last image is reached
+const buttonClasses =
+  "inline-flex size-11 cursor-pointer items-center justify-center rounded-xl border-[1.5px] border-border-control text-text transition-colors hover:border-interactive aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:border-border-control";
 ---
 
 <!-- Native horizontal scroll with snap, so it works without JavaScript -->
@@ -30,4 +36,31 @@ const t = useTranslations(getLangFromUrl(Astro.url));
       </li>
     ))}
   </ul>
+  <!-- The controls need the script, so they only show when it can run -->
+  {images.length > 1 && (
+    <div class="mt-3 hidden items-center justify-between gap-3 [@media(scripting:enabled)]:flex">
+      <p class="font-mono text-mono text-text-muted" aria-live="polite">
+        <span data-gallery-current>1</span> / {images.length}
+      </p>
+      <div class="flex gap-3">
+        <button
+          type="button"
+          data-gallery-previous
+          aria-label={t("project.gallery.previous")}
+          aria-disabled="true"
+          class={buttonClasses}
+        >
+          <Arrow direction="left" />
+        </button>
+        <button
+          type="button"
+          data-gallery-next
+          aria-label={t("project.gallery.next")}
+          class={buttonClasses}
+        >
+          <Arrow />
+        </button>
+      </div>
+    </div>
+  )}
 </div>
