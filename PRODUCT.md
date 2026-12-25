@@ -30,12 +30,12 @@ Portafolio personal de Mauro Eduardo Moya Palli: presenta su perfil, proyectos, 
 ## Capabilities and Constraints
 
 - Bilingüe: español por defecto sin prefijo, inglés bajo `/en/`; sin redirección automática por idioma.
-- Secciones: home, lista y detalle de proyectos, sobre mí, habilidades. Pendientes: CV en PDF, página 404, escena 3D.
-- Sitio estático en Astro, sin CMS: el contenido vive en Content Collections y JSON versionados en Git. Hosting previsto: Cloudflare.
+- Secciones: home, lista y detalle de proyectos, sobre mí, habilidades. Página 404 propia en cada idioma. Pendientes: CV en PDF, escena 3D.
+- Sitio estático en Astro, sin CMS: el contenido vive en Content Collections y JSON versionados en Git. Hosting: Cloudflare, en `https://maur025.dev` (sin `www`).
 - Si WebGL falla o no está disponible, todo el contenido sigue accesible.
 - Sin modo claro, sin blog y sin sonido en la v1.
 - Los proyectos de empresa se describen sin código ni datos confidenciales.
-- Sin decidir: dominio definitivo y qué proyectos van como caso de estudio.
+- Sin decidir: qué proyectos van como caso de estudio.
 
 ## Brand Commitments
 

@@ -6,7 +6,9 @@
 #        src/content/projects/es/mi-proyecto.md
 #        src/content/projects/en/mi-proyecto.md
 #      El nombre del archivo es la URL: /proyectos/mi-proyecto y
-#      /en/projects/mi-proyecto. Usa minúsculas, sin espacios ni tildes.
+#      /en/projects/mi-proyecto. Usa minúsculas, sin espacios ni tildes, y un
+#      nombre que describa el proyecto. Si lo cambias después, añade las
+#      redirecciones 301 en public/_redirects.
 #   2. Escribe los textos en el idioma de cada carpeta.
 #   3. Rellena los campos obligatorios y descomenta (quita el "#") solo los
 #      opcionales que quieras mostrar. Lo que no pongas, no aparece.
@@ -22,7 +24,7 @@ category: personal
 
 # ─── OPCIONALES ──────────────────────────────────────────────────
 # Los campos de este bloque que no se traducen (featured, order, stack, cover,
-# repo, demo, year) conviene que sean iguales en es/ y en/.
+# gallery, repo, demo, year) conviene que sean iguales en es/ y en/.
 
 # Muestra el proyecto en el Home (máximo 3). Debe coincidir en es/ y en/.
 # featured: true
@@ -43,8 +45,20 @@ category: personal
 #   - skill-03
 
 # Captura: guarda la imagen en src/assets/ y pon su ruta relativa a es/ o en/.
-# Se recorta a 16:9 en la tarjeta y a 21:9 en el detalle.
+# Se recorta a 16:9 en la tarjeta y a 21:9 en el detalle (con gallery, ver abajo,
+# se muestra completa).
+# También es la imagen al compartir el enlace, recortada a 1200 × 630. Si es
+# más pequeña (o no hay cover), se comparte la imagen general del sitio.
 # cover: ../../../assets/mi-proyecto.png
+
+# Más capturas: el detalle las muestra en un carrusel, después de la portada y en
+# este orden, cada una completa en una caja 2.1:1. No repitas aquí la portada.
+# "src" y "alt" son obligatorios; escribe "alt" en el idioma de la carpeta,
+# describiendo lo que se ve. Antes de publicar, revisa que ninguna captura
+# muestre datos confidenciales.
+# gallery:
+#   - src: ../../../assets/mi-proyecto-login.png
+#     alt: "[Qué se ve en la captura]"
 
 # URLs completas, con https://
 # repo: https://github.com/usuario/repositorio

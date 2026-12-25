@@ -46,6 +46,11 @@ export function getPathInLang(url: URL, targetLang: Lang): string {
       ? url.pathname.slice(prefix.length)
       : url.pathname;
 
+  // A missing page has no translation: offer the other language's home
+  if (/^\/404(\.html|\/)?$/.test(pathWithoutLang)) {
+    return getRelativeLocaleUrl(targetLang, "/");
+  }
+
   const segments = pathWithoutLang.split("/");
   const section = translatedSegments.find(
     (names) => names[currentLang] === segments[1],

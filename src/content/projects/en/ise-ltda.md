@@ -7,11 +7,16 @@ stack:
   - skill-15
   - skill-17
 cover: ../../../assets/images/projects/ise-ltda/banner.webp
+gallery:
+  - src: ../../../assets/images/projects/ise-ltda/line-green.webp
+    alt: "Header of the Línea Verde (green line) page"
+  - src: ../../../assets/images/projects/ise-ltda/contact.webp
+    alt: "Contact section with company details and a form"
 featured: false
 year: 2023
 role: "Frontend Developer"
 ---
 
-# The problem
+## The problem
 
 Showing the company's products in an attractive and functional way for users, allowing for an intuitive and pleasant browsing experience.

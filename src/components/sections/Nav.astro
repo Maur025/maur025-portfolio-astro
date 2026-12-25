@@ -99,27 +99,36 @@ const mobileControl =
         </svg>
       </button>
     </div>
-    <ul
-      id="nav-menu"
-      class="flex grow flex-wrap gap-1 max-md:basis-full max-md:flex-col [@media(scripting:enabled)]:max-md:not-data-open:hidden"
-    >
-      {links.map(({ href, label, isCurrent }) => (
-        <li>
-          <a
-            href={href}
-            aria-current={isCurrent ? "page" : undefined}
-            class:list={[
-              "inline-flex min-h-11 items-center px-3.5 hover:text-interactive-hover max-md:flex",
-              isCurrent
-                ? "border-b-2 border-interactive text-interactive"
-                : "text-text",
-            ]}
-          >
-            {label}
-          </a>
-        </li>
-      ))}
-    </ul>
+    <!-- Animates the mobile menu height; the negative margin cancels the row gap while closed -->
+    <div class="grid grow grid-rows-[1fr] max-md:basis-full max-md:transition-[grid-template-rows,margin,visibility] max-md:duration-200 [@media(scripting:enabled)]:max-md:not-has-data-open:invisible [@media(scripting:enabled)]:max-md:not-has-data-open:-mt-3 [@media(scripting:enabled)]:max-md:not-has-data-open:grid-rows-[0fr]">
+      <ul
+        id="nav-menu"
+        class="flex flex-wrap gap-1 max-md:min-h-0 max-md:flex-col max-md:overflow-hidden"
+      >
+        {links.map(({ href, label, isCurrent }) => (
+          <li>
+            <!-- Inset ring on mobile: the collapsing list would clip an outer one -->
+            <a
+              href={href}
+              aria-current={isCurrent ? "page" : undefined}
+              class:list={[
+                "relative inline-flex min-h-11 items-center px-3.5 hover:text-interactive-hover max-md:flex max-md:focus-visible:-outline-offset-2",
+                isCurrent ? "text-interactive" : "text-text",
+              ]}
+            >
+              {label}
+              {isCurrent && (
+                <span
+                  data-nav-underline
+                  aria-hidden="true"
+                  class="absolute inset-x-0 bottom-0 h-0.5 bg-interactive md:[view-transition-name:nav-underline]"
+                />
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
     <div class="hidden items-center gap-3 md:flex">
       <GlobeIcon class="text-text-muted" />
       <div
@@ -169,6 +178,18 @@ const mobileControl =
 <script>
   const toggle = document.querySelector<HTMLButtonElement>("#nav-toggle");
   const menu = document.querySelector<HTMLUListElement>("#nav-menu");
+  const underline = document.querySelector<HTMLElement>("[data-nav-underline]");
+
+  // Leaving from further down the page, the underline would fly in from above
+  window.addEventListener("pageswap", () => {
+    if (underline && underline.getBoundingClientRect().bottom < 0) {
+      underline.style.viewTransitionName = "none";
+    }
+  });
+  // A page restored from the back/forward cache gets its name back
+  window.addEventListener("pageshow", () => {
+    underline?.style.removeProperty("view-transition-name");
+  });
 
   if (toggle && menu) {
     const isOpen = () => toggle.getAttribute("aria-expanded") === "true";

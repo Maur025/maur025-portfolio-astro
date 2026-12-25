@@ -29,13 +29,22 @@ CI (`.github/workflows/ci.yml`, Node 26) runs lint → check → test → build.
 
 ## Architecture
 
-Static Astro 7 site, Tailwind v4, no UI framework and no CMS. Client JS is limited to small inline `<script>`s (mobile menu in `Nav.astro`, skill card in `SkillsPage.astro`, certificate sheets in `sections/about/Certifications.astro`). The 3D room described in the README is planned, not implemented; neither are the CV PDFs nor the 404 page.
+Static Astro 7 site, Tailwind v4, no UI framework and no CMS. Client JS is limited to small inline `<script>`s (mobile menu in `Nav.astro`, skill card in `SkillsPage.astro`, certificate sheets in `sections/about/Certifications.astro`, screenshot carousel in `sections/project/Gallery.astro`). The 3D room described in the README is planned, not implemented; neither are the CV PDFs.
 
 ### One component per page, two thin routes
 
 Spanish is the default (no prefix), English lives under `/en/`. Each file in `src/pages/` only renders a shared component from `src/components/` (`HomePage`, `ProjectsPage`, ...); `[slug].astro` also does `getStaticPaths` for its language. Components receive no `lang` prop: they derive it with `getLangFromUrl(Astro.url)`.
 
 URL segments are translated (`/sobre-mi` ↔ `/en/about`, `/proyectos` ↔ `/en/projects`, `/habilidades` ↔ `/en/skills`). The mapping lives in `src/i18n/utils.ts`, which drives the language switcher and `hreflang` links. A new section needs its segment there, a path helper, and a page file in both `pages/` and `pages/en/`. Never hardcode internal paths; use those helpers.
+
+### SEO and 404
+
+- `layouts/BaseLayout.astro` writes canonical, `hreflang`, Open Graph and JSON-LD; absolute URLs come from `site` in `astro.config.mjs`. Pages only pass `title`, `description`, `image` and `jsonLd`.
+- The structured data builders are pure functions in `src/lib/seo.ts`. The email is left out of them on purpose.
+- A `cover` smaller than 1200 × 630 is not used when sharing: the page gets `src/assets/images/og/default.png`.
+- Every page has exactly one `<h1>`, so project bodies start at `##` (a test checks it).
+- Each language has its own 404 (`pages/404.astro`, `pages/en/404.astro`). A hook in `astro.config.mjs` moves the English one to `en/404.html`, the file Cloudflare serves.
+- Renaming a project changes its URL: rename both `.md` files and add 301 rules to `public/_redirects` for each language, with and without the trailing slash.
 
 ### Three places for text
 

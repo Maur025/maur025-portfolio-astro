@@ -226,6 +226,16 @@ Cada radio corresponde a un objeto. El papel es casi recto (4px), los chips 6px,
 
 Los bordes son de 1px en contenedores y de 1.5px en botones y cajas sobre papel. La inclinación de ±1.2° es exclusiva de las hojas.
 
+## Motion
+
+El movimiento explica un cambio de estado; no decora. Dura entre 150 y 250ms, con salida suave y sin rebotes.
+
+- **Color:** enlaces y bordes cambian en 150ms.
+- **Cambio de página:** fundido de 200ms (View Transitions entre documentos, sin JavaScript). Desde `md`, el subrayado de la navegación se desliza al enlace nuevo. Sin soporte del navegador, el cambio es directo.
+- **Abrir y cerrar:** el menú móvil y las hojas de certificado crecen en altura; el panel de skills entra y sale desde abajo; la ficha nueva aparece con un fundido.
+- Nada se anima al cargar la página.
+- Con `prefers-reduced-motion` no hay transiciones ni fundidos: la regla global de `global.css` las anula, y las animaciones hechas con JavaScript deben comprobarlo por su cuenta.
+
 ## Components
 
 Objetos del cuarto con comportamiento de interfaz convencional.
@@ -267,6 +277,10 @@ Una hoja con foto de borde `paper-text`, nombre, campos tipo ficha y barras de s
 ### Hoja de certificado que se abre
 
 En "Sobre mí", una hoja con el título cortado lleva una flecha `paper-accent` en la esquina inferior derecha; toda la hoja es clicable. Al abrirse crece hacia abajo por encima de las vecinas, sin mover la rejilla, y la flecha gira hacia arriba (sin animación con `prefers-reduced-motion`). Solo hay una abierta; se cierra al tocarla otra vez, al tocar fuera, con Esc o al cambiar el ancho. El anillo de foco rodea la hoja completa. Las hojas cuyo título cabe no tienen flecha ni responden. Sin JavaScript los títulos se muestran completos.
+
+### Carrusel de capturas
+
+En el detalle de un proyecto con `gallery` ocupa el lugar de la portada, que pasa a ser su primera imagen. Caja 2.1:1 con fondo `surface`, borde `border` y radio 16px; cada captura se ve completa, sin recorte. Debajo, el contador (`2 / 6`) en mono `text-muted` a la izquierda y dos botones de flecha de 44px (borde `border-control`, radio 12px) a la derecha; en los extremos el botón se desactiva sin perder el foco, porque no hay vuelta del final al principio. También se desliza con el dedo, el trackpad o las flechas del teclado. El desplazamiento es suave, e inmediato con `prefers-reduced-motion`. No avanza solo ni lleva miniaturas o puntos. Con una sola imagen no hay controles; sin JavaScript queda el desplazamiento horizontal.
 
 ### Libro abierto (signature)
 

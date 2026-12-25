@@ -6,6 +6,7 @@ import Footer from "./sections/Footer.astro";
 import Nav from "./sections/Nav.astro";
 import Architecture from "./sections/project/Architecture.astro";
 import Decisions from "./sections/project/Decisions.astro";
+import Gallery from "./sections/project/Gallery.astro";
 import Outcome from "./sections/project/Outcome.astro";
 import ProjectPager from "./sections/project/ProjectPager.astro";
 import BrandIcon from "./ui/BrandIcon.astro";
@@ -17,6 +18,7 @@ import {
   useTranslations,
 } from "../i18n/utils";
 import { getProjectSlug, type Project } from "../lib/projects";
+import { buildBreadcrumbList } from "../lib/seo";
 
 interface Props {
   project: Project;
@@ -29,6 +31,7 @@ const {
   category,
   year,
   cover,
+  gallery,
   demo,
   repo,
   role,
@@ -47,6 +50,14 @@ const slug = getProjectSlug(project);
 const skills = await getEntries(stack);
 const { Content, headings } = await render(project);
 const hasBody = Boolean(project.body?.trim());
+
+// The cover opens the carousel, so `gallery` does not repeat it
+const galleryImages = [
+  ...(cover
+    ? [{ src: cover, alt: `${t("project.gallery.cover")}: ${title}` }]
+    : []),
+  ...gallery,
+];
 
 // Every optional field that is missing leaves no trace in the page
 const facts = [
@@ -86,10 +97,25 @@ const tocEntries = [
 const showToc = tocEntries.length > 1;
 const hasFacts = facts.length > 0 || skills.length > 0;
 const hasSidebar = hasFacts || showToc;
+
+const jsonLd = [
+  buildBreadcrumbList(
+    [
+      { name: t("project.home"), path: getRelativeLocaleUrl(lang, "/") },
+      { name: t("project.projects"), path: getProjectsPath(lang) },
+      { name: title, path: getProjectsPath(lang, slug) },
+    ].map(({ name, path }) => ({ name, url: new URL(path, Astro.site) })),
+  ),
+];
 ---
 
 <!-- Shared by /proyectos/[slug] and /en/projects/[slug] -->
-<BaseLayout title={`${title} · Mauro Moya`} description={summary}>
+<BaseLayout
+  title={`${title} · Mauro Moya`}
+  description={summary}
+  image={cover}
+  jsonLd={jsonLd}
+>
   <Nav />
   <main id="contenido" tabindex="-1">
     <article class="mx-auto max-w-300 px-8 pt-12 pb-24 wrap-break-word">
@@ -134,7 +160,9 @@ const hasSidebar = hasFacts || showToc;
         )}
       </header>
 
-      {cover ? (
+      {gallery.length > 0 ? (
+        <Gallery images={galleryImages} class="mb-12" />
+      ) : cover ? (
         <Image
           src={cover}
           alt=""

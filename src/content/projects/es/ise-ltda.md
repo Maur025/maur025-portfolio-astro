@@ -7,6 +7,11 @@ stack:
   - skill-15
   - skill-17
 cover: ../../../assets/images/projects/ise-ltda/banner.webp
+gallery:
+  - src: ../../../assets/images/projects/ise-ltda/line-green.webp
+    alt: "Cabecera de la página de la Línea Verde"
+  - src: ../../../assets/images/projects/ise-ltda/contact.webp
+    alt: "Sección de contacto con datos de la empresa y formulario"
 featured: false
 year: 2023
 role: "Frontend Developer"

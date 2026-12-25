@@ -116,3 +116,21 @@ describe("skills references", () => {
     }
   });
 });
+
+describe("project bodies", () => {
+  const files = ["es", "en"].flatMap((lang) =>
+    readdirSync(`src/content/projects/${lang}`)
+      .filter((file) => file.endsWith(".md"))
+      .map((file) => `src/content/projects/${lang}/${file}`),
+  );
+
+  // The page title is the only <h1>, so body sections start at "##"
+  it.each(files)("%s has no level 1 heading", (path) => {
+    const body = readFileSync(path, "utf-8")
+      // Frontmatter comments and fenced code also use "#"
+      .replace(/^---\n[\s\S]*?\n---\n/, "")
+      .replace(/^(```|~~~)[\s\S]*?^\1/gm, "");
+
+    expect(body).not.toMatch(/^ {0,3}#(\s|$)|<h1[\s>]|^ {0,3}=+\s*$/m);
+  });
+});

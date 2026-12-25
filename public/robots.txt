@@ -1,0 +1,5 @@
+# The domain is also set in astro.config.mjs (site): change both
+User-agent: *
+Allow: /
+
+Sitemap: https://maur025.dev/sitemap-index.xml
