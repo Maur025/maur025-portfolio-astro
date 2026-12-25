@@ -1,5 +1,6 @@
 ---
 title: "Ribercart"
+metaTitle: "Ribercart: app móvil de pedidos y ventas"
 summary: "Aplicación móvil para la gestión de pedidos y ventas de una empresa, colaboré con la interfaz de usuario y funcionalidad."
 category: work
 stack:

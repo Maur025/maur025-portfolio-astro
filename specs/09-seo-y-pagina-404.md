@@ -174,12 +174,18 @@ Cada paso deja el sitio compilando.
 
 **Después de desplegar:**
 
-- [ ] `/noexiste` y `/en/noexiste` devuelven 404 con la página de su idioma.
-- [ ] Las 28 URLs antiguas devuelven 301 a la nueva.
-- [ ] `robots.txt` incluye la línea `Sitemap:` y el sitemap responde 200.
-- [ ] `https://www.maur025.dev/proyectos/` devuelve 301 a `https://maur025.dev/proyectos/`.
-- [ ] `http://maur025.dev/` devuelve 301 o 308 a `https://maur025.dev/`.
-- [ ] La prueba de resultados enriquecidos de Google no da errores en sobre mí ni en un proyecto.
+- [x] `/noexiste` y `/en/noexiste` devuelven 404 con la página de su idioma.
+- [x] Las 28 URLs antiguas devuelven 301 a la nueva.
+- [x] `robots.txt` incluye la línea `Sitemap:` y el sitemap responde 200.
+- [x] `https://www.maur025.dev/proyectos/` devuelve 301 a `https://maur025.dev/proyectos/`.
+- [x] `http://maur025.dev/` devuelve 301 o 308 a `https://maur025.dev/`.
+- [x] La prueba de resultados enriquecidos de Google no da errores en sobre mí ni en un proyecto.
+
+## Cambios tras la revisión en producción (2026-12-24)
+
+- El título del detalle de proyecto usa el campo opcional `metaTitle` (`<metaTitle> · Mauro Moya`); sin él, `title`. Sustituye a la regla anterior.
+- La imagen al compartir ya no exige una portada de 1200 × 630: se recorta a la misma proporción sin ampliar, desde 600 × 315.
+- La prueba de resultados enriquecidos de Google sigue pendiente.
 
 ## Decisiones
 

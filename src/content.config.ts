@@ -41,6 +41,8 @@ const projects = defineCollection({
       category: z.enum(projectCategories),
 
       // Optional
+      // Title for search engines and shared links; `title` if absent
+      metaTitle: z.string().min(1).max(50).optional(),
       stack: z.array(reference("skills")).default([]),
       cover: image().optional(),
       // Carousel of the detail page, shown after `cover`, in this order

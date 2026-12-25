@@ -1,5 +1,6 @@
 ---
 title: "Simpli 7"
+metaTitle: "Simpli 7: gestión de clínicas y citas médicas"
 summary: "Aplicación web para la gestión de clínicas y agendar citas médicas, colaboré con la interfaz de usuario y parte del backend."
 category: work
 stack:

@@ -1,5 +1,6 @@
 ---
 title: "BAP"
+metaTitle: "BAP: billing application"
 summary: "Billing application project, I was responsible for adapting the template and giving functionality to the application."
 category: work
 stack:
