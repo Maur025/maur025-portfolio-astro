@@ -17,6 +17,6 @@ year: 2023
 role: "Frontend Developer"
 ---
 
-# The problem
+## The problem
 
 Showing the company's products in an attractive and functional way for users, allowing for an intuitive and pleasant browsing experience.

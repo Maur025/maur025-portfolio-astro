@@ -43,6 +43,6 @@ year: 2023
 role: "Full Stack Developer"
 ---
 
-# The problem
+## The problem
 
 Required a web application for clinic management and scheduling medical appointments, with an intuitive user interface and complete functionality.

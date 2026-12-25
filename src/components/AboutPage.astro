@@ -1,5 +1,5 @@
 ---
-import { getEntry } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import Footer from "./sections/Footer.astro";
 import Nav from "./sections/Nav.astro";
 import Certifications from "./sections/about/Certifications.astro";
@@ -7,18 +7,29 @@ import ExperienceTimeline from "./sections/about/ExperienceTimeline.astro";
 import Button from "./ui/Button.astro";
 import CharacterSheet from "./ui/CharacterSheet.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import { getAboutPath, getLangFromUrl, useTranslations } from "../i18n/utils";
+import { buildProfilePage } from "../lib/seo";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const profile = await getEntry("profile", "profile");
 const { about } = profile!.data;
+const jsonLd = [
+  buildProfilePage({
+    profile: profile!.data,
+    skills: await getCollection("skills"),
+    lang,
+    site: Astro.site!,
+    url: new URL(getAboutPath(lang), Astro.site),
+  }),
+];
 ---
 
 <!-- Shared by /sobre-mi and /en/about: the language comes from the URL -->
 <BaseLayout
   title={t("about.page.metaTitle")}
   description={t("about.page.description")}
+  jsonLd={jsonLd}
 >
   <Nav />
   <main

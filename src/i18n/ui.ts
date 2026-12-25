@@ -9,9 +9,9 @@ export const defaultLang: Lang = "es";
 
 export const ui = {
   es: {
-    "site.title": "Mauro Moya · Backend Developer",
+    "site.title": "Mauro Moya · Desarrollador Backend Java y Spring Boot",
     "site.description":
-      "Perfil de Mauro Moya, desarrollador de software, con experiencia en desarrollo backend y frontend.",
+      "Portafolio de Mauro Moya, desarrollador backend con Java y Spring Boot en La Paz, Bolivia. Proyectos, experiencia y habilidades.",
 
     "nav.main": "Principal",
     "nav.projects": "Proyectos",
@@ -32,10 +32,17 @@ export const ui = {
     "projects.screenshot": "Captura del proyecto",
     "projects.viewAll": "Ver todos los proyectos",
     "projects.list.title": "Proyectos",
-    "projects.list.metaTitle": "Proyectos · Mauro Moya",
+    "projects.list.metaTitle": "Proyectos web y móviles · Mauro Moya",
     "projects.list.description":
       "Proyectos de trabajo, personales, casos de estudio y cursos de Mauro Moya.",
+    "projects.list.metaDescription":
+      "Proyectos de Mauro Moya, desarrollador de software en La Paz, Bolivia: ERP, facturación, gestión de clínicas, sitios web y una app móvil.",
     "projects.list.empty": "Todavía no hay proyectos publicados.",
+
+    "notFound.metaTitle": "Página no encontrada · Mauro Moya",
+    "notFound.title": "Página no encontrada",
+    "notFound.text": "La página que buscas no existe o cambió de dirección.",
+    "notFound.home": "Volver al inicio",
 
     "project.breadcrumb": "Migas de pan",
     "project.home": "inicio",
@@ -76,9 +83,10 @@ export const ui = {
     "skills.level.advanced": "Avanzado",
     "skills.viewMore": "Ver todas las habilidades",
     "skills.page.title": "Biblioteca de tecnologías",
-    "skills.page.metaTitle": "Habilidades · Mauro Moya",
+    "skills.page.metaTitle":
+      "Habilidades: Java, Spring Boot y más · Mauro Moya",
     "skills.page.description":
-      "Lenguajes, frameworks, herramientas, testing y bases de datos que usa Mauro Moya, desarrollador de software.",
+      "Lenguajes, frameworks, herramientas, testing y bases de datos que usa Mauro Moya, desarrollador backend con Java y Spring Boot.",
     "skills.page.intro":
       "Elige un libro para abrirlo. Cada libro representa una tecnología que he aprendido o utilizado.",
     "skills.card.since": "Desde",
@@ -88,9 +96,9 @@ export const ui = {
     "about.intro":
       "Soy un profesional al que le apasiona el desarrollo de software, me gusta participar en proyectos poco convencionales, en un entorno donde se pueda aprender y desarrollarse profesionalmente. Estoy interesado en aprender sobre nuevas tecnologías y metodologías de desarrollo.",
     "about.photo": "[Foto]",
-    "about.page.metaTitle": "Sobre mí · Mauro Moya",
+    "about.page.metaTitle": "Sobre mí · Mauro Moya, desarrollador backend",
     "about.page.description":
-      "Ficha, experiencia, certificados y menciones de Mauro Moya, desarrollador de software.",
+      "Perfil, experiencia y certificados de Mauro Moya, desarrollador backend con Java y Spring Boot en La Paz, Bolivia.",
     "about.page.experience": "Experiencia",
     "about.page.certifications": "Certificados y menciones",
     "about.kind.certificate": "certificado",
@@ -109,9 +117,9 @@ export const ui = {
     "footer.madeWith": "hecho con Astro",
   },
   en: {
-    "site.title": "Mauro Moya · Backend Developer",
+    "site.title": "Mauro Moya · Java & Spring Boot Backend Developer",
     "site.description":
-      "Profile of Mauro Moya, a software developer with experience in backend and frontend development.",
+      "Portfolio of Mauro Moya, a Java and Spring Boot backend developer in La Paz, Bolivia. Projects, experience and skills.",
 
     "nav.main": "Main",
     "nav.projects": "Projects",
@@ -132,10 +140,18 @@ export const ui = {
     "projects.screenshot": "Project screenshot",
     "projects.viewAll": "View all projects",
     "projects.list.title": "Projects",
-    "projects.list.metaTitle": "Projects · Mauro Moya",
+    "projects.list.metaTitle": "Web and mobile projects · Mauro Moya",
     "projects.list.description":
       "Work, personal, case study and course projects by Mauro Moya.",
+    "projects.list.metaDescription":
+      "Projects by Mauro Moya, a software developer in La Paz, Bolivia: ERP, billing, clinic management, websites and a mobile app.",
     "projects.list.empty": "There are no published projects yet.",
+
+    "notFound.metaTitle": "Page not found · Mauro Moya",
+    "notFound.title": "Page not found",
+    "notFound.text":
+      "The page you are looking for does not exist or has moved.",
+    "notFound.home": "Back to home",
 
     "project.breadcrumb": "Breadcrumb",
     "project.home": "home",
@@ -176,9 +192,9 @@ export const ui = {
     "skills.level.advanced": "Advanced",
     "skills.viewMore": "View all skills",
     "skills.page.title": "Technology library",
-    "skills.page.metaTitle": "Skills · Mauro Moya",
+    "skills.page.metaTitle": "Skills: Java, Spring Boot and more · Mauro Moya",
     "skills.page.description":
-      "Languages, frameworks, tools, testing and databases used by Mauro Moya, software developer.",
+      "Languages, frameworks, tools, testing and databases used by Mauro Moya, a Java and Spring Boot backend developer.",
     "skills.page.intro":
       "Pick a book to open it. Each book represents a technology I've learned or used.",
     "skills.card.since": "Since",
@@ -188,9 +204,9 @@ export const ui = {
     "about.intro":
       "I'm a professional passionate about software development. I enjoy taking part in unconventional projects, in an environment where I can learn and grow professionally. I'm interested in learning about new technologies and development methodologies.",
     "about.photo": "[Photo]",
-    "about.page.metaTitle": "About me · Mauro Moya",
+    "about.page.metaTitle": "About me · Mauro Moya, backend developer",
     "about.page.description":
-      "Character sheet, experience, certificates and awards of Mauro Moya, software developer.",
+      "Profile, experience and certificates of Mauro Moya, a Java and Spring Boot backend developer in La Paz, Bolivia.",
     "about.page.experience": "Experience",
     "about.page.certifications": "Certificates and awards",
     "about.kind.certificate": "certificate",

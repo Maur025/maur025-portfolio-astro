@@ -6,7 +6,9 @@
 #        src/content/projects/es/mi-proyecto.md
 #        src/content/projects/en/mi-proyecto.md
 #      El nombre del archivo es la URL: /proyectos/mi-proyecto y
-#      /en/projects/mi-proyecto. Usa minúsculas, sin espacios ni tildes.
+#      /en/projects/mi-proyecto. Usa minúsculas, sin espacios ni tildes, y un
+#      nombre que describa el proyecto. Si lo cambias después, añade las
+#      redirecciones 301 en public/_redirects.
 #   2. Escribe los textos en el idioma de cada carpeta.
 #   3. Rellena los campos obligatorios y descomenta (quita el "#") solo los
 #      opcionales que quieras mostrar. Lo que no pongas, no aparece.
@@ -45,6 +47,8 @@ category: personal
 # Captura: guarda la imagen en src/assets/ y pon su ruta relativa a es/ o en/.
 # Se recorta a 16:9 en la tarjeta y a 21:9 en el detalle (con gallery, ver abajo,
 # se muestra completa).
+# También es la imagen al compartir el enlace, recortada a 1200 × 630. Si es
+# más pequeña (o no hay cover), se comparte la imagen general del sitio.
 # cover: ../../../assets/mi-proyecto.png
 
 # Más capturas: el detalle las muestra en un carrusel, después de la portada y en
