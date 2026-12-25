@@ -1,5 +1,6 @@
 ---
 title: "BAP"
+metaTitle: "BAP: facturación electrónica"
 summary: "Proyecto de facturación electrónica, me encargué de adaptar la plantilla y darle funcionalidad a la aplicación."
 category: work
 stack:

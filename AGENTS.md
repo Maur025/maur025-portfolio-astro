@@ -41,7 +41,8 @@ URL segments are translated (`/sobre-mi` ↔ `/en/about`, `/proyectos` ↔ `/en/
 
 - `layouts/BaseLayout.astro` writes canonical, `hreflang`, Open Graph and JSON-LD; absolute URLs come from `site` in `astro.config.mjs`. Pages only pass `title`, `description`, `image` and `jsonLd`.
 - The structured data builders are pure functions in `src/lib/seo.ts`. The email is left out of them on purpose.
-- A `cover` smaller than 1200 × 630 is not used when sharing: the page gets `src/assets/images/og/default.png`.
+- The card of a `cover` is cut to 1200 × 630, or smaller with the same proportions (`getCardSize`). A cover too small for 600 × 315 is not used: the page gets `src/assets/images/og/default.png`.
+- A project's `<title>` uses the optional `metaTitle`, or `title` without it.
 - Every page has exactly one `<h1>`, so project bodies start at `##` (a test checks it).
 - Each language has its own 404 (`pages/404.astro`, `pages/en/404.astro`). A hook in `astro.config.mjs` moves the English one to `en/404.html`, the file Cloudflare serves.
 - Renaming a project changes its URL: rename both `.md` files and add 301 rules to `public/_redirects` for each language, with and without the trailing slash.

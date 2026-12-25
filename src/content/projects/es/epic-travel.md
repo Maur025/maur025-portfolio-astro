@@ -1,5 +1,6 @@
 ---
 title: "Epic Travel"
+metaTitle: "Epic Travel: web de viajes y rutas turísticas"
 summary: "Página web de viajes y rutas turísticas en la que colaboré con la interfaz de usuario y funcionalidad."
 category: work
 stack:

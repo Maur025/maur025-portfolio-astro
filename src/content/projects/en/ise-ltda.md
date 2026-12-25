@@ -1,5 +1,6 @@
 ---
 title: "ISE LTDA"
+metaTitle: "ISE LTDA: company product website"
 summary: "Website to promote the company's products, I collaborated on the user interface and functionality."
 category: work
 stack:

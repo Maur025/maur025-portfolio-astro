@@ -18,7 +18,7 @@ import {
   useTranslations,
 } from "../i18n/utils";
 import { getProjectSlug, type Project } from "../lib/projects";
-import { buildBreadcrumbList } from "../lib/seo";
+import { buildBreadcrumbList, SITE_NAME } from "../lib/seo";
 
 interface Props {
   project: Project;
@@ -27,6 +27,7 @@ interface Props {
 const { project } = Astro.props;
 const {
   title,
+  metaTitle,
   summary,
   category,
   year,
@@ -111,7 +112,7 @@ const jsonLd = [
 
 <!-- Shared by /proyectos/[slug] and /en/projects/[slug] -->
 <BaseLayout
-  title={`${title} · Mauro Moya`}
+  title={`${metaTitle ?? title} · ${SITE_NAME}`}
   description={summary}
   image={cover}
   jsonLd={jsonLd}

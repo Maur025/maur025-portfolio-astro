@@ -1,5 +1,6 @@
 ---
 title: "Visión Moderna"
+metaTitle: "Visión Moderna: web de arquitectura"
 summary: "Página web para promocionar y presentar el trabajo de profesionales de la arquitectura, colaboré con la interfaz de usuario y funcionalidad."
 category: work
 stack:
