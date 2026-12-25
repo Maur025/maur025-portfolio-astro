@@ -1,5 +1,6 @@
 ---
 title: "Ribercart"
+metaTitle: "Ribercart: mobile app for orders and sales"
 summary: "Mobile application for managing orders and sales for a company, I collaborated on the user interface and functionality."
 category: work
 stack:

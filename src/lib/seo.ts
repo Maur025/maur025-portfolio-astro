@@ -7,6 +7,25 @@ export const SITE_NAME = "Mauro Moya";
 /** Size of the social card; `og/default.png` must have exactly this size */
 export const CARD_SIZE = { width: 1200, height: 630 };
 
+/** Below this width a cover looks poor as a card */
+const MIN_CARD_WIDTH = 600;
+
+/**
+ * Largest card with the proportions of `CARD_SIZE` that can be cut from an image
+ * without enlarging it, up to `CARD_SIZE`; `undefined` if it would be too small.
+ */
+export function getCardSize(image: { width: number; height: number }) {
+  const scale = Math.min(
+    1,
+    image.width / CARD_SIZE.width,
+    image.height / CARD_SIZE.height,
+  );
+  const width = Math.round(CARD_SIZE.width * scale);
+  if (width < MIN_CARD_WIDTH) return undefined;
+
+  return { width, height: Math.round(CARD_SIZE.height * scale) };
+}
+
 const context = "https://schema.org";
 
 /** Stable id, so every page describes the same person. */

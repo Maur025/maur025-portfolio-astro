@@ -123,6 +123,15 @@ describe("projects schema", () => {
     ).toBe(false);
   });
 
+  it("accepts a metaTitle of up to 50 characters, but not an empty one", () => {
+    const accepts = (metaTitle: string) =>
+      projectSchema().safeParse({ ...valid, metaTitle }).success;
+
+    expect(accepts("a".repeat(50))).toBe(true);
+    expect(accepts("a".repeat(51))).toBe(false);
+    expect(accepts("")).toBe(false);
+  });
+
   it("accepts a summary of exactly 160 characters", () => {
     expect(
       projectSchema().safeParse({ ...valid, summary: "a".repeat(160) }).success,

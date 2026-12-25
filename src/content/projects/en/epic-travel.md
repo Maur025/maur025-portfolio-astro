@@ -1,5 +1,6 @@
 ---
 title: "Epic Travel"
+metaTitle: "Epic Travel: travel and tourist routes website"
 summary: "Website for travel and tourist routes where I collaborated on the user interface and functionality."
 category: work
 stack:

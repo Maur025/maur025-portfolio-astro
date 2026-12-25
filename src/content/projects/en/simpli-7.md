@@ -1,5 +1,6 @@
 ---
 title: "Simpli 7"
+metaTitle: "Simpli 7: clinic management and appointments"
 summary: "Web application for clinic management and scheduling medical appointments, I collaborated on the user interface and part of the backend."
 category: work
 stack:

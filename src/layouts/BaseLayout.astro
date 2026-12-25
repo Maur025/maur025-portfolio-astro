@@ -8,7 +8,7 @@ import {
   supportedLangs,
   useTranslations,
 } from "../i18n/utils";
-import { CARD_SIZE, serializeJsonLd, SITE_NAME } from "../lib/seo";
+import { CARD_SIZE, getCardSize, serializeJsonLd, SITE_NAME } from "../lib/seo";
 import "../styles/global.css";
 
 interface Props {
@@ -45,13 +45,12 @@ const defaultAlternateHref = absoluteUrlInLang(defaultLang);
 
 const ogLocales: Record<Lang, string> = { es: "es_BO", en: "en_US" };
 
-// Astro never enlarges an image, so a smaller one would not reach this size
-const cardSize = CARD_SIZE;
-const fitsCard =
-  image && image.width >= cardSize.width && image.height >= cardSize.height;
+// Astro never enlarges an image, so the card is sized to what the cover allows
+const coverSize = image && getCardSize(image);
+const cardSize = coverSize ?? CARD_SIZE;
 // JPG because not every platform shows WebP
-const cardSrc = fitsCard
-  ? (await getImage({ src: image, ...cardSize, fit: "cover", format: "jpg" }))
+const cardSrc = coverSize
+  ? (await getImage({ src: image!, ...coverSize, fit: "cover", format: "jpg" }))
       .src
   : defaultImage.src;
 const cardHref = new URL(cardSrc, Astro.site).href;

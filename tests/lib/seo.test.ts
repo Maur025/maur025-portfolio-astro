@@ -4,6 +4,7 @@ import {
   buildPerson,
   buildProfilePage,
   buildWebSite,
+  getCardSize,
   serializeJsonLd,
 } from "../../src/lib/seo";
 
@@ -111,6 +112,20 @@ describe("buildBreadcrumbList", () => {
         item: "https://example.com/projects/",
       },
     ]);
+  });
+});
+
+describe("getCardSize", () => {
+  it.each([
+    ["a large cover", 2112, 1109, { width: 1200, height: 630 }],
+    ["a cover a bit short", 1280, 610, { width: 1162, height: 610 }],
+    ["a vertical cover", 800, 1600, { width: 800, height: 420 }],
+  ])("sizes the card for %s", (_name, width, height, card) => {
+    expect(getCardSize({ width, height })).toEqual(card);
+  });
+
+  it("rejects a cover that is too small", () => {
+    expect(getCardSize({ width: 599, height: 900 })).toBeUndefined();
   });
 });
 

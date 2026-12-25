@@ -1,5 +1,6 @@
 ---
 title: "Visión Moderna"
+metaTitle: "Visión Moderna: architecture website"
 summary: "Website to promote and showcase the work of architecture professionals, I collaborated on the user interface and functionality."
 category: work
 stack:

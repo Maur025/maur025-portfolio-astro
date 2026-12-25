@@ -1,5 +1,6 @@
 ---
 title: "Inbus App"
+metaTitle: "Inbus App: ERP for purchases, sales and inventory"
 summary: "Application for managing a company's resources (ERP), including functionalities for purchases, sales, inventories, suppliers, etc."
 category: work
 stack:

@@ -29,6 +29,10 @@ category: personal
 # Muestra el proyecto en el Home (máximo 3). Debe coincidir en es/ y en/.
 # featured: true
 
+# Título para buscadores y enlaces compartidos (máximo 50 caracteres; se le
+# añade "· Mauro Moya"). Sin él se usa title. Tradúcelo en cada idioma.
+# metaTitle: "[Nombre: qué es]"
+
 # Posición en el listado (menor = antes). Sin order, va al final, por título.
 # order: 1
 
@@ -47,8 +51,9 @@ category: personal
 # Captura: guarda la imagen en src/assets/ y pon su ruta relativa a es/ o en/.
 # Se recorta a 16:9 en la tarjeta y a 21:9 en el detalle (con gallery, ver abajo,
 # se muestra completa).
-# También es la imagen al compartir el enlace, recortada a 1200 × 630. Si es
-# más pequeña (o no hay cover), se comparte la imagen general del sitio.
+# También es la imagen al compartir el enlace, recortada a la proporción de
+# 1200 × 630 sin ampliarla. Si no alcanza para 600 × 315 (o no hay cover), se
+# comparte la imagen general del sitio.
 # cover: ../../../assets/mi-proyecto.png
 
 # Más capturas: el detalle las muestra en un carrusel, después de la portada y en
