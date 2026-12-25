@@ -4,6 +4,9 @@ import type { Lang } from "../i18n/ui";
 /** Name the site and its owner are searched by. */
 export const SITE_NAME = "Mauro Moya";
 
+/** Size of the social card; `og/default.png` must have exactly this size */
+export const CARD_SIZE = { width: 1200, height: 630 };
+
 const context = "https://schema.org";
 
 /** Stable id, so every page describes the same person. */
