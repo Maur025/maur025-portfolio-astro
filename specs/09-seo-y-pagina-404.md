@@ -1,6 +1,6 @@
 # SPEC 09 — SEO técnico y página 404
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01, SPEC 02, SPEC 03, SPEC 04
 > **Date:** 2026-12-24
 > **Objective:** Hacer que buscadores y redes sociales identifiquen, indexen y muestren bien cada página del sitio, incluida una página 404 propia.
@@ -157,20 +157,20 @@ Cada paso deja el sitio compilando.
 
 **En local:**
 
-- [ ] `pnpm lint`, `pnpm check`, `pnpm test` y `pnpm build` pasan.
-- [ ] Cada página de `dist/`, salvo las 404, tiene un canonical absoluto a su propia URL, con barra final.
-- [ ] Los `hreflang` (`es`, `en` y `x-default`) son absolutos y apuntan a páginas que existen en `dist/`.
-- [ ] Cada página de `dist/` tiene exactamente un `<h1>`.
-- [ ] Ningún título ni descripción se repite entre páginas del mismo idioma.
-- [ ] Los títulos y descripciones coinciden con la tabla.
-- [ ] El sitemap contiene las 22 páginas y ninguna 404.
-- [ ] Todas las páginas, salvo las 404, tienen `og:image` absoluta de 1200 × 630, y el archivo existe en `dist/`.
-- [ ] Un proyecto de prueba sin `cover` usa la imagen general. El proyecto de prueba no se guarda.
-- [ ] El JSON-LD es JSON válido, coincide con los datos y no contiene el correo.
-- [ ] No queda ningún enlace interno a `/proyecto-N` en `dist/`.
-- [ ] Existen `dist/404.html` y `dist/en/404.html`, cada una en su idioma y con `noindex`.
-- [ ] La 404 no tiene scroll horizontal a 360, 390, 768 y 1280 px, y sus botones miden al menos 44 px de alto.
-- [ ] Los textos visibles de las páginas existentes no cambian.
+- [x] `pnpm lint`, `pnpm check`, `pnpm test` y `pnpm build` pasan.
+- [x] Cada página de `dist/`, salvo las 404, tiene un canonical absoluto a su propia URL, con barra final.
+- [x] Los `hreflang` (`es`, `en` y `x-default`) son absolutos y apuntan a páginas que existen en `dist/`.
+- [x] Cada página de `dist/` tiene exactamente un `<h1>`.
+- [x] Ningún título ni descripción se repite entre páginas del mismo idioma.
+- [x] Los títulos y descripciones coinciden con la tabla.
+- [x] El sitemap contiene las 22 páginas y ninguna 404.
+- [x] Todas las páginas, salvo las 404, tienen `og:image` absoluta de 1200 × 630, y el archivo existe en `dist/`.
+- [x] Un proyecto de prueba sin `cover` usa la imagen general. El proyecto de prueba no se guarda.
+- [x] El JSON-LD es JSON válido, coincide con los datos y no contiene el correo.
+- [x] No queda ningún enlace interno a `/proyecto-N` en `dist/`.
+- [x] Existen `dist/404.html` y `dist/en/404.html`, cada una en su idioma y con `noindex`.
+- [x] La 404 no tiene scroll horizontal a 360, 390, 768 y 1280 px, y sus botones miden al menos 44 px de alto.
+- [x] Los textos visibles de las páginas existentes no cambian.
 
 **Después de desplegar:**
 
