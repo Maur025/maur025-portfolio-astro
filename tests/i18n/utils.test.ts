@@ -58,9 +58,18 @@ describe("useTranslations", () => {
 
 describe("getPathInLang", () => {
   it("goes from the 404 page to the other language's home", () => {
-    expect(getPathInLang(url("/404/"), "en")).toBe("/en/");
-    expect(getPathInLang(url("/404.html"), "en")).toBe("/en/");
-    expect(getPathInLang(url("/en/404/"), "es")).toBe("/");
+    for (const path of ["/404", "/404/", "/404.html"]) {
+      expect(getPathInLang(url(path), "en")).toBe("/en/");
+      expect(getPathInLang(url(path), "es")).toBe("/");
+    }
+    for (const path of ["/en/404", "/en/404/", "/en/404.html"]) {
+      expect(getPathInLang(url(path), "es")).toBe("/");
+      expect(getPathInLang(url(path), "en")).toBe("/en/");
+    }
+  });
+
+  it("does not treat other paths ending in 404 as the 404 page", () => {
+    expect(getPathInLang(url("/blog/404"), "en")).toBe("/en/blog/404");
   });
 
   it("adds the prefix when going from the default language", () => {
