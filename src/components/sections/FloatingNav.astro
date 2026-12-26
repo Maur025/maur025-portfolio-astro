@@ -12,8 +12,9 @@ const t = useTranslations(getLangFromUrl(Astro.url));
 <!-- Desktop only. Invisible until the navbar leaves the screen, which also
      keeps it out of the Tab order and away from screen readers -->
 <nav
+  data-floating-nav
   aria-label={t("nav.floating")}
-  class="invisible fixed inset-x-0 top-3 z-30 mx-auto hidden w-fit rounded-full border border-border-control bg-surface-bar p-1 md:block print:hidden"
+  class="invisible fixed inset-x-0 top-3 z-30 mx-auto hidden w-fit -translate-y-3 rounded-full border border-border-control bg-surface-bar p-1 opacity-0 ease-in data-animated:transition-[opacity,translate,visibility] data-animated:duration-200 data-visible:visible data-visible:translate-y-0 data-visible:opacity-100 data-visible:ease-out md:block print:hidden"
 >
   <ul class="flex gap-1 whitespace-nowrap">
     {links.map(({ href, label, isCurrent }) => (
@@ -34,3 +35,24 @@ const t = useTranslations(getLangFromUrl(Astro.url));
     ))}
   </ul>
 </nav>
+
+<script>
+  const floatingNav = document.querySelector<HTMLElement>(
+    "[data-floating-nav]",
+  );
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+
+  if (floatingNav && header) {
+    // Shown only while no part of the navbar is on screen
+    new IntersectionObserver(([entry]) => {
+      floatingNav.toggleAttribute("data-visible", !entry.isIntersecting);
+
+      // The first reading lands without a transition, so a page opened already
+      // scrolled doesn't animate. Reading a size applies it before that
+      if (!floatingNav.hasAttribute("data-animated")) {
+        void floatingNav.offsetWidth;
+        floatingNav.setAttribute("data-animated", "");
+      }
+    }).observe(header);
+  }
+</script>
