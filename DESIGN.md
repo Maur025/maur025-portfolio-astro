@@ -222,7 +222,7 @@ El sistema es plano. La profundidad se construye con tonos (`bg-deep`, `bg`, `su
 
 ## Shapes
 
-Cada radio corresponde a un objeto. El papel es casi recto (4px), los chips 6px, los controles de navegación móvil 10px, los botones 12px, los paneles de contenido 14px, las ventanas 16px y el marco del póster 20px. Los lomos son redondeados arriba (6px) y casi rectos abajo (2px). El círculo queda para monogramas, niveles y barras de stats.
+Cada radio corresponde a un objeto. El papel es casi recto (4px), los chips 6px, los controles de navegación móvil 10px, los botones 12px, los paneles de contenido 14px, las ventanas 16px y el marco del póster 20px. El radio completo es de la píldora de navegación y de sus segmentos. Los lomos son redondeados arriba (6px) y casi rectos abajo (2px). El círculo queda para monogramas, niveles y barras de stats.
 
 Los bordes son de 1px en contenedores y de 1.5px en botones y cajas sobre papel. La inclinación de ±1.2° es exclusiva de las hojas.
 
@@ -234,6 +234,7 @@ El movimiento explica un cambio de estado; no decora. Dura entre 150 y 250ms, co
 - **Cambio de página:** fundido de 200ms (View Transitions entre documentos, sin JavaScript). Desde `md`, el subrayado de la navegación se desliza al enlace nuevo. Sin soporte del navegador, el cambio es directo.
 - **Abrir y cerrar:** el menú móvil y las hojas de certificado crecen en altura; el panel de skills entra y sale desde abajo; la ficha nueva aparece con un fundido.
 - **Aparición por scroll (solo Home):** proyectos, skills y sobre mí entran una sola vez con un fundido de 250ms; desde `md`, además suben 16px. Lo que ya está en pantalla al abrir no se anima.
+- **Píldora de navegación:** baja 12px desde arriba con fundido en 200ms, sin rebote; la salida es inversa. Si la página se abre ya desplazada, aparece sin animación.
 - Nada se anima al cargar la página.
 - Con `prefers-reduced-motion` no hay transiciones ni fundidos: la regla global de `global.css` las anula, y las animaciones hechas con JavaScript deben comprobarlo por su cuenta.
 
@@ -266,6 +267,13 @@ Sólidos, amables y fáciles de tocar.
 ### Navigation
 
 Barra sin fondo propio con borde inferior. Usuario en mono 600, enlaces en `text` con 44px de alto; el actual va en `interactive` con subrayado de 2px. Selector ES/EN segmentado (radio 8px, activo sobre `surface`). En móvil: idioma y menú como controles de 44px con radio 10px, y enlaces apilados. Sin JavaScript el menú queda visible.
+
+Con el scroll, la navegación sigue a mano de una forma por ancho:
+
+- **Móvil (menos de `md`):** la misma barra queda fija arriba con fondo `bg`. Solo con JavaScript activo, porque sin él el menú está siempre desplegado.
+- **Escritorio (desde `md`):** mientras la barra está fuera de la pantalla, una píldora centrada a 12px del borde superior ofrece Inicio, Proyectos, Sobre mí y Habilidades, solo en texto. Fondo `surface-bar` opaco, borde `border-control`, 4px de relleno, sin sombra ni desenfoque; enlaces en `text` de 44px de alto, y el actual como segmento `surface` con texto `interactive`. Sin idioma, CV ni logotipo.
+
+Ambas usan la capa 30, por encima del panel de skills (10) y de la hoja abierta (20), y por debajo de «Saltar al contenido» (40). No aparecen al imprimir.
 
 ### Spine (libro del estante)
 
