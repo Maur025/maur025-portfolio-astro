@@ -33,7 +33,14 @@
       block.dataset.reveal = "pending";
       observer.observe(block);
       // Keyboard focus must never land on something invisible
-      block.addEventListener("focusin", () => (block.dataset.reveal = ""));
+      block.addEventListener(
+        "focusin",
+        () => {
+          block.dataset.reveal = "";
+          observer.unobserve(block);
+        },
+        { once: true },
+      );
     }
   }
 </script>
