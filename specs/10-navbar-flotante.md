@@ -1,6 +1,6 @@
 # SPEC 10 — Navbar flotante
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01, SPEC 04, SPEC 05
 > **Date:** 2026-12-26
 > **Objective:** Mantener la navegación entre secciones a mano durante el scroll, con el navbar actual fijo en móvil y una píldora compacta y centrada en escritorio.
@@ -88,26 +88,26 @@ Cada paso deja el sitio compilando.
 
 ## Criterios de aceptación
 
-- [ ] `pnpm lint`, `pnpm check`, `pnpm test` y `pnpm build` pasan.
-- [ ] A 768 y 1280 px, la píldora no se ve al abrir la página y aparece cuando el navbar sale por completo de la pantalla.
-- [ ] Al volver arriba, la píldora desaparece en cuanto asoma el navbar.
-- [ ] La píldora está centrada y muestra los cuatro enlaces en una línea, en es y en.
-- [ ] Cada enlace lleva a su página en el idioma actual.
-- [ ] La sección actual tiene `aria-current="page"` en Home, listado, detalle de proyecto, sobre mí y habilidades; en la 404 no hay ninguna.
-- [ ] Oculta, la píldora no recibe foco con Tab; visible, sus enlaces muestran el anillo de foco completo.
-- [ ] Los enlaces de la píldora miden al menos 44 px de alto y sus textos tienen un contraste de 4,5:1 o más.
-- [ ] A 360 y 390 px, el navbar sigue arriba en todo el scroll, el contenido no se transparenta y el menú abre y cierra a mitad de página.
-- [ ] A 360, 390, 768 y 1280 px no hay scroll horizontal.
-- [ ] Los enlaces de «En esta página» en un proyecto dejan el título visible, sin taparlo, en móvil y en escritorio.
-- [ ] A 1280 px, la ficha de Habilidades no se solapa con la píldora.
-- [ ] A 390 y 800 px, el panel de skills abre y cierra igual que antes.
-- [ ] Una hoja de certificado abierta pasa por debajo de la píldora y del navbar móvil.
-- [ ] El enlace «Saltar al contenido» se ve por encima del navbar al recibir el foco.
-- [ ] Con `prefers-reduced-motion`, la píldora aparece y desaparece sin animación.
-- [ ] Al recargar a mitad de página, la píldora se muestra sin animación de entrada.
-- [ ] Sin JavaScript no hay píldora, y el navbar móvil no queda fijo.
-- [ ] El navbar original en escritorio se ve igual que antes.
-- [ ] Ningún componente contiene colores hexadecimales.
+- [x] `pnpm lint`, `pnpm check`, `pnpm test` y `pnpm build` pasan.
+- [x] A 768 y 1280 px, la píldora no se ve al abrir la página y aparece cuando el navbar sale por completo de la pantalla.
+- [x] Al volver arriba, la píldora desaparece en cuanto asoma el navbar.
+- [x] La píldora está centrada y muestra los cuatro enlaces en una línea, en es y en.
+- [x] Cada enlace lleva a su página en el idioma actual.
+- [x] La sección actual tiene `aria-current="page"` en Home, listado, detalle de proyecto, sobre mí y habilidades; en la 404 no hay ninguna.
+- [x] Oculta, la píldora no recibe foco con Tab; visible, sus enlaces muestran el anillo de foco completo.
+- [x] Los enlaces de la píldora miden al menos 44 px de alto y sus textos tienen un contraste de 4,5:1 o más.
+- [x] A 360 y 390 px, el navbar sigue arriba en todo el scroll, el contenido no se transparenta y el menú abre y cierra a mitad de página.
+- [x] A 360, 390, 768 y 1280 px no hay scroll horizontal.
+- [x] Los enlaces de «En esta página» en un proyecto dejan el título visible, sin taparlo, en móvil y en escritorio.
+- [x] A 1280 px, la ficha de Habilidades no se solapa con la píldora.
+- [x] A 390 y 800 px, el panel de skills abre y cierra igual que antes.
+- [x] Una hoja de certificado abierta pasa por debajo de la píldora y del navbar móvil.
+- [x] El enlace «Saltar al contenido» se ve por encima del navbar al recibir el foco.
+- [x] Con `prefers-reduced-motion`, la píldora aparece y desaparece sin animación.
+- [x] Al recargar a mitad de página, la píldora se muestra sin animación de entrada.
+- [x] Sin JavaScript no hay píldora, y el navbar móvil no queda fijo.
+- [x] El navbar original en escritorio se ve igual que antes.
+- [x] Ningún componente contiene colores hexadecimales.
 
 ## Decisiones
 
