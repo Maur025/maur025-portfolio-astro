@@ -56,6 +56,8 @@
   :root {
     color-scheme: dark;
     scrollbar-color: var(--color-wood) transparent;
+    /* Keeps anchored content clear of the pinned or floating navbar */
+    scroll-padding-top: 4.5rem;
   }
 
   ::selection {

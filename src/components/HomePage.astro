@@ -6,6 +6,7 @@ import Hero from "./sections/Hero.astro";
 import Nav from "./sections/Nav.astro";
 import ProfileSheets from "./sections/ProfileSheets.astro";
 import SkillsShelf from "./sections/SkillsShelf.astro";
+import Reveal from "./ui/Reveal.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getLangFromUrl } from "../i18n/utils";
 import { buildPerson, buildWebSite } from "../lib/seo";
@@ -28,9 +29,44 @@ const jsonLd = [
   <Nav />
   <main id="contenido" tabindex="-1">
     <Hero />
-    <FeaturedProjects />
-    <SkillsShelf />
-    <ProfileSheets />
+    <Reveal>
+      <FeaturedProjects />
+    </Reveal>
+    <Reveal>
+      <SkillsShelf />
+    </Reveal>
+    <Reveal>
+      <ProfileSheets />
+    </Reveal>
   </main>
   <Footer />
 </BaseLayout>
+
+<script>
+  // Once the page has loaded, fetch the lazy images in page order, one at a
+  // time, so they are ready before the visitor scrolls to them
+  const prepareImages = async () => {
+    const { connection } = navigator as Navigator & {
+      connection?: { saveData?: boolean };
+    };
+    if (connection?.saveData) return;
+
+    for (const image of document.querySelectorAll<HTMLImageElement>(
+      'main img[loading="lazy"]',
+    )) {
+      // Hidden images (project covers on mobile) are never downloaded
+      if (image.getClientRects().length === 0) continue;
+      image.loading = "eager";
+      // A broken image must not stop the rest
+      await image.decode().catch(() => {});
+    }
+  };
+
+  const schedule = () => {
+    if ("requestIdleCallback" in window) requestIdleCallback(prepareImages);
+    else setTimeout(prepareImages, 200);
+  };
+
+  if (document.readyState === "complete") schedule();
+  else window.addEventListener("load", schedule, { once: true });
+</script>
