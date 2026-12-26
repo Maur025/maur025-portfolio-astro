@@ -1,0 +1,36 @@
+---
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+
+interface Props {
+  links: { href: string; label: string; isCurrent: boolean }[];
+}
+
+const { links } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<!-- Desktop only. Invisible until the navbar leaves the screen, which also
+     keeps it out of the Tab order and away from screen readers -->
+<nav
+  aria-label={t("nav.floating")}
+  class="invisible fixed inset-x-0 top-3 z-30 mx-auto hidden w-fit rounded-full border border-border-control bg-surface-bar p-1 md:block print:hidden"
+>
+  <ul class="flex gap-1 whitespace-nowrap">
+    {links.map(({ href, label, isCurrent }) => (
+      <li>
+        <a
+          href={href}
+          aria-current={isCurrent ? "page" : undefined}
+          class:list={[
+            "inline-flex min-h-11 items-center rounded-full px-4 text-body",
+            isCurrent
+              ? "bg-surface text-interactive hover:text-interactive-hover"
+              : "text-text hover:text-interactive-hover",
+          ]}
+        >
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

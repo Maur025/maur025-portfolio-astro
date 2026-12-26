@@ -14,6 +14,7 @@ import {
 } from "../../i18n/utils";
 import Button from "../ui/Button.astro";
 import GlobeIcon from "../ui/GlobeIcon.astro";
+import FloatingNav from "./FloatingNav.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -27,6 +28,7 @@ const skillsPath = getSkillsPath(lang);
 const withSlash = (path: string) => `${path.replace(/\/$/, "")}/`;
 const currentPath = withSlash(Astro.url.pathname);
 // True on the projects list and on every detail page
+const inHome = currentPath === withSlash(homePath);
 const inProjects = currentPath.startsWith(withSlash(projectsPath));
 const inAbout = currentPath === withSlash(aboutPath);
 const inSkills = currentPath === withSlash(skillsPath);
@@ -35,6 +37,11 @@ const links = [
   { href: projectsPath, label: t("nav.projects"), isCurrent: inProjects },
   { href: aboutPath, label: t("nav.about"), isCurrent: inAbout },
   { href: skillsPath, label: t("nav.skills"), isCurrent: inSkills },
+];
+
+const floatingLinks = [
+  { href: homePath, label: t("nav.home"), isCurrent: inHome },
+  ...links,
 ];
 
 const languageOptions = supportedLangs.map((optionLang) => ({
@@ -183,6 +190,8 @@ const pinned = [
     </div>
   </nav>
 </header>
+
+<FloatingNav links={floatingLinks} />
 
 <script>
   const toggle = document.querySelector<HTMLButtonElement>("#nav-toggle");
