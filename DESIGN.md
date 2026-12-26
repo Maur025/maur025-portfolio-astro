@@ -233,6 +233,7 @@ El movimiento explica un cambio de estado; no decora. Dura entre 150 y 250ms, co
 - **Color:** enlaces y bordes cambian en 150ms.
 - **Cambio de página:** fundido de 200ms (View Transitions entre documentos, sin JavaScript). Desde `md`, el subrayado de la navegación se desliza al enlace nuevo. Sin soporte del navegador, el cambio es directo.
 - **Abrir y cerrar:** el menú móvil y las hojas de certificado crecen en altura; el panel de skills entra y sale desde abajo; la ficha nueva aparece con un fundido.
+- **Aparición por scroll (solo Home):** proyectos, skills y sobre mí entran una sola vez con un fundido de 250ms; desde `md`, además suben 16px. Lo que ya está en pantalla al abrir no se anima.
 - Nada se anima al cargar la página.
 - Con `prefers-reduced-motion` no hay transiciones ni fundidos: la regla global de `global.css` las anula, y las animaciones hechas con JavaScript deben comprobarlo por su cuenta.
 

@@ -1,0 +1,39 @@
+---
+// Fades its content in the first time it scrolls into view. Only the script
+// hides it, so without JavaScript everything is visible.
+---
+
+<div
+  data-reveal
+  class="transition-[opacity,translate] duration-250 ease-out data-[reveal=pending]:opacity-0 md:data-[reveal=pending]:translate-y-4 print:translate-y-0! print:opacity-100!"
+>
+  <slot />
+</div>
+
+<script>
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (!reducedMotion.matches && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          (target as HTMLElement).dataset.reveal = "";
+          observer.unobserve(target);
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+
+    for (const block of document.querySelectorAll<HTMLElement>(
+      "[data-reveal]",
+    )) {
+      // What is on screen when the page opens stays as it is
+      if (block.getBoundingClientRect().top < window.innerHeight) continue;
+      block.dataset.reveal = "pending";
+      observer.observe(block);
+      // Keyboard focus must never land on something invisible
+      block.addEventListener("focusin", () => (block.dataset.reveal = ""));
+    }
+  }
+</script>
