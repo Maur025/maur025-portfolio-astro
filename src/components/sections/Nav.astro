@@ -48,9 +48,18 @@ const otherLanguages = languageOptions.filter((option) => !option.isCurrent);
 
 const mobileControl =
   "inline-flex h-11 min-w-11 items-center justify-center rounded-[10px] border border-border-control text-text";
+
+// Pinned on mobile only. Without scripting the menu is always open and would
+// cover much of the screen; on paper it stays where it is
+const pinned = [
+  "[@media_screen_and_(scripting:enabled)]:max-md:sticky",
+  "[@media_screen_and_(scripting:enabled)]:max-md:top-0",
+  "[@media_screen_and_(scripting:enabled)]:max-md:z-30",
+  "[@media_screen_and_(scripting:enabled)]:max-md:bg-bg",
+];
 ---
 
-<header class="border-b border-border">
+<header class:list={["border-b border-border", pinned]}>
   <nav
     aria-label={t("nav.main")}
     class="mx-auto flex max-w-300 flex-wrap items-center gap-3 px-5 py-3 md:gap-6 md:px-8 md:py-4.5"
