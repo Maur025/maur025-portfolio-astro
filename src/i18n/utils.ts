@@ -75,3 +75,13 @@ export function getAboutPath(lang: Lang): string {
 export function getSkillsPath(lang: Lang): string {
   return getRelativeLocaleUrl(lang, `/${skillsSegment[lang]}`);
 }
+
+/** Public PDF of the CV, written by `pnpm cv`. */
+export function getCvPath(lang: Lang): string {
+  return `/cv-${lang}.pdf`;
+}
+
+/** Name the CV is saved with when downloaded. */
+export function getCvFileName(lang: Lang): string {
+  return `cv-mauro-moya-${lang}.pdf`;
+}

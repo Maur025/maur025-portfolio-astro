@@ -7,7 +7,13 @@ import ExperienceTimeline from "./sections/about/ExperienceTimeline.astro";
 import Button from "./ui/Button.astro";
 import CharacterSheet from "./ui/CharacterSheet.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getAboutPath, getLangFromUrl, useTranslations } from "../i18n/utils";
+import {
+  getAboutPath,
+  getCvFileName,
+  getCvPath,
+  getLangFromUrl,
+  useTranslations,
+} from "../i18n/utils";
 import { buildProfilePage } from "../lib/seo";
 
 const lang = getLangFromUrl(Astro.url);
@@ -45,7 +51,12 @@ const jsonLd = [
         </h2>
         <p class="mb-4 text-text-muted">{about.intro[lang]}</p>
         <p class="mb-8 text-text-muted">{about.goals[lang]}</p>
-        <Button variant="secondary" disabled class="max-md:w-full">
+        <Button
+          variant="secondary"
+          href={getCvPath(lang)}
+          download={getCvFileName(lang)}
+          class="max-md:w-full"
+        >
           {t("footer.cv")}
         </Button>
       </div>

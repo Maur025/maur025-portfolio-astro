@@ -5,6 +5,10 @@ interface Props {
   href?: string;
   /** Visible but inert: no navigation, no click. */
   disabled?: boolean;
+  /** File name the link is saved with, instead of being opened. */
+  download?: string;
+  /** Accessible name, when the visible text is not enough. */
+  "aria-label"?: string;
   class?: string;
 }
 
@@ -13,6 +17,8 @@ const {
   href,
   disabled = false,
   class: extraClasses,
+  download,
+  "aria-label": ariaLabel,
 } = Astro.props;
 
 const baseClasses =
@@ -43,6 +49,8 @@ const classes = [
 {href && !disabled ? (
   <a
     href={href}
+    download={download}
+    aria-label={ariaLabel}
     class:list={classes}
     target={isExternal ? "_blank" : undefined}
     rel={isExternal ? "noopener" : undefined}
@@ -52,6 +60,7 @@ const classes = [
 ) : (
   <button
     type="button"
+    aria-label={ariaLabel}
     class:list={classes}
     disabled={disabled}
     aria-disabled={disabled ? "true" : undefined}

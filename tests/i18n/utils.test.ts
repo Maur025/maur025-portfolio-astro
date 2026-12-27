@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 
 const getRelativeLocaleUrlMock = vi.hoisted(() =>
@@ -13,6 +14,7 @@ vi.mock("astro:i18n", () => ({
 import { ui } from "../../src/i18n/ui";
 import {
   getAboutPath,
+  getCvPath,
   getLangFromUrl,
   getPathInLang,
   getProjectsPath,
@@ -161,5 +163,14 @@ describe("getSkillsPath", () => {
   it("builds the skills path of each language", () => {
     expect(getSkillsPath("es")).toBe("/habilidades");
     expect(getSkillsPath("en")).toBe("/en/skills");
+  });
+});
+
+describe("getCvPath", () => {
+  it.each(["es", "en"] as const)("points to a published PDF in %s", (lang) => {
+    const file = new URL(`../../public${getCvPath(lang)}`, import.meta.url);
+
+    expect(getCvPath(lang)).toBe(`/cv-${lang}.pdf`);
+    expect(existsSync(file), "run `pnpm cv`").toBe(true);
   });
 });
