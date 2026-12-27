@@ -5,6 +5,8 @@ import Logo from "../../assets/svg/logo/logotipo.svg";
 import { languages } from "../../i18n/ui";
 import {
   getAboutPath,
+  getCvFileName,
+  getCvPath,
   getLangFromUrl,
   getPathInLang,
   getProjectsPath,
@@ -170,7 +172,12 @@ const pinned = [
           </a>
         ))}
       </div>
-      <Button variant="secondary" disabled>
+      <Button
+        variant="secondary"
+        href={getCvPath(lang)}
+        download={getCvFileName(lang)}
+        aria-label={t("footer.cv")}
+      >
         <svg
           width="16"
           height="16"

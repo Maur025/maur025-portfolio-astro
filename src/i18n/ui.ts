@@ -114,6 +114,14 @@ export const ui = {
     "about.experience": "EXPERIENCIA",
     "about.certifications": "CERTIFICADOS",
 
+    "cv.about": "Sobre mí",
+    "cv.experience": "Experiencia",
+    "cv.education": "Educación",
+    "cv.skills": "Habilidades",
+    "cv.languages": "Idiomas",
+    "cv.portfolio": "Portafolio",
+    "cv.photoAlt": "Foto de",
+
     "footer.title": "¿Te gustaría conversar? Contáctame",
     "footer.cv": "Descargar CV (PDF)",
     "footer.madeWith": "hecho con Astro",
@@ -223,6 +231,14 @@ export const ui = {
     "about.mode": "Work mode",
     "about.experience": "EXPERIENCE",
     "about.certifications": "CERTIFICATES",
+
+    "cv.about": "About me",
+    "cv.experience": "Experience",
+    "cv.education": "Education",
+    "cv.skills": "Skills",
+    "cv.languages": "Languages",
+    "cv.portfolio": "Portfolio",
+    "cv.photoAlt": "Photo of",
 
     "footer.title": "Would you like to talk? Contact me",
     "footer.cv": "Download CV (PDF)",
