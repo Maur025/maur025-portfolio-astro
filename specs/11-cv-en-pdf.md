@@ -161,24 +161,24 @@ Cada paso deja el sitio compilando.
 
 ## Criterios de aceptación
 
-- [ ] `pnpm lint`, `pnpm check`, `pnpm test` y `pnpm build` pasan.
-- [ ] `pnpm cv` crea los 4 PDF sin tener `astro dev` en marcha.
-- [ ] Cada PDF tiene exactamente una página tamaño Carta.
-- [ ] El texto de cada PDF se puede seleccionar y copiar, con tildes correctas.
-- [ ] Comparado con la plantilla, se conservan encabezado, barra de contacto, dos columnas y enlaces al pie.
-- [ ] Bajo el nombre aparece el título profesional y, debajo, el rol de la web.
-- [ ] Los PDF en inglés no contienen texto en español, salvo nombres propios.
-- [ ] Los PDF públicos no contienen el teléfono, la dirección ni la frase «Disponible en la versión completa».
-- [ ] Los PDF completos contienen el teléfono y la dirección.
-- [ ] Correo, GitHub, LinkedIn y portafolio son enlaces que funcionan en los PDF.
-- [ ] Cada PDF pesa menos de 500 KB.
-- [ ] Sin `private/cv.json`, se generan los 2 públicos, se muestra el aviso y el código de salida es 0.
-- [ ] Con un texto que desborda la hoja, el comando falla y los PDF anteriores no cambian.
-- [ ] Con un `{skill-99}`, el comando falla y nombra ese id.
-- [ ] `git status` no muestra nada de `private/`, y `dist/` no contiene los PDF completos.
-- [ ] Los botones visibles de navbar, inicio, sobre mí y footer descargan el PDF del idioma de la página.
-- [ ] Los botones se activan con teclado y muestran el foco.
-- [ ] En «Sobre mí», KernoTec ya no aparece marcado como empleo actual.
+- [x] `pnpm lint`, `pnpm check`, `pnpm test` y `pnpm build` pasan.
+- [x] `pnpm cv` crea los 4 PDF sin tener `astro dev` en marcha.
+- [x] Cada PDF tiene exactamente una página tamaño Carta.
+- [x] El texto de cada PDF se puede seleccionar y copiar, con tildes correctas.
+- [x] Comparado con la plantilla, se conservan encabezado, barra de contacto, dos columnas y enlaces al pie.
+- [x] Bajo el nombre aparece el título profesional y, debajo, el rol de la web.
+- [x] Los PDF en inglés no contienen texto en español, salvo nombres propios.
+- [x] Los PDF públicos no contienen el teléfono, la dirección ni la frase «Disponible en la versión completa».
+- [x] Los PDF completos contienen el teléfono y la dirección.
+- [x] Correo, GitHub, LinkedIn y portafolio son enlaces que funcionan en los PDF.
+- [x] Cada PDF pesa menos de 500 KB.
+- [x] Sin `private/cv.json`, se generan los 2 públicos, se muestra el aviso y el código de salida es 0.
+- [x] Con un texto que desborda la hoja, el comando falla y los PDF anteriores no cambian.
+- [x] Con un `{skill-99}`, el comando falla y nombra ese id.
+- [x] `git status` no muestra nada de `private/`, y `dist/` no contiene los PDF completos.
+- [x] Los botones visibles de navbar, inicio, sobre mí y footer descargan el PDF del idioma de la página.
+- [x] Los botones se activan con teclado y muestran el foco.
+- [x] En «Sobre mí», KernoTec ya no aparece marcado como empleo actual.
 
 ## Decisiones
 
