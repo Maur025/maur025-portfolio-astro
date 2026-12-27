@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { getCvData, readSources } from "../../scripts/cv/data";
+import { getCvData, readPrivateData, readSources } from "../../scripts/cv/data";
 
 const localized = (text: string) => ({ es: `${text} es`, en: `${text} en` });
 
@@ -145,5 +145,22 @@ describe("getCvData", () => {
 
     expect(existsSync(data.photo)).toBe(true);
     expect(JSON.stringify(data)).not.toContain("{skill-");
+  });
+});
+
+describe("readPrivateData", () => {
+  it("returns undefined when the file does not exist", () => {
+    const missing = new URL("./no-such-file.json", import.meta.url);
+
+    expect(readPrivateData(missing)).toBeUndefined();
+  });
+
+  it("does not quote a file that is not valid JSON", () => {
+    // This test file is a handy example of a text that is not JSON.
+    const notJson = new URL(import.meta.url);
+
+    expect(() => readPrivateData(notJson)).toThrow(
+      /^Invalid private\/cv\.json\n  It is not valid JSON$/,
+    );
   });
 });

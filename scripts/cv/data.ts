@@ -115,6 +115,24 @@ export function readSources(): CvSources {
   };
 }
 
+/** Returns `undefined` when the file does not exist. */
+export function readPrivateData(file: URL): unknown {
+  let text: string;
+  try {
+    text = readFileSync(file, "utf-8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
+    throw error;
+  }
+
+  try {
+    return JSON.parse(text);
+  } catch {
+    // The message of JSON.parse quotes the file, so it is not passed on.
+    throw new Error("Invalid private/cv.json\n  It is not valid JSON");
+  }
+}
+
 // The message names the fields and never their values: it is also used for
 // the private data.
 function validate<T>(schema: z.ZodType<T>, value: unknown, file: string): T {

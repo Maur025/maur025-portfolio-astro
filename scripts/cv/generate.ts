@@ -1,10 +1,10 @@
 // `pnpm cv`: prints the CV to PDF with the Chrome installed in this computer.
 // Every PDF is built in memory, so a failure leaves the files on disk untouched.
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { extname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Browser } from "playwright-core";
-import { getCvData, readSources } from "./data.ts";
+import { getCvData, readPrivateData, readSources } from "./data.ts";
 import { renderCv } from "./template.ts";
 
 const ROOT = new URL("../../", import.meta.url);
@@ -94,11 +94,22 @@ async function printPdf(
 
 async function main() {
   const sources = readSources();
+  const privateData = readPrivateData(new URL("private/cv.json", ROOT));
+  // The public version never receives the private data.
   const versions = LANGS.map((lang) => ({
     label: `${lang} public`,
     file: new URL(`public/cv-${lang}.pdf`, ROOT),
     data: getCvData(lang, sources),
   }));
+  if (privateData !== undefined) {
+    versions.push(
+      ...LANGS.map((lang) => ({
+        label: `${lang} full`,
+        file: new URL(`private/cv-${lang}-completo.pdf`, ROOT),
+        data: getCvData(lang, sources, privateData),
+      })),
+    );
+  }
 
   const browser = await launchChrome();
   const files: { file: URL; pdf: Buffer }[] = [];
@@ -113,8 +124,12 @@ async function main() {
   }
 
   for (const { file, pdf } of files) {
+    mkdirSync(new URL(".", file), { recursive: true });
     writeFileSync(file, pdf);
     console.log(relative(fileURLToPath(ROOT), fileURLToPath(file)));
+  }
+  if (privateData === undefined) {
+    console.warn("private/cv.json is missing: the full versions were skipped");
   }
 }
 
