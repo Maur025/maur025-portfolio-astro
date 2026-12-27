@@ -69,7 +69,7 @@
 
 ```jsonc
 {
-  "portfolio": { "es": "https://maur025.dev", "en": "https://maur025.dev/en/" },
+  "portfolio": { "es": "https://maur025.com", "en": "https://maur025.com/en/" },
   // Clave: id de experience.json
   "highlights": { "experience-1": [{ "es": "…", "en": "…" }] },
   "education": [
@@ -193,7 +193,7 @@ Cada paso deja el sitio compilando.
 - **Sí:** foto y ciudad en el CV público, porque ya son públicas en la web.
 - **No:** certificados; se mantienen las secciones de la plantilla.
 - **Sí:** error si pasa de una página. **No:** reducir la letra de forma automática.
-- **Sí:** `https://maur025.dev`. **No:** `www`, que la plantilla usaba y el SPEC 09 descartó.
+- **Sí:** `https://maur025.com`. **No:** `www`, que la plantilla usaba y el SPEC 09 descartó.
 
 ## Riesgos
 
