@@ -186,6 +186,7 @@ describe("profile schema", () => {
     name: "Name",
     username: "user",
     role: localized,
+    professionalTitle: localized,
     tagline: localized,
     contact: {
       email: "a@b.c",

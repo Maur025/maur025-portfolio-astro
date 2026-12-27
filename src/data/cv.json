@@ -1,0 +1,161 @@
+{
+  "portfolio": {
+    "es": "https://maur025.dev",
+    "en": "https://maur025.dev/en/"
+  },
+  "highlights": {
+    "experience-1": [
+      {
+        "es": "Contribución en el desarrollo de un sistema ERP con microservicios.",
+        "en": "Contributed to the development of an ERP system with microservices."
+      },
+      {
+        "es": "Contribución en un sistema de rastreo y eventos por ubicación.",
+        "en": "Contributed to a tracking system with location-based events."
+      }
+    ],
+    "experience-2": [
+      {
+        "es": "Sistema de Gestión de Ventas y Reservas: aplicación web.",
+        "en": "Sales and Booking Management System: web application."
+      },
+      {
+        "es": "ERP: aplicación web.",
+        "en": "ERP: web application."
+      },
+      {
+        "es": "Fork del ERP: agrega la sección de promociones y la venta de productos por código de barras.",
+        "en": "ERP fork: adds a promotions section and product sales by barcode."
+      },
+      {
+        "es": "App de delivery: aplicación móvil en Android.",
+        "en": "Delivery app: Android mobile application."
+      },
+      {
+        "es": "Galería de Arquitectura: página web.",
+        "en": "Architecture Gallery: website."
+      },
+      {
+        "es": "Catálogo de Productos y Servicios: página web.",
+        "en": "Product and Service Catalog: website."
+      },
+      {
+        "es": "Sistema de Facturación y Gestión de Ventas: aplicación web.",
+        "en": "Billing and Sales Management System: web application."
+      }
+    ],
+    "experience-3": []
+  },
+  "education": [
+    {
+      "degree": {
+        "es": "Licenciatura en Ingeniería de Sistemas",
+        "en": "Bachelor's Degree in Systems Engineering"
+      },
+      "place": "Universidad Adventista de Bolivia (UAB)",
+      "period": {
+        "es": "2025 – 2026 (Egresado)",
+        "en": "2025 – 2026 (Coursework completed)"
+      }
+    },
+    {
+      "degree": {
+        "es": "Técnico Superior en Sistemas Informáticos",
+        "en": "Higher Technician in Computer Systems"
+      },
+      "place": "Instituto Tecnológico Ayacucho (ITA)",
+      "period": {
+        "es": "2017 – 2019",
+        "en": "2017 – 2019"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "area": {
+        "es": "Arquitectura y buenas prácticas",
+        "en": "Architecture and best practices"
+      },
+      "items": [
+        "SOLID / CQRS / Design Patterns",
+        {
+          "es": "Paradigmas: POO / Funcional",
+          "en": "Paradigms: OOP / Functional"
+        },
+        "Scrum"
+      ]
+    },
+    {
+      "area": {
+        "es": "Backend",
+        "en": "Backend"
+      },
+      "items": [
+        "{skill-01} / {skill-03}",
+        "Node.js / {skill-04} / {skill-13} / Socket.IO",
+        "{skill-11} / {skill-25}"
+      ]
+    },
+    {
+      "area": {
+        "es": "Frontend",
+        "en": "Frontend"
+      },
+      "items": [
+        "{skill-26} / {skill-02}",
+        "{skill-15} / {skill-17} / {skill-27}",
+        {
+          "es": "{skill-16} (básico)",
+          "en": "{skill-16} (basic)"
+        },
+        "Tailwind CSS / Bootstrap",
+        "UX/UI"
+      ]
+    },
+    {
+      "area": {
+        "es": "Testing",
+        "en": "Testing"
+      },
+      "items": ["{skill-07} / Mockito", "{skill-08} / {skill-09}", "{skill-10}"]
+    },
+    {
+      "area": {
+        "es": "Bases de datos",
+        "en": "Databases"
+      },
+      "items": ["{skill-22} / {skill-23} / {skill-24}"]
+    },
+    {
+      "area": {
+        "es": "Otros",
+        "en": "Other"
+      },
+      "items": [
+        "{skill-06} / GitHub",
+        {
+          "es": "{skill-05} (básico)",
+          "en": "{skill-05} (basic)"
+        },
+        {
+          "es": "CI/CD (básico): {skill-19}",
+          "en": "CI/CD (basic): {skill-19}"
+        }
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "es": "Español",
+      "en": "Spanish"
+    },
+    {
+      "es": "Inglés (básico)",
+      "en": "English (basic)"
+    },
+    {
+      "es": "Aimara (básico)",
+      "en": "Aymara (basic)"
+    }
+  ]
+}
