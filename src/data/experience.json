@@ -15,7 +15,7 @@
       "es": "La Paz, Bolivia",
       "en": "La Paz, Bolivia"
     },
-    "current": true,
+    "current": false,
     "highlights": [],
     "stack": ["skill-03", "skill-15", "skill-16", "skill-13", "skill-04"]
   },

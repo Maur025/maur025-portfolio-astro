@@ -11,7 +11,7 @@ El sitio está publicado, pero los specs anteriores dejaron fuera Open Graph, lo
 
 - No hay `site`, canonical, sitemap, Open Graph ni datos estructurados.
 - Los `hreflang` usan rutas relativas y Google exige URLs absolutas.
-- `https://maur025.dev`, `https://www.maur025.dev` y `http://maur025.dev` responden 200 con el mismo contenido.
+- `https://maur025.com`, `https://www.maur025.com` y `http://maur025.com` responden 200 con el mismo contenido.
 - `proyecto-4` a `proyecto-7` tienen dos `<h1>` en inglés.
 - `/proyectos/proyecto-1/` no describe el proyecto.
 - `wrangler.jsonc` espera un `404.html` que no existe.
@@ -20,7 +20,7 @@ El sitio está publicado, pero los specs anteriores dejaron fuera Open Graph, lo
 
 **Dentro** (todas las páginas, en es y en):
 
-- Canonical y `hreflang` absolutos sobre `https://maur025.dev`.
+- Canonical y `hreflang` absolutos sobre `https://maur025.com`.
 - Sitemap y `robots.txt` propio.
 - Open Graph y Twitter Card, con imagen por página.
 - Datos estructurados (JSON-LD) de persona, sitio, perfil y migas de pan.
@@ -125,7 +125,7 @@ Todo sale de `profile.json`, `skills.json` y los proyectos. El correo no se incl
 | Detalle de proyecto | `BreadcrumbList`: inicio, proyectos y título del proyecto |
 | Resto               | Ninguno                                                   |
 
-`Person` lleva `@id` (`https://maur025.dev/#person`), `name`, `alternateName` («Mauro Moya» y `username`), `jobTitle` (primera parte de `role`), `url`, `image` si hay `photo`, `homeLocation`, `sameAs` (GitHub y LinkedIn) y `knowsAbout` (habilidades con `onShelf`).
+`Person` lleva `@id` (`https://maur025.com/#person`), `name`, `alternateName` («Mauro Moya» y `username`), `jobTitle` (primera parte de `role`), `url`, `image` si hay `photo`, `homeLocation`, `sameAs` (GitHub y LinkedIn) y `knowsAbout` (habilidades con `onShelf`).
 
 ### Comportamiento de la 404
 
@@ -140,7 +140,7 @@ Todo sale de `profile.json`, `skills.json` y los proyectos. El correo no se incl
 
 Cada paso deja el sitio compilando.
 
-1. **Dominio y enlaces absolutos.** Añadir `site: "https://maur025.dev"` a `astro.config.mjs`. En `BaseLayout.astro`, añadir el canonical (sin parámetros como `?skill=`) y hacer absolutos los `hreflang`.
+1. **Dominio y enlaces absolutos.** Añadir `site: "https://maur025.com"` a `astro.config.mjs`. En `BaseLayout.astro`, añadir el canonical (sin parámetros como `?skill=`) y hacer absolutos los `hreflang`.
 2. **Un solo `<h1>`.** Cambiar `# The problem` por `## The problem` en los cuatro proyectos. Añadir a `tests/data/` un caso que falle si el cuerpo de un proyecto tiene un título de nivel 1.
 3. **URLs descriptivas.** Renombrar los 14 archivos con `git mv` y crear `public/_redirects`.
 4. **Títulos y descripciones.** Actualizar `ui.ts` con la tabla.
@@ -149,9 +149,9 @@ Cada paso deja el sitio compilando.
 7. **Datos estructurados.** Crear `src/lib/seo.ts` con funciones puras que construyen cada objeto, y `tests/lib/seo.test.ts`. Añadir `jsonLd` a `BaseLayout.astro`, escapando `<`, y usarlo en Home, sobre mí y detalle.
 8. **Página 404.** Crear `NotFoundPage.astro`, `src/pages/404.astro` y `src/pages/en/404.astro`. Texto y botones a la izquierda y `HeroPoster.astro` a la derecha, con la misma disposición que `Hero.astro`. `getPathInLang` devuelve el Home del otro idioma para la ruta 404.
 9. **404 en inglés.** Astro solo genera `404.html` en la raíz; la inglesa sale como `en/404/index.html`. Un hook `astro:build:done` en `astro.config.mjs` la mueve a `en/404.html`.
-10. **Sitemap y robots.** Añadir `@astrojs/sitemap`, excluir las dos 404 y crear `public/robots.txt`, que permite todo y enlaza `https://maur025.dev/sitemap-index.xml`.
+10. **Sitemap y robots.** Añadir `@astrojs/sitemap`, excluir las dos 404 y crear `public/robots.txt`, que permite todo y enlaza `https://maur025.com/sitemap-index.xml`.
 11. **Documentación.** Actualizar `AGENTS.md` (la 404 ya existe, `src/lib/seo.ts`, `_redirects` al renombrar un proyecto), `PRODUCT.md` (dominio y 404) y `_plantilla.md` (el nombre del archivo debe describir el proyecto y `cover` es la imagen al compartir).
-12. **Cloudflare (manual, lo hace Mauro).** Crear una regla de redirección 301 de `www.maur025.dev/*` a `https://maur025.dev/*` que conserve la ruta, y activar «Always Use HTTPS».
+12. **Cloudflare (manual, lo hace Mauro).** Crear una regla de redirección 301 de `www.maur025.com/*` a `https://maur025.com/*` que conserve la ruta, y activar «Always Use HTTPS».
 
 ## Criterios de aceptación
 
@@ -177,8 +177,8 @@ Cada paso deja el sitio compilando.
 - [x] `/noexiste` y `/en/noexiste` devuelven 404 con la página de su idioma.
 - [x] Las 28 URLs antiguas devuelven 301 a la nueva.
 - [x] `robots.txt` incluye la línea `Sitemap:` y el sitemap responde 200.
-- [x] `https://www.maur025.dev/proyectos/` devuelve 301 a `https://maur025.dev/proyectos/`.
-- [x] `http://maur025.dev/` devuelve 301 o 308 a `https://maur025.dev/`.
+- [x] `https://www.maur025.com/proyectos/` devuelve 301 a `https://maur025.com/proyectos/`.
+- [x] `http://maur025.com/` devuelve 301 o 308 a `https://maur025.com/`.
 - [x] La prueba de resultados enriquecidos de Google no da errores en sobre mí ni en un proyecto.
 
 ## Cambios tras la revisión en producción (2026-12-24)
@@ -189,7 +189,7 @@ Cada paso deja el sitio compilando.
 
 ## Decisiones
 
-- **Sí:** `https://maur025.dev` como única dirección. **No:** `www`.
+- **Sí:** `https://maur025.com` como única dirección. **No:** `www`.
 - **Sí:** URLs descriptivas con 301, ahora que el sitio es reciente. **No:** renombrar sin redirigir, que rompe enlaces compartidos.
 - **Sí:** el mismo slug en los dos idiomas, porque `src/lib/projects.ts` empareja las traducciones por nombre.
 - **Sí:** optimizar para el nombre, el rol backend y Bolivia. El título del Home lleva rol y stack; la ubicación va en la descripción.

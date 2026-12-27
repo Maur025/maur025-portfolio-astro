@@ -5,6 +5,8 @@ import Logo from "../../assets/svg/logo/logotipo.svg";
 import { languages } from "../../i18n/ui";
 import {
   getAboutPath,
+  getCvFileName,
+  getCvPath,
   getLangFromUrl,
   getPathInLang,
   getProjectsPath,
@@ -14,6 +16,7 @@ import {
 } from "../../i18n/utils";
 import Button from "../ui/Button.astro";
 import GlobeIcon from "../ui/GlobeIcon.astro";
+import FloatingNav from "./FloatingNav.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -26,6 +29,7 @@ const skillsPath = getSkillsPath(lang);
 
 const withSlash = (path: string) => `${path.replace(/\/$/, "")}/`;
 const currentPath = withSlash(Astro.url.pathname);
+const inHome = currentPath === withSlash(homePath);
 // True on the projects list and on every detail page
 const inProjects = currentPath.startsWith(withSlash(projectsPath));
 const inAbout = currentPath === withSlash(aboutPath);
@@ -35,6 +39,11 @@ const links = [
   { href: projectsPath, label: t("nav.projects"), isCurrent: inProjects },
   { href: aboutPath, label: t("nav.about"), isCurrent: inAbout },
   { href: skillsPath, label: t("nav.skills"), isCurrent: inSkills },
+];
+
+const floatingLinks = [
+  { href: homePath, label: t("nav.home"), isCurrent: inHome },
+  ...links,
 ];
 
 const languageOptions = supportedLangs.map((optionLang) => ({
@@ -48,9 +57,18 @@ const otherLanguages = languageOptions.filter((option) => !option.isCurrent);
 
 const mobileControl =
   "inline-flex h-11 min-w-11 items-center justify-center rounded-[10px] border border-border-control text-text";
+
+// Pinned on mobile only. Without scripting the menu is always open and would
+// cover much of the screen; on paper it stays where it is
+const pinned = [
+  "[@media_screen_and_(scripting:enabled)]:max-md:sticky",
+  "[@media_screen_and_(scripting:enabled)]:max-md:top-0",
+  "[@media_screen_and_(scripting:enabled)]:max-md:z-30",
+  "[@media_screen_and_(scripting:enabled)]:max-md:bg-bg",
+];
 ---
 
-<header class="border-b border-border">
+<header data-site-header class:list={["border-b border-border", pinned]}>
   <nav
     aria-label={t("nav.main")}
     class="mx-auto flex max-w-300 flex-wrap items-center gap-3 px-5 py-3 md:gap-6 md:px-8 md:py-4.5"
@@ -154,7 +172,12 @@ const mobileControl =
           </a>
         ))}
       </div>
-      <Button variant="secondary" disabled>
+      <Button
+        variant="secondary"
+        href={getCvPath(lang)}
+        download={getCvFileName(lang)}
+        aria-label={t("footer.cv")}
+      >
         <svg
           width="16"
           height="16"
@@ -174,6 +197,8 @@ const mobileControl =
     </div>
   </nav>
 </header>
+
+<FloatingNav links={floatingLinks} />
 
 <script>
   const toggle = document.querySelector<HTMLButtonElement>("#nav-toggle");

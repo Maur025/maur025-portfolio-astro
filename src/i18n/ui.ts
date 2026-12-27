@@ -14,6 +14,8 @@ export const ui = {
       "Portafolio de Mauro Moya, desarrollador backend con Java y Spring Boot en La Paz, Bolivia. Proyectos, experiencia y habilidades.",
 
     "nav.main": "Principal",
+    "nav.floating": "Navegación rápida",
+    "nav.home": "Inicio",
     "nav.projects": "Proyectos",
     "nav.about": "Sobre mí",
     "nav.skills": "Habilidades",
@@ -112,6 +114,14 @@ export const ui = {
     "about.experience": "EXPERIENCIA",
     "about.certifications": "CERTIFICADOS",
 
+    "cv.about": "Sobre mí",
+    "cv.experience": "Experiencia",
+    "cv.education": "Educación",
+    "cv.skills": "Habilidades",
+    "cv.languages": "Idiomas",
+    "cv.portfolio": "Portafolio",
+    "cv.photoAlt": "Foto de",
+
     "footer.title": "¿Te gustaría conversar? Contáctame",
     "footer.cv": "Descargar CV (PDF)",
     "footer.madeWith": "hecho con Astro",
@@ -122,6 +132,8 @@ export const ui = {
       "Portfolio of Mauro Moya, a Java and Spring Boot backend developer in La Paz, Bolivia. Projects, experience and skills.",
 
     "nav.main": "Main",
+    "nav.floating": "Quick navigation",
+    "nav.home": "Home",
     "nav.projects": "Projects",
     "nav.about": "About me",
     "nav.skills": "Skills",
@@ -219,6 +231,14 @@ export const ui = {
     "about.mode": "Work mode",
     "about.experience": "EXPERIENCE",
     "about.certifications": "CERTIFICATES",
+
+    "cv.about": "About me",
+    "cv.experience": "Experience",
+    "cv.education": "Education",
+    "cv.skills": "Skills",
+    "cv.languages": "Languages",
+    "cv.portfolio": "Portfolio",
+    "cv.photoAlt": "Photo of",
 
     "footer.title": "Would you like to talk? Contact me",
     "footer.cv": "Download CV (PDF)",

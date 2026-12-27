@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CV</title>
+    <!--
+  CÓMO USAR ESTE TEMPLATE
+  1. Edita solo el objeto CV (más abajo). La maqueta se genera a partir de él.
+  2. Versión pública: abre este archivo tal cual. Los datos privados muestran
+     "Disponible en la versión completa".
+  3. Versión completa: crea al lado un archivo cv.privado.js con:
+       window.CV_PRIVADO = { telefono: "...", direccion: "...", foto: "foto.jpg" };
+     Se carga solo si existe. No lo subas al repositorio ni al hosting.
+  4. PDF: Imprimir > Guardar como PDF, tamaño Carta, sin encabezados ni pies.
+-->
+    <style>
+      :root {
+        --tinta: #000;
+        --papel: #fff;
+        --linea: 1px solid var(--tinta);
+        --fuente: Cambria, Caladea, "Noto Serif", Georgia, serif;
+        --lateral: 51mm;
+      }
+      @page {
+        size: letter;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #ddd;
+        color: var(--tinta);
+        font: 10pt/1.25 var(--fuente);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      ul {
+        padding-left: 4.5mm;
+      }
+
+      .hoja {
+        width: 215.9mm;
+        min-height: 279mm;
+        margin: 8mm auto;
+        padding: 8mm 10.5mm;
+        background: var(--papel);
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Encabezado */
+      .encabezado {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8mm;
+        margin-bottom: 4mm;
+      }
+      .identidad {
+        flex: 1;
+        text-align: center;
+      }
+      h1 {
+        font-size: 29pt;
+        line-height: 1.05;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        text-wrap: balance;
+      }
+      .titulo {
+        margin-top: 1mm;
+        font-size: 12.5pt;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .foto {
+        flex: none;
+        width: 40mm;
+        height: 35mm;
+        object-fit: cover;
+      }
+      .foto.vacia {
+        display: grid;
+        place-items: center;
+        border: 1px dashed #777;
+        color: #555;
+        font-size: 9pt;
+      }
+      .contacto {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1mm 5mm;
+        padding: 1.5mm 0;
+        border-block: var(--linea);
+      }
+      .contacto > * {
+        display: flex;
+        align-items: center;
+        gap: 1.5mm;
+      }
+      .contacto svg {
+        flex: none;
+        width: 5mm;
+        height: 5mm;
+      }
+      .privado {
+        font-style: italic;
+      }
+
+      /* Secciones */
+      h2 {
+        font-size: 11.5pt;
+        text-transform: uppercase;
+      }
+      .sobre {
+        padding: 2.5mm 0 3.5mm;
+        border-bottom: var(--linea);
+      }
+      .sobre p {
+        text-align: justify;
+      }
+      .cuerpo {
+        flex: 1;
+        display: grid;
+        grid-template-columns: var(--lateral) 1fr;
+        margin-top: 3mm;
+      }
+      .lateral {
+        padding: 3mm 4mm 0 0;
+        border-right: var(--linea);
+        font-size: 8.5pt;
+        line-height: 1.2;
+      }
+      .lateral h3 {
+        font-size: 9pt;
+      }
+      .lateral section + section {
+        margin-top: 3.5mm;
+      }
+      .educacion {
+        padding-bottom: 3.5mm;
+        border-bottom: var(--linea);
+      }
+      .educacion article + article {
+        margin-top: 2mm;
+      }
+      .principal {
+        padding: 3mm 0 0 7mm;
+        display: flex;
+        flex-direction: column;
+      }
+      .puesto {
+        margin-bottom: 6mm;
+        break-inside: avoid;
+      }
+      .puesto h3 {
+        font-size: 10.5pt;
+      }
+      .puesto .detalle {
+        margin-left: 23mm;
+      }
+      .cargo {
+        font-style: italic;
+        text-transform: uppercase;
+      }
+      .enlaces {
+        margin-top: auto;
+        padding-top: 4mm;
+        border-top: var(--linea);
+        overflow-wrap: anywhere;
+      }
+      .enlaces b {
+        text-transform: uppercase;
+      }
+
+      @media print {
+        body {
+          background: none;
+        }
+        .hoja {
+          margin: 0;
+        }
+        .foto.vacia {
+          display: none;
+        }
+      }
+      @media screen and (max-width: 800px) {
+        .hoja {
+          width: auto;
+          margin: 0;
+          padding: 6mm;
+        }
+        .encabezado {
+          flex-direction: column-reverse;
+        }
+        h1 {
+          font-size: 22pt;
+        }
+        .cuerpo {
+          grid-template-columns: 1fr;
+        }
+        .lateral {
+          order: 2;
+          border-right: 0;
+          padding-right: 0;
+        }
+        .principal {
+          padding-left: 0;
+        }
+        .puesto .detalle {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="hoja" id="cv"></main>
+
+    <script>
+      /* ============ DATOS: edita solo esto ============ */
+      const CV = {
+        nombre: "Mauro Eduardo Moya Palli",
+        titulo: "Técnico Superior en Sistemas Informáticos",
+        correo: "contact@maur025.com",
+        // telefono, direccion y foto van en cv.privado.js
+
+        sobreMi:
+          "Soy un desarrollador de software con experiencia en el desarrollo frontend y backend. Mi enfoque actual se centra en el desarrollo de aplicaciones web que brinden una experiencia excepcional y eficaz al usuario. He trabajado en equipos colaborativos y disfruto creando soluciones innovadoras para problemas complejos.",
+
+        // resumen y puntos son opcionales
+        experiencia: [
+          {
+            periodo: "2023 – Ahora",
+            empresa: "Kernotec",
+            cargo: "Desarrollador Full Stack",
+            puntos: [
+              "Contribución en el desarrollo de un sistema ERP con microservicios.",
+              "Contribución en un sistema de rastreo y eventos por ubicación.",
+            ],
+          },
+          {
+            periodo: "2021 – 2023",
+            empresa: "Comrade of Technology (Comtech)",
+            cargo: "Desarrollador Web Front-End",
+            resumen:
+              "Responsable del diseño y desarrollo de la UI de varios proyectos, entre ellos:",
+            puntos: [
+              "Sistema de Gestión de Ventas y Reservas: aplicación web.",
+              "ERP: aplicación web.",
+              "Fork del ERP: agrega la sección de promociones y la venta de productos por código de barras.",
+              "App de delivery: aplicación móvil en Android.",
+              "Galería de Arquitectura: página web.",
+              "Catálogo de Productos y Servicios: página web.",
+              "Sistema de Facturación y Gestión de Ventas: aplicación web.",
+            ],
+          },
+          {
+            periodo: "2020 – 2021",
+            empresa: "Mitrhyls",
+            cargo: "Desarrollador Web Front-End y Back-End",
+            resumen:
+              "Responsable de adaptar una aplicación móvil a su versión web, destinada al control del flujo de trabajo de médicos: clientes, reservas, difusión de promociones, reportes, etc.",
+          },
+        ],
+
+        educacion: [
+          {
+            titulo: "Licenciatura en Ingeniería de Sistemas",
+            lugar: "Universidad Adventista de Bolivia (UAB)",
+            periodo: "2025 - 2026 (Egresado)",
+          },
+          {
+            titulo: "Técnico Superior en Sistemas Informáticos",
+            lugar: "Instituto Tecnológico Ayacucho (ITA)",
+            periodo: "2017 – 2019",
+          },
+        ],
+
+        habilidades: {
+          "Arquitectura, buenas prácticas": [
+            "SOLID / CQRS / Design Patterns",
+            "Paradigmas: POO / Funcional",
+            "Scrum",
+          ],
+          Backend: ["Java / Spring Boot", "Node.js / Express / Socket.IO"],
+          Frontend: [
+            "JavaScript / TypeScript",
+            "React / Next.js / React Native",
+            "Angular (básico)",
+            "Tailwind CSS / Bootstrap",
+            "UX/UI",
+          ],
+          Testing: ["JUnit 5 / Mockito", "Vitest"],
+          "Bases de datos": ["PostgreSQL / MongoDB"],
+          Otros: ["Git / GitHub", "Docker (básico)", "CI/CD (básico)", "Python"],
+        },
+
+        idiomas: ["Inglés (básico)", "Aimara (básico)"],
+
+        enlaces: {
+          GitHub: "https://github.com/Maur025",
+          Portafolio: "https://www.maur025.com",
+          LinkedIn: "https://www.linkedin.com/in/maur025/",
+        },
+      };
+    </script>
+
+    <!-- Opcional: si el archivo no existe, se muestra la versión pública -->
+    <script src="cv.privado.js"></script>
+
+    <script>
+      /* ============ MAQUETA: no hace falta tocarla ============ */
+      (() => {
+        const d = { ...CV, ...window.CV_PRIVADO };
+        const OCULTO = "Disponible en la versión completa";
+
+        // h("p.clase", {atributos}, ...hijos). El texto se inserta como texto, nunca como HTML.
+        const h = (sel, attrs, ...hijos) => {
+          const [tag, clase] = sel.split(".");
+          const el = document.createElement(tag);
+          if (clase) el.className = clase;
+          Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, v));
+          el.append(...hijos.flat().filter(Boolean));
+          return el;
+        };
+        const lista = (items) =>
+          items?.length &&
+          h(
+            "ul",
+            null,
+            items.map((i) => h("li", null, i)),
+          );
+
+        const TRAZOS = {
+          telefono:
+            "M8 6l2 0 1 3-1.500 1.200a8 8 0 0 0 4.300 4.300L15 13l3 1v2c0 1.200-1 2-2 2C10.500 18 6 13.500 6 8c0-1 .8-2 2-2z",
+          correo: "M5.500 7.500h13v9h-13zM5.500 8l6.500 5 6.500-5",
+          direccion:
+            "M12 5a4.500 4.500 0 0 0-4.500 4.500C7.500 13 12 19 12 19s4.500-6 4.500-9.500A4.500 4.500 0 0 0 12 5zM12 8a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z",
+        };
+        const icono = (nombre) => {
+          const t = document.createElement("template");
+          t.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="${TRAZOS[nombre]}" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+          return t.content.firstChild;
+        };
+        const dato = (campo) => h(d[campo] ? "span" : "span.privado", null, d[campo] || OCULTO);
+
+        document.title = `CV - ${d.nombre}`;
+        document.getElementById("cv").append(
+          h(
+            "header",
+            null,
+            h(
+              "div.encabezado",
+              null,
+              h("div.identidad", null, h("h1", null, d.nombre), h("p.titulo", null, d.titulo)),
+              d.foto
+                ? h("img.foto", { src: d.foto, alt: `Foto de ${d.nombre}` })
+                : h("div.foto vacia", null, "Foto (opcional)"),
+            ),
+            h(
+              "div.contacto",
+              null,
+              h("span", null, icono("telefono"), dato("telefono")),
+              h("a", { href: `mailto:${d.correo}` }, icono("correo"), d.correo),
+              h("span", null, icono("direccion"), dato("direccion")),
+            ),
+          ),
+
+          h("section.sobre", null, h("h2", null, "Sobre mí"), h("p", null, d.sobreMi)),
+
+          h(
+            "div.cuerpo",
+            null,
+            h(
+              "aside.lateral",
+              null,
+              h(
+                "section.educacion",
+                null,
+                h("h2", null, "Educación"),
+                d.educacion.map((e) =>
+                  h(
+                    "article",
+                    null,
+                    h("h3", null, e.titulo),
+                    h("p", null, e.lugar),
+                    h("p", null, e.periodo),
+                  ),
+                ),
+              ),
+              h(
+                "section",
+                null,
+                h("h2", null, "Habilidades"),
+                Object.entries(d.habilidades)
+                  .map(([area, items]) => [h("h3", null, area), lista(items)])
+                  .flat(),
+              ),
+              h("section", null, h("h2", null, "Idiomas"), lista(d.idiomas)),
+            ),
+
+            h(
+              "div.principal",
+              null,
+              h(
+                "section",
+                null,
+                h("h2", null, "Experiencia"),
+                d.experiencia.map((x) =>
+                  h(
+                    "article.puesto",
+                    null,
+                    h("h3", null, `${x.periodo} | ${x.empresa.toUpperCase()}`),
+                    h(
+                      "div.detalle",
+                      null,
+                      h("p.cargo", null, x.cargo),
+                      x.resumen && h("p", null, x.resumen),
+                      lista(x.puntos),
+                    ),
+                  ),
+                ),
+              ),
+              h(
+                "section.enlaces",
+                null,
+                Object.entries(d.enlaces).map(([n, url]) =>
+                  h("p", null, h("b", null, `${n}: `), h("a", { href: url }, url)),
+                ),
+              ),
+            ),
+          ),
+        );
+      })();
+    </script>
+  </body>
+</html>

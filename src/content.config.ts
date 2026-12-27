@@ -90,6 +90,7 @@ const profile = defineCollection({
       name: z.string(),
       username: z.string(),
       role: localized,
+      professionalTitle: localized, // degree, shown in the CV only
       tagline: localized,
       contact: z.object({
         email: z.string(),

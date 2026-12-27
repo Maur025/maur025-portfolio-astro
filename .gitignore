@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 .playwright-screenshots/*
 !.playwright-screenshots/.gitkeep
+
+private/
+.wrangler/

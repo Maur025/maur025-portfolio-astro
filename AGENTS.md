@@ -10,6 +10,7 @@ The package manager is pnpm. `astro ...` means `pnpm astro ...`.
 pnpm dev            # localhost:4321 (agents use --background, see below)
 pnpm build          # static output in dist/
 pnpm preview
+pnpm cv             # writes the CV PDFs (needs Google Chrome installed)
 pnpm lint           # oxlint (lint:fix to apply)
 pnpm check          # astro check (types)
 pnpm test           # vitest run (test:watch for watch mode)
@@ -29,7 +30,7 @@ CI (`.github/workflows/ci.yml`, Node 26) runs lint → check → test → build.
 
 ## Architecture
 
-Static Astro 7 site, Tailwind v4, no UI framework and no CMS. Client JS is limited to small inline `<script>`s (mobile menu in `Nav.astro`, skill card in `SkillsPage.astro`, certificate sheets in `sections/about/Certifications.astro`, screenshot carousel in `sections/project/Gallery.astro`). The 3D room described in the README is planned, not implemented; neither are the CV PDFs.
+Static Astro 7 site, Tailwind v4, no UI framework and no CMS. Client JS is limited to small inline `<script>`s (mobile menu in `Nav.astro`, floating pill in `sections/FloatingNav.astro`, skill card in `SkillsPage.astro`, certificate sheets in `sections/about/Certifications.astro`, screenshot carousel in `sections/project/Gallery.astro`, scroll reveal in `ui/Reveal.astro`, background image loading in `HomePage.astro`). The 3D room described in the README is planned, not implemented.
 
 ### One component per page, two thin routes
 
@@ -63,9 +64,19 @@ Schemas are in `src/content.config.ts`; pages query through `src/lib/` rather th
 - A skill `icon` is a Simple Icons id, drawn by `ui/BrandIcon.astro`; without it, the `logo` monogram shows. An unknown id breaks the build.
 - Optional fields that are absent must leave no trace in the page.
 
+### CV in PDF
+
+`pnpm cv` runs `scripts/cv/generate.ts` on plain Node, outside Astro (relative imports need the `.ts` extension). `data.ts` reads and validates the data, `template.ts` returns the HTML and `generate.ts` prints it with the local Chrome. It is not part of the build or CI.
+
+- It writes the public `public/cv-<lang>.pdf` (committed, linked from the site) and, when `private/cv.json` exists, the full `private/cv-<lang>-completo.pdf`. Never commit anything from `private/` nor print its values.
+- `private/cv.json` is written by the owner: `{ "phone": "…", "address": "…" }`, both required and no other keys.
+- `src/data/cv.json` holds what only the CV shows: portfolio URL, points per job (keys are ids of `experience.json`), education, skills and languages. In `skills`, `{skill-NN}` becomes the name in `skills.json`. Name, role, degree (`professionalTitle`), about text and jobs come from the site data.
+- Run `pnpm cv` after changing any data the CV uses and commit the public PDFs; nothing checks that they are up to date. Every run changes the internal date of the files, so commit them only when the content changed.
+- Each CV must fit in one Letter page or the command fails and writes nothing. The Spanish one is nearly full.
+
 ### Tests
 
-Vitest runs in plain Node, without the Astro runtime: tests mock `astro:content`, `astro/loaders` and `astro:i18n` with `vi.mock`. They cover `lib/`, `i18n/`, the schemas and the integrity of `src/data/`; there are no component tests.
+Vitest runs in plain Node, without the Astro runtime: tests mock `astro:content`, `astro/loaders` and `astro:i18n` with `vi.mock`. They cover `lib/`, `i18n/`, `scripts/cv/` (data and template), the schemas and the integrity of `src/data/`; there are no component tests.
 
 ## Conventions
 
