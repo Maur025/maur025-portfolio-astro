@@ -1,9 +1,9 @@
 // @ts-check
-import { existsSync } from "node:fs";
-import { rename, rmdir } from "node:fs/promises";
-import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import { defineConfig, fontProviders } from "astro/config";
+import { existsSync } from "node:fs";
+import { rename, rmdir } from "node:fs/promises";
 
 /**
  * Cloudflare serves the closest `404.html`, but Astro only writes that name at
@@ -35,7 +35,7 @@ function localized404() {
 export default defineConfig({
   // Used to build absolute URLs: canonical, hreflang, sitemap and social cards.
   // The domain is also written in public/robots.txt (Sitemap:): change both.
-  site: "https://maur025.dev",
+  site: "https://maur025.com",
   integrations: [
     // No `i18n` option: it does not know the translated segments, and the
     // hreflang links of each page already pair the languages

@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://maur025.dev/sitemap-index.xml
+Sitemap: https://maur025.com/sitemap-index.xml

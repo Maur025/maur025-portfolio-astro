@@ -7,11 +7,11 @@
   },
   "routes": [
     {
-      "pattern": "maur025.dev",
+      "pattern": "maur025.com",
       "custom_domain": true,
     },
     {
-      "pattern": "www.maur025.dev",
+      "pattern": "www.maur025.com",
       "custom_domain": true,
     },
   ],
