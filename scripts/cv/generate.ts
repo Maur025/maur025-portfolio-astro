@@ -12,8 +12,8 @@ const LANGS = ["es", "en"] as const;
 
 const PX_PER_MM = 96 / 25.4;
 const PAGE = { width: 215.9, height: 279.4 }; // Letter, in mm
-// The photo prints at 40 × 35 mm: this covers that box at 300 dpi.
-const PHOTO = { width: 472, height: 413 };
+// The photo prints at 30 × 38 mm: this covers that box at 300 dpi.
+const PHOTO = { width: 355, height: 449 };
 
 async function launchChrome(): Promise<Browser> {
   try {

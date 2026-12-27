@@ -70,7 +70,13 @@ const styles = `
     text-transform: uppercase;
   }
   .role { margin-top: 1mm; font-size: 10.5pt; }
-  .photo { flex: none; width: 40mm; height: 35mm; object-fit: cover; }
+  .photo {
+    flex: none;
+    width: 30mm;
+    height: 38mm;
+    object-fit: cover;
+    object-position: 50% 25%; /* keeps the hair and the shoulders */
+  }
   .contact {
     display: flex;
     flex-wrap: wrap;
