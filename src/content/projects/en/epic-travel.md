@@ -17,7 +17,7 @@ gallery:
     alt: "Flight ticket request form"
   - src: ../../../assets/images/projects/epic-travel-web-page/contact.webp
     alt: "Contact form and main office address"
-featured: true
+featured: false
 order: 2
 year: 2023
 role: "Frontend Developer"

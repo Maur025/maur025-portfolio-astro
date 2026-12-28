@@ -16,7 +16,7 @@ gallery:
     alt: "Listado de clientes, con el documento de identidad difuminado"
   - src: ../../../assets/images/projects/bill-app-comtech/form-client-hide.webp
     alt: "Formulario de creación de clientes, con el documento de identidad difuminado"
-featured: true
+featured: false
 order: 2
 year: 2023
 role: "Frontend Developer"
