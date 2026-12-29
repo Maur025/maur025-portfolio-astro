@@ -18,7 +18,7 @@ gallery:
   - src: ../../../assets/images/projects/epic-travel-web-page/contact.webp
     alt: "Formulario de contacto y dirección de la oficina principal"
 featured: false
-order: 2
+order: 7
 year: 2023
 role: "Frontend Developer"
 ---

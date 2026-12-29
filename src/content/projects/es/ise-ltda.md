@@ -14,6 +14,7 @@ gallery:
   - src: ../../../assets/images/projects/ise-ltda/contact.webp
     alt: "Sección de contacto con datos de la empresa y formulario"
 featured: false
+order: 15
 year: 2023
 role: "Frontend Developer"
 ---

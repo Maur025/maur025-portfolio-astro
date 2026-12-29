@@ -9,8 +9,9 @@ stack:
   - skill-26
   - skill-04
   - skill-24
+cover: ../../../assets/placeholder-cover.svg
 featured: false
-order: 1
+order: 9
 year: 2026
 role: "Backend Developer"
 repo: https://github.com/Maur025/tracking-report-nest

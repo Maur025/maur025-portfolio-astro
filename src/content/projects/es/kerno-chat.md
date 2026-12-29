@@ -7,8 +7,9 @@ stack:
   - skill-01
   - skill-03
   - skill-22
+cover: ../../../assets/placeholder-cover.svg
 featured: true
-order: 1
+order: 2
 year: 2026
 role: "Backend Developer"
 repo: https://github.com/Maur025/chatboot-wpo-spring

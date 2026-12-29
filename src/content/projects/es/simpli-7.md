@@ -39,6 +39,7 @@ gallery:
   - src: ../../../assets/images/projects/mythrils-clinic-project/satisfaction-center.webp
     alt: "Centro de satisfacción del cliente con un gráfico circular"
 featured: false
+order: 6
 year: 2023
 role: "Full Stack Developer"
 ---

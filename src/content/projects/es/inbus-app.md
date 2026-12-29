@@ -19,7 +19,7 @@ gallery:
   - src: ../../../assets/images/projects/inbus-app/form-user.webp
     alt: "Formulario de creación de usuario con sucursal y rol"
 featured: false
-order: 1
+order: 5
 year: 2021
 role: "Frontend developer"
 team: "3 personas"

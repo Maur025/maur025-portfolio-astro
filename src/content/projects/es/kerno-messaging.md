@@ -10,7 +10,7 @@ stack:
   - skill-15
   - skill-02
 featured: false
-order: 2
+order: 11
 year: 2026
 role: "Full Stack Developer"
 repo: https://github.com/Maur025/messaging-bulk-platform

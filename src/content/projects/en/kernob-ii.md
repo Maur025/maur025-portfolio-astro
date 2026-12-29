@@ -8,8 +8,9 @@ stack:
   - skill-03
   - skill-22
   - skill-16
-featured: true
-order: 1
+cover: ../../../assets/placeholder-cover.svg
+featured: false
+order: 4
 year: 2023
 role: "Backend Developer"
 team: "varios desarrolladores"
