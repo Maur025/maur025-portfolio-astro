@@ -9,6 +9,7 @@ stack:
   - skill-01
   - skill-28
   - skill-11
+cover: ../../../assets/placeholder-cover.svg
 featured: false
 order: 2
 year: 2026
