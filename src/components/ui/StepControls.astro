@@ -1,0 +1,49 @@
+---
+import Arrow from "./Arrow.astro";
+
+interface Props {
+  total: number;
+  previousLabel: string;
+  nextLabel: string;
+  class?: string;
+}
+
+const { total, previousLabel, nextLabel, class: className } = Astro.props;
+
+// `aria-disabled` rather than `disabled`: the button keeps the keyboard focus
+// when the first or last step is reached
+const buttonClasses =
+  "inline-flex size-11 cursor-pointer items-center justify-center rounded-xl border-[1.5px] border-border-control text-text transition-colors hover:border-interactive aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:border-border-control";
+---
+
+<!-- The controls need a script, so they only show when it can run. The parent's
+  script finds the parts by their `data-step-*` attributes -->
+<div
+  class:list={[
+    "hidden items-center justify-between gap-3 [@media(scripting:enabled)]:flex",
+    className,
+  ]}
+>
+  <p class="font-mono text-mono text-text-muted" aria-live="polite">
+    <span data-step-current>1</span> / <span data-step-total>{total}</span>
+  </p>
+  <div class="flex gap-3">
+    <button
+      type="button"
+      data-step-previous
+      aria-label={previousLabel}
+      aria-disabled="true"
+      class={buttonClasses}
+    >
+      <Arrow direction="left" />
+    </button>
+    <button
+      type="button"
+      data-step-next
+      aria-label={nextLabel}
+      class={buttonClasses}
+    >
+      <Arrow />
+    </button>
+  </div>
+</div>
