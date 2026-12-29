@@ -10,6 +10,8 @@ interface Props {
   /** Accessible name, when the visible text is not enough. */
   "aria-label"?: string;
   class?: string;
+  /** Hooks for scripts, passed to the element. */
+  [data: `data-${string}`]: unknown;
 }
 
 const {
@@ -19,7 +21,13 @@ const {
   class: extraClasses,
   download,
   "aria-label": ariaLabel,
+  ...rest
 } = Astro.props;
+
+// Only data-* hooks reach the element
+const dataAttributes = Object.fromEntries(
+  Object.entries(rest).filter(([key]) => key.startsWith("data-")),
+);
 
 const baseClasses =
   "inline-flex min-h-12 items-center justify-center rounded-xl px-5.5 py-3.5 font-body text-body font-semibold transition-colors";
@@ -54,6 +62,7 @@ const classes = [
     class:list={classes}
     target={isExternal ? "_blank" : undefined}
     rel={isExternal ? "noopener" : undefined}
+    {...dataAttributes}
   >
     <slot />
   </a>
@@ -64,6 +73,7 @@ const classes = [
     class:list={classes}
     disabled={disabled}
     aria-disabled={disabled ? "true" : undefined}
+    {...dataAttributes}
   >
     <slot />
   </button>

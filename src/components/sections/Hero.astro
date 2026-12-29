@@ -1,13 +1,9 @@
 ---
 import { getEntry } from "astro:content";
 import Button from "../ui/Button.astro";
+import CvButton from "../ui/CvButton.astro";
 import HeroPoster from "./HeroPoster.astro";
-import {
-  getCvFileName,
-  getCvPath,
-  getLangFromUrl,
-  useTranslations,
-} from "../../i18n/utils";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -28,14 +24,7 @@ const { name, role, tagline, contact } = profile!.data;
       <Button href={`mailto:${contact.email}`} class="max-md:flex-1">
         {t("hero.contact")}
       </Button>
-      <Button
-        variant="secondary"
-        href={getCvPath(lang)}
-        download={getCvFileName(lang)}
-        class="max-md:flex-1"
-      >
-        {t("hero.downloadCv")}
-      </Button>
+      <CvButton class="max-md:flex-1">{t("hero.downloadCv")}</CvButton>
     </div>
   </div>
   <div class="min-w-0 flex-[2_1_600px]">
