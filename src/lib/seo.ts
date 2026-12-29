@@ -13,8 +13,16 @@ const MIN_CARD_WIDTH = 600;
 /**
  * Largest card with the proportions of `CARD_SIZE` that can be cut from an image
  * without enlarging it, up to `CARD_SIZE`; `undefined` if it would be too small.
+ * SVG covers (the project placeholder) get no card either: Astro does not turn
+ * them into JPG and social platforms do not show SVG.
  */
-export function getCardSize(image: { width: number; height: number }) {
+export function getCardSize(image: {
+  width: number;
+  height: number;
+  format?: string;
+}) {
+  if (image.format === "svg") return undefined;
+
   const scale = Math.min(
     1,
     image.width / CARD_SIZE.width,

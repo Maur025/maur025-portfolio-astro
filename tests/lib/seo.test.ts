@@ -124,6 +124,12 @@ describe("getCardSize", () => {
     expect(getCardSize({ width, height })).toEqual(card);
   });
 
+  it("rejects an SVG cover, whatever its size", () => {
+    const cover = { width: 1600, height: 900, format: "svg" };
+
+    expect(getCardSize(cover)).toBeUndefined();
+  });
+
   it("rejects a cover that is too small", () => {
     expect(getCardSize({ width: 599, height: 900 })).toBeUndefined();
   });
