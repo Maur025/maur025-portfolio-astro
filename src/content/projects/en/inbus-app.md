@@ -18,7 +18,7 @@ gallery:
     alt: "Item creation form, on the advanced data tab"
   - src: ../../../assets/images/projects/inbus-app/form-user.webp
     alt: "User creation form with branch and role"
-featured: true
+featured: false
 order: 1
 year: 2021
 role: "Frontend developer"
