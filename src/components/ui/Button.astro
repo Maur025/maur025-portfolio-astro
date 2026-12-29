@@ -21,8 +21,13 @@ const {
   class: extraClasses,
   download,
   "aria-label": ariaLabel,
-  ...dataAttributes
+  ...rest
 } = Astro.props;
+
+// Only data-* hooks reach the element
+const dataAttributes = Object.fromEntries(
+  Object.entries(rest).filter(([key]) => key.startsWith("data-")),
+);
 
 const baseClasses =
   "inline-flex min-h-12 items-center justify-center rounded-xl px-5.5 py-3.5 font-body text-body font-semibold transition-colors";
