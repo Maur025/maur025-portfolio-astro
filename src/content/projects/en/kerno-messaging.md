@@ -1,12 +1,14 @@
 ---
 title: "Kerno Messaging"
-metaTitle: "Kerno Messaging: Server for sending whatsapp messages"
+metaTitle: "Kerno Messaging: Messaging Server"
 summary: "Project that allows sending whatsapp messages to several users simultaneously."
 category: work
 stack:
   - skill-26
   - skill-04
   - skill-24
+  - skill-15
+  - skill-02
 featured: false
 order: 2
 year: 2026
