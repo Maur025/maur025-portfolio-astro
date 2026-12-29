@@ -1,6 +1,6 @@
 # SPEC 12 — Paginación de proyectos y certificados
 
-> **Status:** Borrador
+> **Status:** Aprobado
 > **Depends on:** SPEC 02, SPEC 03, SPEC 06, SPEC 07, SPEC 08
 > **Date:** 2026-12-28
 > **Objective:** Mostrar los proyectos y los certificados por páginas, para que ninguna de las dos listas ocupe demasiado espacio.
