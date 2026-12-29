@@ -1,6 +1,6 @@
 # SPEC 12 — Paginación de proyectos y certificados
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 02, SPEC 03, SPEC 06, SPEC 07, SPEC 08
 > **Date:** 2026-12-28
 > **Objective:** Mostrar los proyectos y los certificados por páginas, para que ninguna de las dos listas ocupe demasiado espacio.
@@ -100,29 +100,29 @@ Cada paso deja el sitio compilando.
 
 ## Criterios de aceptación
 
-- [ ] `pnpm lint`, `pnpm check`, `pnpm test` y `pnpm build` pasan.
-- [ ] A 1280 px, proyectos muestra 9 y 6 elementos en dos páginas, y certificados 8 y 7.
-- [ ] A 390 px, las dos listas muestran 4, 4, 4 y 3 elementos en cuatro páginas.
-- [ ] Recorrer todas las páginas muestra cada elemento una sola vez y en el orden actual.
-- [ ] El contador indica la página y el total correctos en es y en.
-- [ ] En la primera y la última página, la flecha que no aplica tiene `aria-disabled="true"`, no hace nada y conserva el foco.
-- [ ] Las flechas miden al menos 44 × 44 px, se usan con Enter y Espacio, y muestran foco visible.
-- [ ] Los elementos ocultos no reciben foco con Tab ni los anuncia un lector de pantalla.
-- [ ] A 390 px, al cambiar de página el primer elemento queda visible, sin que lo tape el navbar.
-- [ ] Si el inicio de la lista ya se ve, cambiar de página no mueve el scroll.
-- [ ] Con `prefers-reduced-motion`, ese desplazamiento es inmediato.
-- [ ] En proyectos, abrir un detalle desde la página 2 y pulsar «Atrás» vuelve a la página 2; otro «Atrás» sale del listado.
-- [ ] `?page=abc` y `?page=0` abren la página 1; `?page=99` abre la última. La URL queda corregida.
-- [ ] En Sobre mí, cambiar de página no modifica la URL.
-- [ ] Al pasar de 1280 a 390 px y al revés, el primer elemento visible antes del cambio sigue en la página mostrada.
-- [ ] En la página 2 de certificados, solo las hojas con título cortado tienen flecha, y se abren y cierran bien.
-- [ ] Con una hoja abierta, cambiar de página y volver la muestra cerrada.
-- [ ] Al abrir la página 1 no se ven los elementos sobrantes ni un instante.
-- [ ] Con 4 elementos de prueba no hay controles; con 5 aparecen solo por debajo de 768 px. Los datos de prueba no se guardan.
-- [ ] Sin JavaScript se ven los 15 proyectos y los 15 certificados, sin controles.
-- [ ] El HTML generado contiene los enlaces a los 15 proyectos, y la URL canónica no lleva `?page`.
-- [ ] El carrusel de capturas se ve y funciona igual que antes.
-- [ ] A 360, 390, 768 y 1280 px no hay scroll horizontal.
+- [x] `pnpm lint`, `pnpm check`, `pnpm test` y `pnpm build` pasan.
+- [x] A 1280 px, proyectos muestra 9 y 6 elementos en dos páginas, y certificados 8 y 7.
+- [x] A 390 px, las dos listas muestran 4, 4, 4 y 3 elementos en cuatro páginas.
+- [x] Recorrer todas las páginas muestra cada elemento una sola vez y en el orden actual.
+- [x] El contador indica la página y el total correctos en es y en.
+- [x] En la primera y la última página, la flecha que no aplica tiene `aria-disabled="true"`, no hace nada y conserva el foco.
+- [x] Las flechas miden al menos 44 × 44 px, se usan con Enter y Espacio, y muestran foco visible.
+- [x] Los elementos ocultos no reciben foco con Tab ni los anuncia un lector de pantalla.
+- [x] A 390 px, al cambiar de página el primer elemento queda visible, sin que lo tape el navbar.
+- [x] Si el inicio de la lista ya se ve, cambiar de página no mueve el scroll.
+- [x] Con `prefers-reduced-motion`, ese desplazamiento es inmediato.
+- [x] En proyectos, abrir un detalle desde la página 2 y pulsar «Atrás» vuelve a la página 2; otro «Atrás» sale del listado.
+- [x] `?page=abc` y `?page=0` abren la página 1; `?page=99` abre la última. La URL queda corregida.
+- [x] En Sobre mí, cambiar de página no modifica la URL.
+- [x] Al pasar de 1280 a 390 px y al revés, el primer elemento visible antes del cambio sigue en la página mostrada.
+- [x] En la página 2 de certificados, solo las hojas con título cortado tienen flecha, y se abren y cierran bien.
+- [x] Con una hoja abierta, cambiar de página y volver la muestra cerrada.
+- [x] Al abrir la página 1 no se ven los elementos sobrantes ni un instante.
+- [x] Con 4 elementos de prueba no hay controles; con 5 aparecen solo por debajo de 768 px. Los datos de prueba no se guardan.
+- [x] Sin JavaScript se ven los 15 proyectos y los 15 certificados, sin controles.
+- [x] El HTML generado contiene los enlaces a los 15 proyectos, y la URL canónica no lleva `?page`.
+- [x] El carrusel de capturas se ve y funciona igual que antes.
+- [x] A 360, 390, 768 y 1280 px no hay scroll horizontal.
 
 ## Decisiones
 
