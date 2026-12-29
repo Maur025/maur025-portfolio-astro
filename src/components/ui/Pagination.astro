@@ -1,0 +1,145 @@
+---
+// Splits an existing list into pages in the browser: all the items stay in the
+// HTML, and the script only hides the ones of other pages.
+import StepControls from "./StepControls.astro";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getPageCount, type PageSize } from "../../lib/pagination";
+
+interface Props {
+  /** Id of the list whose children are the items */
+  listId: string;
+  total: number;
+  size: PageSize;
+  /** Accessible name of the group of controls */
+  label: string;
+  /** Query parameter that keeps the current page; without it the URL is left alone */
+  param?: string;
+}
+
+const { listId, total, size, label, param } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+
+// Below the smallest size there is a single page at any width
+const needed = total > Math.min(size.mobile, size.desktop);
+---
+
+<!-- Hidden until the script knows there is more than one page at this width -->
+{needed && (
+  <div
+    data-pagination={listId}
+    data-size-mobile={size.mobile}
+    data-size-desktop={size.desktop}
+    data-param={param}
+    role="group"
+    aria-label={label}
+    class="mt-4 md:mt-6"
+    hidden
+  >
+    <StepControls
+      total={getPageCount(total, size.mobile)}
+      previousLabel={t("pagination.previous")}
+      nextLabel={t("pagination.next")}
+    />
+  </div>
+)}
+
+<script>
+  import {
+    getPageCount,
+    getPageOfIndex,
+    parsePage,
+  } from "../../lib/pagination";
+
+  // Tailwind's `md`
+  const desktop = matchMedia("(min-width: 48rem)");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const controls of document.querySelectorAll<HTMLElement>(
+    "[data-pagination]",
+  )) {
+    const list = document.getElementById(controls.dataset.pagination!);
+    if (!list) continue;
+
+    const items = Array.from(list.children) as HTMLElement[];
+    const current = controls.querySelector("[data-step-current]")!;
+    const total = controls.querySelector("[data-step-total]")!;
+    const previous = controls.querySelector("[data-step-previous]")!;
+    const next = controls.querySelector("[data-step-next]")!;
+    const { param } = controls.dataset;
+
+    const getSize = () =>
+      Number(
+        desktop.matches
+          ? controls.dataset.sizeDesktop
+          : controls.dataset.sizeMobile,
+      );
+    let size = getSize();
+    let page = 1;
+
+    // Replaces the history entry, so «back» leaves the list at once
+    const saveToUrl = () => {
+      if (!param) return;
+      const url = new URL(location.href);
+      if (page === 1) url.searchParams.delete(param);
+      else url.searchParams.set(param, String(page));
+      if (url.href !== location.href) {
+        history.replaceState(history.state, "", url);
+      }
+    };
+
+    const show = (value: number) => {
+      page = value;
+      const pageCount = getPageCount(items.length, size);
+      items.forEach((item, index) => {
+        item.hidden = getPageOfIndex(index, size) !== page;
+      });
+      // From here on `hidden` rules, not the styles of the first paint
+      list.setAttribute("data-paginated", "");
+
+      controls.hidden = pageCount === 1;
+      current.textContent = String(page);
+      total.textContent = String(pageCount);
+      previous.setAttribute("aria-disabled", String(page === 1));
+      next.setAttribute("aria-disabled", String(page === pageCount));
+      saveToUrl();
+      // The items are already visible, so the list can measure them
+      list.dispatchEvent(new CustomEvent("pagination:change"));
+    };
+
+    // Only when the start of the list is above the screen or under the navbar,
+    // whose room is the `scroll-padding-top` of the document
+    const revealStart = () => {
+      const padding = parseFloat(
+        getComputedStyle(document.documentElement).scrollPaddingTop,
+      );
+      if (list.getBoundingClientRect().top >= (padding || 0)) return;
+      list.scrollIntoView({
+        block: "start",
+        behavior: reducedMotion.matches ? "instant" : "smooth",
+      });
+    };
+
+    const move = (step: number) => {
+      const pageCount = getPageCount(items.length, size);
+      const target = Math.min(Math.max(page + step, 1), pageCount);
+      if (target === page) return;
+      show(target);
+      revealStart();
+    };
+
+    previous.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+
+    // Keeps the first visible item on screen with the other page size
+    desktop.addEventListener("change", () => {
+      const first = (page - 1) * size;
+      size = getSize();
+      show(getPageOfIndex(first, size));
+    });
+
+    const saved = param
+      ? new URLSearchParams(location.search).get(param)
+      : null;
+    show(parsePage(saved, getPageCount(items.length, size)));
+  }
+</script>

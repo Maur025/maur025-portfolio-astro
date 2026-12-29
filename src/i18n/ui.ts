@@ -67,6 +67,11 @@ export const ui = {
     "project.previous": "anterior",
     "project.next": "siguiente",
 
+    "pagination.projects": "Paginación de proyectos",
+    "pagination.certs": "Paginación de certificados",
+    "pagination.previous": "Página anterior",
+    "pagination.next": "Página siguiente",
+
     "projects.category.work": "Trabajo",
     "projects.category.personal": "Personal",
     "projects.category.case-study": "Caso de estudio",
@@ -185,6 +190,11 @@ export const ui = {
     "project.more": "More projects",
     "project.previous": "previous",
     "project.next": "next",
+
+    "pagination.projects": "Projects pagination",
+    "pagination.certs": "Certificates pagination",
+    "pagination.previous": "Previous page",
+    "pagination.next": "Next page",
 
     "projects.category.work": "Work",
     "projects.category.personal": "Personal",
