@@ -11,7 +11,7 @@ stack:
   - skill-11
 cover: ../../../assets/placeholder-cover.svg
 featured: false
-order: 2
+order: 12
 year: 2026
 role: "Developer"
 repo: https://github.com/Maur025/design-pattern-udemy-course

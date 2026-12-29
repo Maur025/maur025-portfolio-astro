@@ -10,7 +10,7 @@ stack:
   - skill-16
 cover: ../../../assets/placeholder-cover.svg
 featured: false
-order: 1
+order: 4
 year: 2023
 role: "Backend Developer"
 team: "varios desarrolladores"

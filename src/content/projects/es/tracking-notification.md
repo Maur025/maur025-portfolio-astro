@@ -9,7 +9,7 @@ stack:
   - skill-24
 cover: ../../../assets/placeholder-cover.svg
 featured: false
-order: 1
+order: 10
 year: 2025
 role: "Backend Developer"
 repo: https://github.com/Maur025/tracking-notification-js

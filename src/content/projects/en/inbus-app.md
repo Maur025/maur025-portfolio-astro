@@ -19,7 +19,7 @@ gallery:
   - src: ../../../assets/images/projects/inbus-app/form-user.webp
     alt: "User creation form with branch and role"
 featured: false
-order: 1
+order: 5
 year: 2021
 role: "Frontend developer"
 team: "3 people"

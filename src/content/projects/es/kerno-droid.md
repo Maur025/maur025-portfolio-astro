@@ -9,7 +9,7 @@ stack:
   - skill-22
 cover: ../../../assets/placeholder-cover.svg
 featured: true
-order: 1
+order: 3
 year: 2025
 role: "Backend Developer"
 repo: https://github.com/Maur025/farm-spring-api
