@@ -1,9 +1,14 @@
 ---
 // Every certificate and award, newest first.
 import Arrow from "../../ui/Arrow.astro";
+import Pagination from "../../ui/Pagination.astro";
 import Sheet from "../../ui/Sheet.astro";
 import { getLangFromUrl, useTranslations } from "../../../i18n/utils";
 import { getCertifications } from "../../../lib/about";
+import {
+  CERTIFICATIONS_PAGE_SIZE,
+  getFirstPaintClass,
+} from "../../../lib/pagination";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -17,12 +22,19 @@ const tilts = ["left", "right", "none"] as const;
     <h2 class="mb-4.5 md:mb-8 font-display text-[1.75rem] leading-[1.1] md:text-h2 font-medium">
       {t("about.page.certifications")}
     </h2>
+    <!-- `auto-fill`: a last page with few sheets must not stretch them -->
     <ul
+      id="cert-list"
       data-cert-list
-      class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-3.5 md:auto-rows-fr md:gap-5"
+      class="group/list scroll-mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,260px),1fr))] gap-3.5 md:auto-rows-fr md:gap-5"
     >
       {certifications.map(({ id, data }, index) => (
-        <li class="flex data-open:relative data-open:not-data-closing:z-20 data-closing:z-10">
+        <li
+          class:list={[
+            "flex data-open:relative data-open:not-data-closing:z-20 data-closing:z-10",
+            getFirstPaintClass(index, CERTIFICATIONS_PAGE_SIZE),
+          ]}
+        >
           <Sheet
             tilt={tilts[index % tilts.length]}
             class="relative flex grow flex-col max-md:p-5 in-data-open:absolute in-data-open:inset-x-0 in-data-open:top-0 in-data-open:min-h-full has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-3 has-[button:focus-visible]:outline-interactive"
@@ -65,6 +77,12 @@ const tilts = ["left", "right", "none"] as const;
         </li>
       ))}
     </ul>
+    <Pagination
+      listId="cert-list"
+      total={certifications.length}
+      size={CERTIFICATIONS_PAGE_SIZE}
+      label={t("pagination.certs")}
+    />
   </section>
 )}
 
@@ -154,17 +172,28 @@ const tilts = ["left", "right", "none"] as const;
       }
     };
 
-    // Height changes are ignored: mobile browsers resize while scrolling
-    let width = 0;
-    new ResizeObserver(([entry]) => {
-      if (entry.contentRect.width === width) return;
-      width = entry.contentRect.width;
-      // Its frozen height belongs to the old width
+    // Frozen heights belong to the layout they were read in
+    const closeAll = () => {
       for (const cell of list.querySelectorAll<HTMLLIElement>(
         "li[data-open]",
       )) {
         setOpen(cell, false, false);
       }
+    };
+
+    // A sheet left open on another page must not come back open, and the ones
+    // that were hidden could not be measured until now
+    list.addEventListener("pagination:change", () => {
+      closeAll();
+      markClamped();
+    });
+
+    // Height changes are ignored: mobile browsers resize while scrolling
+    let width = 0;
+    new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width === width) return;
+      width = entry.contentRect.width;
+      closeAll();
       markClamped();
     }).observe(list);
 
