@@ -126,6 +126,7 @@ export const ui = {
     "cv.languages": "Idiomas",
     "cv.portfolio": "Portafolio",
     "cv.photoAlt": "Foto de",
+    "cv.downloading": "Descargando CV…",
 
     "footer.title": "¿Te gustaría conversar? Contáctame",
     "footer.cv": "Descargar CV (PDF)",
@@ -249,6 +250,7 @@ export const ui = {
     "cv.languages": "Languages",
     "cv.portfolio": "Portfolio",
     "cv.photoAlt": "Photo of",
+    "cv.downloading": "Downloading CV…",
 
     "footer.title": "Would you like to talk? Contact me",
     "footer.cv": "Download CV (PDF)",

@@ -1,0 +1,95 @@
+---
+import {
+  getCvFileName,
+  getCvPath,
+  getLangFromUrl,
+  useTranslations,
+} from "../../i18n/utils";
+import Button from "./Button.astro";
+
+interface Props {
+  /** Accessible name, when the visible text is not enough. */
+  "aria-label"?: string;
+  class?: string;
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const { "aria-label": ariaLabel, class: extraClasses } = Astro.props;
+---
+
+<Button
+  variant="secondary"
+  href={getCvPath(lang)}
+  download={getCvFileName(lang)}
+  aria-label={ariaLabel}
+  class={`group relative aria-disabled:cursor-progress ${extraClasses ?? ""}`}
+  data-cv-download
+  data-busy-message={t("cv.downloading")}
+>
+  <!-- Hidden with opacity: the button keeps its size and its name -->
+  <span class="inline-flex items-center group-data-busy:opacity-0">
+    <slot />
+  </span>
+  <span
+    aria-hidden="true"
+    class="absolute inset-0 hidden items-center justify-center group-data-busy:flex"
+  >
+    <span class="size-5 animate-spin rounded-full border-2 border-interactive border-r-transparent motion-reduce:hidden"></span>
+    <span class="hidden motion-reduce:inline">…</span>
+  </span>
+</Button>
+<span role="status" class="sr-only"></span>
+
+<script>
+  /** Long enough for the indicator not to flash on fast connections */
+  const MIN_BUSY_MS = 500;
+  /** After this the browser is left to download on its own */
+  const TIMEOUT_MS = 30_000;
+
+  const save = (link: HTMLAnchorElement) => {
+    const anchor = document.createElement("a");
+    anchor.href = link.href;
+    anchor.download = link.download;
+    anchor.click();
+  };
+
+  // The browser never says when a download ends, so the file is fetched first;
+  // the download that follows is then served from the cache
+  const download = async (link: HTMLAnchorElement) => {
+    const status = link.nextElementSibling;
+    link.dataset.busy = "";
+    link.setAttribute("aria-disabled", "true");
+    if (status) status.textContent = link.dataset.busyMessage ?? "";
+
+    const minimum = new Promise((done) => setTimeout(done, MIN_BUSY_MS));
+    try {
+      const response = await fetch(link.href, {
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      // The whole body, not only the headers
+      await response.blob();
+    } catch {
+      // The plain download below is still worth trying
+    } finally {
+      await minimum;
+      save(link);
+      delete link.dataset.busy;
+      link.removeAttribute("aria-disabled");
+      if (status) status.textContent = "";
+    }
+  };
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    "a[data-cv-download]",
+  )) {
+    link.addEventListener("click", (event) => {
+      // Modified clicks keep what the browser does with them
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      event.preventDefault();
+      if (!("busy" in link.dataset)) download(link);
+    });
+  }
+</script>

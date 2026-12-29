@@ -10,6 +10,8 @@ interface Props {
   /** Accessible name, when the visible text is not enough. */
   "aria-label"?: string;
   class?: string;
+  /** Hooks for scripts, passed to the element. */
+  [data: `data-${string}`]: unknown;
 }
 
 const {
@@ -19,6 +21,7 @@ const {
   class: extraClasses,
   download,
   "aria-label": ariaLabel,
+  ...dataAttributes
 } = Astro.props;
 
 const baseClasses =
@@ -54,6 +57,7 @@ const classes = [
     class:list={classes}
     target={isExternal ? "_blank" : undefined}
     rel={isExternal ? "noopener" : undefined}
+    {...dataAttributes}
   >
     <slot />
   </a>
@@ -64,6 +68,7 @@ const classes = [
     class:list={classes}
     disabled={disabled}
     aria-disabled={disabled ? "true" : undefined}
+    {...dataAttributes}
   >
     <slot />
   </button>

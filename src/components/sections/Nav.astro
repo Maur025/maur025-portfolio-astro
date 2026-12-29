@@ -5,8 +5,6 @@ import Logo from "../../assets/svg/logo/logotipo.svg";
 import { languages } from "../../i18n/ui";
 import {
   getAboutPath,
-  getCvFileName,
-  getCvPath,
   getLangFromUrl,
   getPathInLang,
   getProjectsPath,
@@ -14,7 +12,7 @@ import {
   supportedLangs,
   useTranslations,
 } from "../../i18n/utils";
-import Button from "../ui/Button.astro";
+import CvButton from "../ui/CvButton.astro";
 import GlobeIcon from "../ui/GlobeIcon.astro";
 import FloatingNav from "./FloatingNav.astro";
 
@@ -172,12 +170,7 @@ const pinned = [
           </a>
         ))}
       </div>
-      <Button
-        variant="secondary"
-        href={getCvPath(lang)}
-        download={getCvFileName(lang)}
-        aria-label={t("footer.cv")}
-      >
+      <CvButton aria-label={t("footer.cv")}>
         <svg
           width="16"
           height="16"
@@ -193,7 +186,7 @@ const pinned = [
           <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"></path>
         </svg>
         {t("nav.cv")}
-      </Button>
+      </CvButton>
     </div>
   </nav>
 </header>

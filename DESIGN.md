@@ -252,6 +252,7 @@ Sólidos, amables y fáciles de tocar.
 - **Outline:** borde y texto `interactive`; el texto pasa a `interactive-hover`.
 - **Focus:** anillo de 2px `interactive` con separación de 3px, común a todo lo clicable.
 - **Disabled:** opacidad 50% y cursor `not-allowed`, sin hover.
+- **Descargando (solo el CV):** un spinner `interactive` sustituye al contenido sin cambiar el tamaño del botón, con cursor `progress` y sin admitir otro clic. Con `prefers-reduced-motion`, puntos suspensivos fijos. Dura lo que tarda el archivo en llegar, 500ms como mínimo; sin JavaScript es un enlace normal.
 
 ### Chips
 

@@ -30,7 +30,7 @@ CI (`.github/workflows/ci.yml`, Node 26) runs lint → check → test → build.
 
 ## Architecture
 
-Static Astro 7 site, Tailwind v4, no UI framework and no CMS. Client JS is limited to small inline `<script>`s (mobile menu in `Nav.astro`, floating pill in `sections/FloatingNav.astro`, skill card in `SkillsPage.astro`, certificate sheets in `sections/about/Certifications.astro`, screenshot carousel in `sections/project/Gallery.astro`, pagination in `ui/Pagination.astro`, scroll reveal in `ui/Reveal.astro`, background image loading in `HomePage.astro`). The 3D room described in the README is planned, not implemented.
+Static Astro 7 site, Tailwind v4, no UI framework and no CMS. Client JS is limited to small inline `<script>`s (mobile menu in `Nav.astro`, floating pill in `sections/FloatingNav.astro`, skill card in `SkillsPage.astro`, certificate sheets in `sections/about/Certifications.astro`, screenshot carousel in `sections/project/Gallery.astro`, pagination in `ui/Pagination.astro`, scroll reveal in `ui/Reveal.astro`, background image loading in `HomePage.astro`, CV download indicator in `ui/CvButton.astro`). The 3D room described in the README is planned, not implemented.
 
 ### One component per page, two thin routes
 
