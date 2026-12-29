@@ -26,3 +26,20 @@ export function parsePage(value: string | null, pageCount: number): number {
 export function getPageOfIndex(index: number, size: number): number {
   return Math.floor(index / size) + 1;
 }
+
+/**
+ * Classes that keep an item off the first paint when it is not on the first
+ * page, until `Pagination.astro` marks its list with `data-paginated`. The list
+ * needs the `group/list` class. Without scripting they do nothing.
+ */
+export function getFirstPaintClass(
+  index: number,
+  size: PageSize,
+): string | undefined {
+  if (index >= size.desktop) {
+    return "[@media(scripting:enabled)]:group-not-data-paginated/list:hidden";
+  }
+  if (index >= size.mobile) {
+    return "[@media(scripting:enabled)]:group-not-data-paginated/list:max-md:hidden";
+  }
+}

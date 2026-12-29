@@ -106,13 +106,15 @@ const needed = total > Math.min(size.mobile, size.desktop);
       list.dispatchEvent(new CustomEvent("pagination:change"));
     };
 
-    // Only when the start of the list is above the screen or under the navbar,
-    // whose room is the `scroll-padding-top` of the document
+    // Only when the start of the list is above the screen or under the navbar.
+    // The room for it is the `scroll-padding-top` of the document plus the
+    // `scroll-margin-top` of the list, which `scrollIntoView` leaves free
     const revealStart = () => {
-      const padding = parseFloat(
-        getComputedStyle(document.documentElement).scrollPaddingTop,
-      );
-      if (list.getBoundingClientRect().top >= (padding || 0)) return;
+      const room =
+        parseFloat(
+          getComputedStyle(document.documentElement).scrollPaddingTop,
+        ) + parseFloat(getComputedStyle(list).scrollMarginTop);
+      if (list.getBoundingClientRect().top >= (room || 0)) return;
       list.scrollIntoView({
         block: "start",
         behavior: reducedMotion.matches ? "instant" : "smooth",

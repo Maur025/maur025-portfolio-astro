@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   CERTIFICATIONS_PAGE_SIZE,
+  getFirstPaintClass,
   getPageCount,
   getPageOfIndex,
   parsePage,
@@ -59,5 +60,22 @@ describe("getPageOfIndex", () => {
     [9, 9, 2],
   ])("puts item %i, by %i, on page %i", (index, size, page) => {
     expect(getPageOfIndex(index, size)).toBe(page);
+  });
+});
+
+describe("getFirstPaintClass", () => {
+  const size = { mobile: 4, desktop: 9 };
+
+  it("leaves the items of the first mobile page alone", () => {
+    expect(getFirstPaintClass(3, size)).toBeUndefined();
+  });
+
+  it("hides on mobile the items only the desktop page holds", () => {
+    expect(getFirstPaintClass(4, size)).toContain("max-md:hidden");
+    expect(getFirstPaintClass(8, size)).toContain("max-md:hidden");
+  });
+
+  it("hides at any width the items of no first page", () => {
+    expect(getFirstPaintClass(9, size)).toMatch(/list:hidden$/);
   });
 });
