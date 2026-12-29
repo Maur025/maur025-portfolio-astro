@@ -1,13 +1,9 @@
 ---
 import { getEntry } from "astro:content";
-import {
-  getCvFileName,
-  getCvPath,
-  getLangFromUrl,
-  useTranslations,
-} from "../../i18n/utils";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import BrandIcon from "../ui/BrandIcon.astro";
 import Button from "../ui/Button.astro";
+import CvButton from "../ui/CvButton.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -38,14 +34,7 @@ const currentYear = new Date().getFullYear();
         <BrandIcon name="linkedin" class="mr-2" />
         LinkedIn
       </Button>
-      <Button
-        variant="secondary"
-        href={getCvPath(lang)}
-        download={getCvFileName(lang)}
-        class="max-md:hidden"
-      >
-        {t("footer.cv")}
-      </Button>
+      <CvButton class="max-md:hidden">{t("footer.cv")}</CvButton>
     </div>
   </div>
   <p class="mx-auto max-w-300 px-5 pb-10 font-mono text-mono-sm text-text-muted md:px-8 md:pb-8">

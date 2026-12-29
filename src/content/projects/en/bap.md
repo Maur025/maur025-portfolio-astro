@@ -16,8 +16,8 @@ gallery:
     alt: "Customer list, with the ID number blurred"
   - src: ../../../assets/images/projects/bill-app-comtech/form-client-hide.webp
     alt: "Customer creation form, with the ID number blurred"
-featured: true
-order: 2
+featured: false
+order: 8
 year: 2023
 role: "Frontend Developer"
 ---

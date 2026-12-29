@@ -1,0 +1,102 @@
+---
+import {
+  getCvFileName,
+  getCvPath,
+  getLangFromUrl,
+  useTranslations,
+} from "../../i18n/utils";
+import Button from "./Button.astro";
+
+interface Props {
+  /** Accessible name, when the visible text is not enough. */
+  "aria-label"?: string;
+  class?: string;
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const { "aria-label": ariaLabel, class: extraClasses } = Astro.props;
+---
+
+<span class="contents" data-cv-root>
+<Button
+  variant="secondary"
+  href={getCvPath(lang)}
+  download={getCvFileName(lang)}
+  aria-label={ariaLabel}
+  class={`group relative aria-disabled:cursor-progress ${extraClasses ?? ""}`}
+  data-cv-download
+  data-busy-message={t("cv.downloading")}
+>
+  <!-- Hidden with opacity: the button keeps its size and its name -->
+  <span class="inline-flex items-center group-data-busy:opacity-0">
+    <slot />
+  </span>
+  <span
+    aria-hidden="true"
+    class="absolute inset-0 hidden items-center justify-center group-data-busy:flex"
+  >
+    <span class="size-5 animate-spin rounded-full border-2 border-interactive border-r-transparent motion-reduce:hidden"></span>
+    <span class="hidden motion-reduce:inline">…</span>
+  </span>
+</Button>
+<span role="status" class="sr-only" data-cv-status></span>
+</span>
+
+<script>
+  /** Long enough for the indicator not to flash on fast connections */
+  const MIN_BUSY_MS = 500;
+  /** After this the browser is left to handle the link on its own */
+  const TIMEOUT_MS = 30_000;
+
+  const save = (link: HTMLAnchorElement, blob: Blob) => {
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = link.download;
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  // The browser never says when a download ends, so the file is fetched first
+  // and saved from memory: no second request, no dependency on the cache
+  const download = async (link: HTMLAnchorElement) => {
+    const status = link
+      .closest("[data-cv-root]")
+      ?.querySelector("[data-cv-status]");
+    link.dataset.busy = "";
+    link.setAttribute("aria-disabled", "true");
+    if (status) status.textContent = link.dataset.busyMessage ?? "";
+
+    const minimum = new Promise((done) => setTimeout(done, MIN_BUSY_MS));
+    let blob: Blob | undefined;
+    try {
+      const response = await fetch(link.href, {
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if (response.ok) blob = await response.blob();
+    } catch {
+      // Handled below, same as a bad status
+    }
+    await minimum;
+    delete link.dataset.busy;
+    link.removeAttribute("aria-disabled");
+    if (status) status.textContent = "";
+    // On failure the browser handles the link itself and shows its own error
+    if (blob) save(link, blob);
+    else window.location.href = link.href;
+  };
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    "a[data-cv-download]",
+  )) {
+    link.addEventListener("click", (event) => {
+      // Modified clicks keep what the browser does with them
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      event.preventDefault();
+      if (!("busy" in link.dataset)) download(link);
+    });
+  }
+</script>

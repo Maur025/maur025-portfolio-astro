@@ -27,6 +27,7 @@ gallery:
   - src: ../../../assets/images/projects/marker-react-native/detail-maps-hide.webp
     alt: "Delivery details of an order below the map, with the contact blurred"
 featured: false
+order: 14
 year: 2022
 role: "Frontend Developer"
 ---

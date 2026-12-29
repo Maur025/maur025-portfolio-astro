@@ -14,6 +14,7 @@ gallery:
   - src: ../../../assets/images/projects/ise-ltda/contact.webp
     alt: "Contact section with company details and a form"
 featured: false
+order: 15
 year: 2023
 role: "Frontend Developer"
 ---

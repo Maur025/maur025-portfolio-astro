@@ -204,7 +204,7 @@ Contenedor centrado de 1200px con margen lateral de 20px en móvil y 32px desde 
 
 Los puntos de corte son los de Tailwind: `md` (48rem) cambia el home y la navegación; `lg` (64rem) convierte el panel de skills en columna fija de 340px. Las secciones respiran con 96px en escritorio y 40px en móvil; las páginas interiores abren con 48px y cierran con 96px (32px y 40px en móvil; el detalle de proyecto aún no).
 
-En el home móvil el contenido se recorta, no se encoge: se ocultan portadas de las tarjetas, hojas de experiencia y certificados, y parte de la ficha. Las páginas interiores conservan todo el contenido y lo compactan: libros pequeños, hojas con menos padding, títulos de certificado a dos líneas (también en escritorio, con todas las hojas del mismo alto) y la ficha completa con las barras bajo la foto.
+En el home móvil el contenido se recorta, no se encoge: se ocultan portadas de las tarjetas, hojas de experiencia y certificados, y parte de la ficha. Las páginas interiores conservan todo el contenido, aunque los proyectos y los certificados se muestran por páginas, y lo compactan: libros pequeños, hojas con menos padding, títulos de certificado a dos líneas (también en escritorio, con todas las hojas del mismo alto) y la ficha completa con las barras bajo la foto.
 
 ## Elevation & Depth
 
@@ -252,6 +252,7 @@ Sólidos, amables y fáciles de tocar.
 - **Outline:** borde y texto `interactive`; el texto pasa a `interactive-hover`.
 - **Focus:** anillo de 2px `interactive` con separación de 3px, común a todo lo clicable.
 - **Disabled:** opacidad 50% y cursor `not-allowed`, sin hover.
+- **Descargando (solo el CV):** un spinner `interactive` sustituye al contenido sin cambiar el tamaño del botón, con cursor `progress` y sin admitir otro clic. Con `prefers-reduced-motion`, puntos suspensivos fijos. Dura lo que tarda el archivo en llegar, 500ms como mínimo; sin JavaScript es un enlace normal.
 
 ### Chips
 
@@ -285,11 +286,15 @@ Una hoja con foto de borde `paper-text`, nombre, campos tipo ficha y barras de s
 
 ### Hoja de certificado que se abre
 
-En "Sobre mí", una hoja con el título cortado lleva una flecha `paper-accent` en la esquina inferior derecha; toda la hoja es clicable. Al abrirse crece hacia abajo por encima de las vecinas, sin mover la rejilla, y la flecha gira hacia arriba (sin animación con `prefers-reduced-motion`). Solo hay una abierta; se cierra al tocarla otra vez, al tocar fuera, con Esc o al cambiar el ancho. El anillo de foco rodea la hoja completa. Las hojas cuyo título cabe no tienen flecha ni responden. Sin JavaScript los títulos se muestran completos.
+En "Sobre mí", una hoja con el título cortado lleva una flecha `paper-accent` en la esquina inferior derecha; toda la hoja es clicable. Al abrirse crece hacia abajo por encima de las vecinas, sin mover la rejilla, y la flecha gira hacia arriba (sin animación con `prefers-reduced-motion`). Solo hay una abierta; se cierra al tocarla otra vez, al tocar fuera, con Esc, al cambiar el ancho o al cambiar de página. El anillo de foco rodea la hoja completa. Las hojas cuyo título cabe no tienen flecha ni responden. Sin JavaScript los títulos se muestran completos.
 
 ### Carrusel de capturas
 
 En el detalle de un proyecto con `gallery` ocupa el lugar de la portada, que pasa a ser su primera imagen. Caja 2.1:1 con fondo `surface`, borde `border` y radio 16px; cada captura se ve completa, sin recorte. Debajo, el contador (`2 / 6`) en mono `text-muted` a la izquierda y dos botones de flecha de 44px (borde `border-control`, radio 12px) a la derecha; en los extremos el botón se desactiva sin perder el foco, porque no hay vuelta del final al principio. También se desliza con el dedo, el trackpad o las flechas del teclado. El desplazamiento es suave, e inmediato con `prefers-reduced-motion`. No avanza solo ni lleva miniaturas o puntos. Con una sola imagen no hay controles; sin JavaScript queda el desplazamiento horizontal.
+
+### Paginación
+
+La lista de proyectos muestra 4 elementos por página (9 desde `md`) y la de certificados, 4 (8 desde `md`): filas completas al ancho máximo. Debajo van los mismos controles del carrusel de capturas, con el contador (`1 / 2`) a la izquierda y las dos flechas a la derecha; no hay botones numerados ni «Ver más». Si la lista cabe en una página a ese ancho, no hay controles. Al cambiar de página, el scroll sube al inicio de la lista solo si quedó arriba de la pantalla o bajo el navbar, con suavidad o de inmediato con `prefers-reduced-motion`. Las rejillas paginadas usan `auto-fill`, para que una última página incompleta no estire sus elementos. Sin JavaScript se ven las listas completas.
 
 ### Libro abierto (signature)
 

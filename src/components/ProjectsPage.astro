@@ -1,9 +1,11 @@
 ---
 import Footer from "./sections/Footer.astro";
 import Nav from "./sections/Nav.astro";
+import Pagination from "./ui/Pagination.astro";
 import ProjectCard from "./ui/ProjectCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import { getFirstPaintClass, PROJECTS_PAGE_SIZE } from "../lib/pagination";
 import { getProjects } from "../lib/projects";
 
 const lang = getLangFromUrl(Astro.url);
@@ -29,13 +31,30 @@ const projects = await getProjects(lang);
       <p class="max-w-170 text-text-muted">{t("projects.list.description")}</p>
     </div>
     {projects.length > 0 ? (
-      <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-4 md:gap-6">
-        {projects.map((project) => (
-          <li class="flex">
-            <ProjectCard project={project} headingLevel="h2" />
-          </li>
-        ))}
-      </ul>
+      <>
+        <ul
+          id="project-list"
+          class="group/list scroll-mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-4 md:gap-6"
+        >
+          {projects.map((project, index) => (
+            <li
+              class:list={[
+                "flex",
+                getFirstPaintClass(index, PROJECTS_PAGE_SIZE),
+              ]}
+            >
+              <ProjectCard project={project} headingLevel="h2" />
+            </li>
+          ))}
+        </ul>
+        <Pagination
+          listId="project-list"
+          total={projects.length}
+          size={PROJECTS_PAGE_SIZE}
+          label={t("pagination.projects")}
+          param="page"
+        />
+      </>
     ) : (
       <p class="text-text-muted">{t("projects.list.empty")}</p>
     )}

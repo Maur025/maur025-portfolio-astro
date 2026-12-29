@@ -27,6 +27,7 @@ gallery:
   - src: ../../../assets/images/projects/marker-react-native/detail-maps-hide.webp
     alt: "Detalle de entrega de un pedido bajo el mapa, con el contacto difuminado"
 featured: false
+order: 14
 year: 2022
 role: "Frontend Developer"
 ---

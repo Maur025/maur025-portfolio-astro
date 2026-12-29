@@ -67,6 +67,11 @@ export const ui = {
     "project.previous": "anterior",
     "project.next": "siguiente",
 
+    "pagination.projects": "Paginación de proyectos",
+    "pagination.certs": "Paginación de certificados",
+    "pagination.previous": "Página anterior",
+    "pagination.next": "Página siguiente",
+
     "projects.category.work": "Trabajo",
     "projects.category.personal": "Personal",
     "projects.category.case-study": "Caso de estudio",
@@ -121,6 +126,7 @@ export const ui = {
     "cv.languages": "Idiomas",
     "cv.portfolio": "Portafolio",
     "cv.photoAlt": "Foto de",
+    "cv.downloading": "Descargando CV…",
 
     "footer.title": "¿Te gustaría conversar? Contáctame",
     "footer.cv": "Descargar CV (PDF)",
@@ -186,6 +192,11 @@ export const ui = {
     "project.previous": "previous",
     "project.next": "next",
 
+    "pagination.projects": "Projects pagination",
+    "pagination.certs": "Certificates pagination",
+    "pagination.previous": "Previous page",
+    "pagination.next": "Next page",
+
     "projects.category.work": "Work",
     "projects.category.personal": "Personal",
     "projects.category.case-study": "Case study",
@@ -239,6 +250,7 @@ export const ui = {
     "cv.languages": "Languages",
     "cv.portfolio": "Portfolio",
     "cv.photoAlt": "Photo of",
+    "cv.downloading": "Downloading CV…",
 
     "footer.title": "Would you like to talk? Contact me",
     "footer.cv": "Download CV (PDF)",

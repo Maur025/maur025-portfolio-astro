@@ -17,8 +17,8 @@ gallery:
     alt: "Formulario para solicitar pasajes aéreos"
   - src: ../../../assets/images/projects/epic-travel-web-page/contact.webp
     alt: "Formulario de contacto y dirección de la oficina principal"
-featured: true
-order: 2
+featured: false
+order: 7
 year: 2023
 role: "Frontend Developer"
 ---

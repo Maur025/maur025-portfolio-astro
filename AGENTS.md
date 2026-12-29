@@ -30,7 +30,7 @@ CI (`.github/workflows/ci.yml`, Node 26) runs lint → check → test → build.
 
 ## Architecture
 
-Static Astro 7 site, Tailwind v4, no UI framework and no CMS. Client JS is limited to small inline `<script>`s (mobile menu in `Nav.astro`, floating pill in `sections/FloatingNav.astro`, skill card in `SkillsPage.astro`, certificate sheets in `sections/about/Certifications.astro`, screenshot carousel in `sections/project/Gallery.astro`, scroll reveal in `ui/Reveal.astro`, background image loading in `HomePage.astro`). The 3D room described in the README is planned, not implemented.
+Static Astro 7 site, Tailwind v4, no UI framework and no CMS. Client JS is limited to small inline `<script>`s (mobile menu in `Nav.astro`, floating pill in `sections/FloatingNav.astro`, skill card in `SkillsPage.astro`, certificate sheets in `sections/about/Certifications.astro`, screenshot carousel in `sections/project/Gallery.astro`, pagination in `ui/Pagination.astro`, scroll reveal in `ui/Reveal.astro`, background image loading in `HomePage.astro`, CV download indicator in `ui/CvButton.astro`). The 3D room described in the README is planned, not implemented.
 
 ### One component per page, two thin routes
 
@@ -38,11 +38,15 @@ Spanish is the default (no prefix), English lives under `/en/`. Each file in `sr
 
 URL segments are translated (`/sobre-mi` ↔ `/en/about`, `/proyectos` ↔ `/en/projects`, `/habilidades` ↔ `/en/skills`). The mapping lives in `src/i18n/utils.ts`, which drives the language switcher and `hreflang` links. A new section needs its segment there, a path helper, and a page file in both `pages/` and `pages/en/`. Never hardcode internal paths; use those helpers.
 
+### Pagination
+
+The projects list and the certificates of the about page are split into pages in the browser by `ui/Pagination.astro`; every item stays in the HTML. Page sizes are in `src/lib/pagination.ts`. A paginated list needs an `id`, the `group/list` class and `getFirstPaintClass` on each item, so the extra items never flash. The counter and arrows come from `ui/StepControls.astro`, shared with the screenshot carousel.
+
 ### SEO and 404
 
 - `layouts/BaseLayout.astro` writes canonical, `hreflang`, Open Graph and JSON-LD; absolute URLs come from `site` in `astro.config.mjs`. Pages only pass `title`, `description`, `image` and `jsonLd`.
 - The structured data builders are pure functions in `src/lib/seo.ts`. The email is left out of them on purpose.
-- The card of a `cover` is cut to 1200 × 630, or smaller with the same proportions (`getCardSize`). A cover too small for 600 × 315 is not used: the page gets `src/assets/images/og/default.png`.
+- The card of a `cover` is cut to 1200 × 630, or smaller with the same proportions (`getCardSize`). A cover too small for 600 × 315, or an SVG one such as the project placeholder, is not used: the page gets `src/assets/images/og/default.png`.
 - A project's `<title>` uses the optional `metaTitle`, or `title` without it.
 - Every page has exactly one `<h1>`, so project bodies start at `##` (a test checks it).
 - Each language has its own 404 (`pages/404.astro`, `pages/en/404.astro`). A hook in `astro.config.mjs` moves the English one to `en/404.html`, the file Cloudflare serves.

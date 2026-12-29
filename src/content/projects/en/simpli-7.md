@@ -40,6 +40,7 @@ gallery:
   - src: ../../../assets/images/projects/mythrils-clinic-project/satisfaction-center.webp
     alt: "Customer satisfaction centre with a doughnut chart"
 featured: false
+order: 6
 year: 2023
 role: "Full Stack Developer"
 ---

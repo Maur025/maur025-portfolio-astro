@@ -18,8 +18,8 @@ gallery:
     alt: "Formulario de creación de ítem, en la pestaña de datos avanzados"
   - src: ../../../assets/images/projects/inbus-app/form-user.webp
     alt: "Formulario de creación de usuario con sucursal y rol"
-featured: true
-order: 1
+featured: false
+order: 5
 year: 2021
 role: "Frontend developer"
 team: "3 personas"

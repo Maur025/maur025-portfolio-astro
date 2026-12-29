@@ -20,6 +20,7 @@ gallery:
   - src: ../../../assets/images/projects/modern-vision/team-hide.webp
     alt: "Team page with portraits, with names blurred"
 featured: false
+order: 13
 year: 2023
 role: "Frontend Developer"
 ---
